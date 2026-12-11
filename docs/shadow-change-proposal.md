@@ -1,39 +1,40 @@
 # Shadow change: Tree bonus points in the weekly score
 
-**Status:** the owner approved the design and this diff (Dec 11, 2026), after the RLS check and rollback backup below. Nothing has been applied to the live database or pushed to the Shadow repo yet.
+**Status:** the owner approved the design (Dec 11, 2026). Steps 1–5 are done: Shadow Tree's migrations and seed are live. Shadow's mentor-badges branch (migration 64, live since Nov 23) was merged into Shadow `main` (`662df68`), so this change is now migration **65**. Its diff is waiting for the owner's OK. Nothing in Shadow has been applied live or pushed for it yet.
 
-The full diff is below and in [`shadow-change.diff`](shadow-change.diff). It applies cleanly to Shadow `main` at `fd0f032`. In a copy of the Shadow repo with the diff applied, all four Shadow checks pass:
+The full diff is below and in [`shadow-change.diff`](shadow-change.diff). It applies cleanly to Shadow `main` at `662df68`. In a copy of Shadow `main` with the diff applied, all four Shadow checks pass:
 
 - `tsc`
-- `test:sql`, including 5 new tests
+- `test:sql`, including 8 Tree tests
 - `test:bracket`, including 1 new test
 - `build`
+
+**Checked against live:** applied over the exact live text of the 8 functions it changes, migration 65 runs with all 17 of its patch patterns matched (no "pattern not found").
 
 ## RLS check (Dec 11, 2026)
 
 `tree.bonus_points` has row-level security live: a member can read only their own rows. Shadow's scoring must still see everyone's bonus, so it has to run as the function's owner, not as the member who triggered it.
 
-From Shadow's migrations, every function that reads the bonus or the new column is `security definer set search_path = public`, so it runs as its owner (`postgres`), and the owner is not limited by RLS:
+Every function that reads the bonus or the new column is `security definer set search_path = public` and owned by `postgres` (checked live), and `postgres` bypasses RLS:
 
 | Function | Defined in |
 | --- | --- |
 | `compute_week` | `20260923000012`, patched by `033`, `043`, `060` |
 | `refresh_cumulative` | `033`, patched by `058` |
 | `weekly_recaps` | `054` |
+| `mentor_digests` | `059` (cron, Mondays and Tuesdays) |
 | `crown_ultimate` | `061` |
-| `ultimate_cuts`, `award_badges`, `badge_cohort_top` | `062` |
+| `ultimate_cuts`, `award_badges`, `badge_cohort_top` | `062`, patched by `064` (mentor badges) |
 | Callers: `refresh_current_week` (app: Home, Leaderboard, Admin), `submit_checkin` (app), `finalize_previous_week` (cron `finalize-week`, Mondays 12:00 UTC), `finalize_week` | `028`, `061` |
 
 None runs as the caller, so no function needed a fix.
 
-The Shadow test stub now matches live: RLS is on for `tree.bonus_points`, with the same "own bonuses" policy and grants. A new test, "row-level security on tree.bonus_points never hides anyone's bonus from scoring":
+The Shadow test stub matches live: RLS is on for `tree.bonus_points`, with the same "own bonuses" policy and grants. The test "row-level security on tree.bonus_points never hides anyone's bonus from scoring":
 
-- asserts that all 11 functions above are `security definer`;
+- asserts that all 12 functions above are `security definer`;
 - gives two members a Tree bonus each, and checks that a member sees only their own row;
 - **app path:** member A calls `refresh_current_week()` as the signed-in `authenticated` role, and both A's and B's bonuses count; then the same with member B;
 - **cron path:** runs `finalize_previous_week()` for a past week, and both bonuses count, capped correctly.
-
-Step 1 re-checks live that these functions and `tree.bonus_points` are owned by `postgres`, the role that bypasses RLS.
 
 ## What changes in Shadow
 
@@ -43,55 +44,69 @@ Step 1 re-checks live that these functions and `tree.bonus_points` are owned by 
 | Weekly score (`compute_week`) | Adds the week's Tree bonus to `total_points`, capped at 25% of the week's Shadow points (goals plus challenges). The leaderboard and Home show it with no screen changes. |
 | The Eclipse (`refresh_cumulative`) | Cycle rank counts Shadow-only points |
 | Weekly recap (`weekly_recaps`) | Green/Gray/Red and the green streak use Shadow-only points. The title still shows the full total. |
+| Mentors' weekly digest (`mentor_digests`) | Green/gray/red counts and "red week" flags use Shadow-only points |
 | The Ultimate Shadow (`crown_ultimate`, `ultimate_cuts`, `src/lib/ultimate.ts`) | Win weeks **and the points tie-break** use Shadow-only points |
-| Badges (`award_badges`, `badge_cohort_top`) | Green Week, Perfect Week and the other week-points badges, #1 in the cohort, and Mentor Material use Shadow-only points |
+| Badges (`award_badges`, `badge_cohort_top`) | Green Week, Perfect Week and the other week-points badges, #1 in the cohort, and Mentor Material use Shadow-only points, for participants and for mentors who take part (migration 64) |
 | App screens | The Ultimate page, the Ultimate cut popup, Journey's week colors and green streaks, and the run summary's green-week count use `shadowPoints()` |
 | Unchanged | Punishments (they read goal colors only), lifetime points, solo points, and the leaderboard order (Tree bonuses do count there) |
 
-Two things go slightly beyond the list you gave:
+### Every function that reads `total_points`, and its test
+
+After migration 65, these are all the database functions that read `total_points`:
+
+| Function | Reads it for | Shadow-only? | Test (`scripts/test-sql.mjs`) |
+| --- | --- | --- | --- |
+| `compute_week` | Writes the total (Shadow plus capped Tree) | n/a, it writes it | "Shadow Tree bonus points (capped at 25%, cycle rank unaffected)"; "row-level security on tree.bonus_points never hides anyone's bonus from scoring" |
+| `refresh_cumulative` | Cycle rank (The Eclipse) | Yes | "Shadow Tree bonus points (capped at 25%, cycle rank unaffected)" |
+| `refresh_cumulative` | Lifetime and solo points | No, by design | same test |
+| `weekly_recaps` | Week color and green streak | Yes | "Tree bonuses: weekly recap color" |
+| `weekly_recaps` | The title's "Last week: N points" | No, it shows the full total | same test |
+| `mentor_digests` | Green/gray/red counts, "red week" flag | Yes (**new**) | "Tree bonuses: mentors' weekly digest colors (mentor_digests)" |
+| `crown_ultimate` | Win weeks, tie-break | Yes | "Tree bonuses: Ultimate Shadow win weeks" |
+| `ultimate_cuts` | Win weeks, tie-break | Yes | "Tree bonuses: Ultimate Shadow win weeks" |
+| `award_badges` (changed by 64) | Week-points badges (Green Week, Perfect Week, streaks, Comeback Kid, ...) | Yes | "Tree bonuses: achievement badges" |
+| `award_badges` (changed by 64) | Mentor Material ranking | Yes | "Tree bonuses: Mentor Material ranking (award_badges)" (**new**: covers a participating mentor) |
+| `badge_cohort_top` (changed by 64) | #1 in the cohort | Yes | "Tree bonuses: achievement badges"; "Tree bonuses: #1 in the cohort with participating mentors (badge_cohort_top)" (**new**) |
+
+The other functions migration 64 changed (`badge_eligible`, `award_badges_all`, `admin_badge_people`) don't read points. Each new test was checked to fail when its fix is removed.
+
+Two things go slightly beyond the owner's list:
 
 - **Ultimate tie-break.** Shadow-only points now also break ties in The Ultimate Shadow, not only decide win weeks, because it decides an Eclipse. Reverting is a one-line change.
-- **Journey and run summary.** These screens use the same Green/Gray/Red rule as the recap, so they changed too.
+- **Journey, run summary and mentor digest.** These use the same Green/Gray/Red rule as the recap, so they changed too.
 
 ## Apply steps, in order (approved Dec 11, 2026)
 
 The project ref comes from `.env`, not from any file in either repo. Claude stops and reports after steps 5, 9 and 12.
 
-**Shadow Tree (this repo)**
+**Shadow Tree (this repo): done Dec 11, 2026**
 
-1. Before changing anything live:
-   - Run `npm run check` here. It must pass.
-   - **Rollback backup:** read the live `pg_get_functiondef` of the 7 Shadow functions the Shadow migration patches (`compute_week`, `refresh_cumulative`, `weekly_recaps`, `crown_ultimate`, `ultimate_cuts`, `badge_cohort_top`, `award_badges`). Save them to `docs/rollback/2026-12-11-shadow-functions.sql`, then commit and push. Pasting that file into the SQL editor restores them exactly.
-   - **Owner check (read only):** the functions above and `refresh_current_week`, `submit_checkin`, `finalize_previous_week` are `security definer` and owned by `postgres`, and `postgres` bypasses RLS.
-2. Apply `supabase/migrations/20261211000001_tree_schema.sql` with the Supabase connector's `apply_migration`, named `tree_schema`.
-3. Apply `supabase/migrations/20261211000002_tree_logic.sql` the same way, named `tree_logic`.
-4. Load `supabase/seed/tree_seed.sql` (190 KB) with `execute_sql`, in three parts: skills, then edges, then standards plus ranks.
-5. Check the load:
-   - counts are 207 skills, 280 edges, 1,242 standards and 10 ranks;
-   - `tree.bonus_points` has RLS on and is owned by `postgres`;
-   - `get_advisors` shows no new security warnings for the `tree` schema.
+1. ✅ Checks passed. Rollback backup saved (refreshed after the mentor-badges merge: now 8 functions). Owner check: all definer, owned by `postgres`.
+2. ✅ `tree_schema` applied.
+3. ✅ `tree_logic` applied.
+4. ✅ Seed loaded.
+5. ✅ Counts 207 / 280 / 1,242 / 10, and the content fingerprints match the local seed. RLS is on for every Tree table. `get_advisors` shows nothing for the `tree` schema.
 
-   **Stop and report.**
+**In between: done Dec 11, 2026.** Shadow's mentor-badges branch was merged into `main` (`662df68`) after its four checks passed and its live functions were confirmed identical. This change was renumbered to 65 and retested on top of it.
 
 **The Shadow Routine** (following its CLAUDE.md)
 
 6. Run `git pull --rebase origin main`, then apply `docs/shadow-change.diff` from this repo (`git apply`).
 7. Run all four Shadow checks: `tsc`, `test:sql`, `test:bracket`, `build`. All must pass.
-8. Save a snapshot of this week's `weekly_scores` totals. Then apply the Shadow migration `20261211000064_tree_bonus_points.sql` with `apply_migration`, named `tree_bonus_points`. **This must come after step 2,** because Shadow's weekly score reads `tree.bonus_points`.
+8. Save a snapshot of this week's `weekly_scores` totals. Re-check that the 8 live functions still match `docs/rollback/2026-12-11-shadow-functions.sql` (md5 `4b264d61e1d5d10814a44e841894c977`). Then apply the Shadow migration `20261211000065_tree_bonus_points.sql` with `apply_migration`, named `tree_bonus_points`. **This must come after step 2,** because Shadow's weekly score reads `tree.bonus_points`.
 9. Check live:
    - `weekly_scores.tree_bonus_points` exists and is 0 everywhere;
-   - the 7 patched functions are still `security definer` and owned by `postgres`;
+   - the 8 patched functions are still `security definer` and owned by `postgres`;
    - running `refresh_current_week()` (what the app does when Home opens) changes nobody's `total_points` compared with the snapshot, apart from check-ins logged in between.
 
    **Stop and report.**
 10. Update Shadow's `HANDOFF.md` (new column, new migration, the Shadow-only points rule) and add a dated line to the session log in `docs/handoff-from-chats.md`.
 11. Commit to `main` and push. Netlify deploys the screens in 1–2 minutes. This must come **after step 8**, because the screens now ask for `tree_bonus_points`.
-12. Check the live app. Claude has no browser here and never signs in with test accounts, so Claude:
-   - confirms the deploy finished;
-   - checks the live site loads;
+12. Check the live app. Claude never signs in with test accounts, so Claude:
+   - checks the live site loads and serves the new build;
    - re-checks the database.
 
-   Then you look at Home, the leaderboard, Journey and the Ultimate page. They should look exactly as before, since nobody has Tree bonuses yet.
+   Then the owner looks at Home, the leaderboard, Journey and the Ultimate page. They should look exactly as before, since nobody has Tree bonuses yet.
 
    **Stop and report.**
 
@@ -102,16 +117,18 @@ The project ref comes from `.env`, not from any file in either repo. Claude stop
 **If something goes wrong:** undo in reverse order.
 
 1. Revert the Shadow app commit.
-2. Paste `docs/rollback/2026-12-11-shadow-functions.sql` into the SQL editor to restore the 7 functions.
+2. Paste `docs/rollback/2026-12-11-shadow-functions.sql` into the SQL editor to restore the 8 functions.
 3. Run `alter table public.weekly_scores drop column tree_bonus_points`.
 
 Only after that can the `tree` schema be dropped, because Shadow's weekly score reads from it until step 2.
 
 ## The diff
 
+The same as [`shadow-change.diff`](shadow-change.diff), against Shadow `main` at `662df68`.
+
 ```diff
 diff --git a/scripts/test-sql.mjs b/scripts/test-sql.mjs
-index d1cb294..6f766c1 100644
+index 0d5a1f6..b2e9aaa 100644
 --- a/scripts/test-sql.mjs
 +++ b/scripts/test-sql.mjs
 @@ -23,6 +23,16 @@ await db.exec(`
@@ -131,7 +148,7 @@ index d1cb294..6f766c1 100644
  `);
  
  const dir = fileURLToPath(new URL('../supabase/migrations/', import.meta.url));
-@@ -1395,4 +1405,165 @@ const hdPun = await one(`insert into punishments (user_id, week_start_date, cate
+@@ -1408,4 +1418,242 @@ const hdPun = await one(`insert into punishments (user_id, week_start_date, cate
  await db.query(`delete from cohort_mentors where user_id=$1`, [M2]);
  console.log('✓ pre-launch hardening: removed accounts, reading privacy, emblem art, no self-review');
  
@@ -242,6 +259,82 @@ index d1cb294..6f766c1 100644
 +  console.log('✓ Tree bonuses: achievement badges');
 +}
 +
++// --- Tree bonuses: mentors who take part (migration 64), Mentor Material, mentor digest ----
++{
++  // M2 takes part in their own journey and joins the badge test cohort for these checks
++  const m2Was = await one(`select cohort_id, mode, status, is_test, mentor_participates, timezone, is_mentor from profiles where id=$1`, [M2]);
++  await db.query(`update profiles set cohort_id=$2, mode='cohort', status='active', is_test=false, mentor_participates=true where id=$1`, [M2, bdCohort]);
++  assert.equal((await one(`select badge_eligible($1) e`, [M2])).e, true, 'M2 is a participating mentor');
++  const put = (id, wk, total, tree) => db.query(`insert into weekly_scores (user_id, week_start_date, total_points, tree_bonus_points, finalized)
++    values ($1, $2, $3, $4, true) on conflict (user_id, week_start_date)
++    do update set total_points = excluded.total_points, tree_bonus_points = excluded.tree_bonus_points, finalized = true`, [id, wk, total, tree]);
++
++  // badge_cohort_top: a participating mentor's Tree bonus can't make them #1 in the cohort
++  const MW = '2022-08-01';
++  await put(M2, MW, 900, 200);                 // 700 Shadow points
++  await put(B2, MW, 850, 0);                   // 850 Shadow points
++  assert.equal((await one(`select badge_cohort_top($1, $2) t`, [M2, MW])).t, false, 'a participating mentor\'s Tree bonus cannot make them #1');
++  assert.equal((await one(`select badge_cohort_top($1, $2) t`, [B2, MW])).t, true, 'and does not take #1 from a participant');
++  await put(M2, MW, 900, 0);                   // the same total without Tree: now M2 is #1
++  assert.equal((await one(`select badge_cohort_top($1, $2) t`, [M2, MW])).t, true);
++  assert.equal((await one(`select badge_cohort_top($1, $2) t`, [B2, MW])).t, false);
++  await db.query(`delete from weekly_scores where week_start_date=$1`, [MW]);
++  console.log('✓ Tree bonuses: #1 in the cohort with participating mentors (badge_cohort_top)');
++
++  // award_badges, Mentor Material: top 3 in the cohort over the program, on Shadow-only points
++  const psMM = await one(`select start_date, ultimate_winner, ultimate_winner_start from program_settings where id=1`);
++  const MS = '2022-01-03';
++  await db.query(`update program_settings set start_date=$1 where id=1`, [MS]);
++  const fill = async (treeB2, treeM2) => { for (let w = 0; w < 10; w++) {
++    const wk = new Date(Date.parse(MS) + w * 7 * 864e5).toISOString().slice(0, 10);
++    await put(B1, wk, 1000, 0); await put(B3, wk, 950, 0); await put(BT, wk, 900, 0);
++    await put(B2, wk, 1040, treeB2); await put(M2, wk, 1040, treeM2);   // 1,040 total; 740 Shadow points with 300 from Tree
++  } };
++  const mm = async (id) => (await one(`select count(*)::int n from badge_awards a join badge_definitions d on d.id = a.badge_id
++    where a.user_id=$1 and d.key='mentor_material' and a.period_key=$2`, [id, `cycle:${MS}`])).n;
++  await fill(300, 300);
++  for (const id of [B2, M2]) await as(null, `select award_badges($1, true, true)`, [id]);
++  assert.equal(await mm(B2), 0, 'Tree bonuses never earn Mentor Material');
++  assert.equal(await mm(M2), 0, 'not for a participating mentor either');
++  await fill(0, 0);                            // the same totals without Tree: both are top 2
++  for (const id of [B2, M2]) await as(null, `select award_badges($1, true, true)`, [id]);
++  assert.equal(await mm(B2), 1);
++  assert.equal(await mm(M2), 1, 'a participating mentor earns Mentor Material on Shadow points');
++  await db.query(`delete from badge_awards where user_id = any($1) and (period_key = $2 or period_key like 'week:2022-%')`, [[B2, M2], `cycle:${MS}`]);
++  await db.query(`delete from weekly_scores where week_start_date between $1::date and $1::date + 63`, [MS]);
++  await db.query(`update program_settings set start_date=$1, ultimate_winner=$2, ultimate_winner_start=$3 where id=1`,
++    [psMM.start_date, psMM.ultimate_winner, psMM.ultimate_winner_start]);
++  for (const id of [B1, B2, B3, BT, M2]) await db.query(`select refresh_cumulative($1)`, [id]);
++  console.log('✓ Tree bonuses: Mentor Material ranking (award_badges)');
++
++  // mentor_digests: a week green only thanks to Tree bonuses is gray in the mentors' digest
++  await db.query(`update profiles set cohort_id=$2, mode=$3, status=$4, is_test=$5, mentor_participates=$6 where id=$1`,
++    [M2, m2Was.cohort_id, m2Was.mode, m2Was.status, m2Was.is_test, m2Was.mentor_participates]);
++  const adWas = await one(`select timezone, is_mentor from profiles where id=$1`, [ADMIN]);
++  await db.query(`update profiles set timezone='UTC', is_mentor=true where id=$1`, [ADMIN]);
++  const DW = '2026-08-17';
++  const digestCounts = async () => {
++    await db.query(`delete from notifications where type='admin_digest'`);
++    await as(null, `select mentor_digests('2026-08-24 10:00+00')`);
++    const b = (await one(`select body from notifications where user_id=$1 and type='admin_digest'`, [ADMIN])).body;
++    const m = b.match(/^Last week: (\d+) green, (\d+) gray, (\d+) red\./);
++    return { green: +m[1], gray: +m[2], red: +m[3], body: b };
++  };
++  await put(U1, DW, 900, 200);                 // 900 total, 700 Shadow points: gray
++  const withTree = await digestCounts();
++  await put(U1, DW, 900, 0);                   // 900 Shadow points: green
++  const noTree = await digestCounts();
++  assert.equal(withTree.green, noTree.green - 1, 'the digest does not count a Tree-only green week as green');
++  assert.equal(withTree.gray, noTree.gray + 1, 'it counts it as gray, on Shadow-only points');
++  await put(U1, DW, 700, 200);                 // 500 Shadow points: red week
++  const redWeek = await digestCounts();
++  assert.equal(redWeek.red, noTree.red + 1, 'a week red on Shadow points is red in the digest');
++  await db.query(`delete from weekly_scores where user_id=$1 and week_start_date=$2`, [U1, DW]);
++  await db.query(`delete from notifications where type='admin_digest'`);
++  await db.query(`update profiles set timezone=$2, is_mentor=$3 where id=$1`, [ADMIN, adWas.timezone, adWas.is_mentor]);
++  console.log('✓ Tree bonuses: mentors\' weekly digest colors (mentor_digests)');
++}
++
 +// --- Tree bonuses count for everyone, whoever triggers the scoring ------------
 +// tree.bonus_points has row-level security (a member reads only their own rows).
 +// The scoring functions must run as their owner (SECURITY DEFINER), or a member
@@ -249,7 +342,8 @@ index d1cb294..6f766c1 100644
 +{
 +  const definers = ['compute_week(date)', 'refresh_current_week()', 'finalize_previous_week()', 'finalize_week(date)',
 +    'submit_checkin(jsonb,boolean,jsonb)', 'weekly_recaps(timestamptz)', 'crown_ultimate()', 'ultimate_cuts()',
-+    'award_badges(uuid,boolean,boolean)', 'badge_cohort_top(uuid,date)', 'refresh_cumulative(uuid)'];
++    'award_badges(uuid,boolean,boolean)', 'badge_cohort_top(uuid,date)', 'refresh_cumulative(uuid)',
++    'mentor_digests(timestamptz)'];
 +  for (const f of definers) {
 +    assert.equal((await one(`select prosecdef d from pg_proc where oid = $1::regprocedure`, [`public.${f}`])).d, true, `${f} runs as its owner`);
 +  }
@@ -482,12 +576,12 @@ index 805f3c4..1e9be04 100644
          : { data: [] };
        if (!live) return;
        // Everyone in a cohort competes; mentors don't
-diff --git a/supabase/migrations/20261211000064_tree_bonus_points.sql b/supabase/migrations/20261211000064_tree_bonus_points.sql
+diff --git a/supabase/migrations/20261211000065_tree_bonus_points.sql b/supabase/migrations/20261211000065_tree_bonus_points.sql
 new file mode 100644
-index 0000000..61317e6
+index 0000000..0996303
 --- /dev/null
-+++ b/supabase/migrations/20261211000064_tree_bonus_points.sql
-@@ -0,0 +1,122 @@
++++ b/supabase/migrations/20261211000065_tree_bonus_points.sql
+@@ -0,0 +1,129 @@
 +-- Shadow Tree bonus points count toward the weekly score.
 +--
 +-- The Shadow Tree app (same Supabase project) writes its bonuses to
@@ -502,8 +596,10 @@ index 0000000..61317e6
 +-- * Punishments are unaffected: they use band_per_category only.
 +-- * Finished weeks stay locked (compute_week never rewrites a finalized week).
 +-- * Shadow-only points (total_points - tree_bonus_points) still decide: the
-+--   cycle rank (The Eclipse at 10,490), the weekly recap's Green/Gray/Red, The
-+--   Ultimate Shadow's win weeks and tie-break, and every achievement badge.
++--   cycle rank (The Eclipse at 10,490), the weekly recap's Green/Gray/Red, the
++--   mentors' weekly digest (green/gray/red counts and "red week" flags), The
++--   Ultimate Shadow's win weeks and tie-break, and every achievement badge
++--   (including mentors who take part, migration 64).
 +--   The app's Ultimate, Journey and run-summary screens do the same (shadowPoints()).
 +-- * Lifetime and solo points may include Tree bonuses.
 +create or replace function pg_temp.patch(p_fn regprocedure, p_old text, p_new text) returns void language plpgsql as $$
@@ -590,6 +686,11 @@ index 0000000..61317e6
 +select pg_temp.patch('public.weekly_recaps(timestamptz)',
 +$o$and finalized and total_points >= v_green) loop$o$,
 +$n$and finalized and total_points - tree_bonus_points >= v_green) loop$n$);
++
++--    Mentors' weekly digest: green/gray/red counts and "red week" flags
++select pg_temp.patch('public.mentor_digests(timestamptz)',
++  'coalesce(ws.total_points, 0) as total,',
++  'coalesce(ws.total_points - ws.tree_bonus_points, 0) as total,');
 +
 +-- 4. The Ultimate Shadow: win weeks and the points tie-break use Shadow-only points
 +--    (the same bracket in crown_ultimate(), ultimate_cuts() and src/lib/ultimate.ts)

@@ -1,14 +1,16 @@
--- Rollback backup: live definitions of the 7 Shadow functions that the Shadow
--- migration "tree_bonus_points" patches, taken from the live database on
--- 2026-12-11, before any Shadow Tree or Shadow change was applied.
+-- Rollback backup: live definitions of the 8 Shadow functions that the Shadow
+-- migration 20261211000065_tree_bonus_points.sql patches, taken from the live
+-- database on 2026-12-11 (refreshed after mentor_badges was merged into Shadow main),
+-- before the Shadow change was applied.
 --
 -- To roll back: paste this whole file into the Supabase SQL editor and run it.
 -- Then drop the column: alter table public.weekly_scores drop column tree_bonus_points;
 --
 -- Verified: md5 of string_agg(pg_get_functiondef(oid) || E';\n', E'\n' order by proname)
--- for these 7 functions on live = 2f1fd05d949528f203a457ff7124d660 (31,834 bytes),
--- identical to the body below. Live includes the "mentor_badges" migration
--- (applied 2026-11-23 from the unmerged Shadow branch claude/loving-franklin-v7nte1).
+-- for these 8 functions on live = 4b264d61e1d5d10814a44e841894c977 (34,933 bytes),
+-- identical to the body below. The first 7 are unchanged since the first backup
+-- (md5 2f1fd05d949528f203a457ff7124d660); mentor_digests was added.
+-- Live already includes Shadow migration 64 (mentor_badges), now merged into main.
 
 CREATE OR REPLACE FUNCTION public.award_badges(p_user uuid, p_full boolean DEFAULT false, p_silent boolean DEFAULT false)
  RETURNS integer
@@ -460,6 +462,77 @@ begin
     end if;
   end if;
   return v_winner;
+end $function$
+;
+
+CREATE OR REPLACE FUNCTION public.mentor_digests(p_now timestamp with time zone DEFAULT now())
+ RETURNS integer
+ LANGUAGE plpgsql
+ SECURITY DEFINER
+ SET search_path TO 'public'
+AS $function$
+declare
+  m       record;
+  v_week  date;
+  v_today date;
+  v_n     int;
+  v_green int;
+  v_gray  int;
+  v_red   int;
+  v_flags text;
+  v_more  int;
+  v_body  text;
+  v_sent  int := 0;
+begin
+  for m in
+    select pr.id, pr.is_super_admin, (p_now at time zone pr.timezone) as local_at
+      from public.profiles pr
+     where pr.role = 'admin' and pr.status = 'active' and pr.is_mentor
+  loop
+    continue when extract(isodow from m.local_at) not in (1, 2)
+               or extract(hour from m.local_at) not between 9 and 20;
+    v_today := m.local_at::date;
+    v_week  := public.week_start(v_today) - 7;
+
+    with people as (
+      select u.id, u.display_name,
+             coalesce(ws.total_points, 0) as total,
+             (select count(*) from jsonb_each_text(coalesce(ws.band_per_category, '{}'::jsonb)) b where b.value = 'red') as reds,
+             v_today - (select max(e.entry_date) from public.daily_entries e where e.user_id = u.id) as idle
+        from public.profiles u
+        left join public.weekly_scores ws on ws.user_id = u.id and ws.week_start_date = v_week
+       where u.role = 'participant' and u.status = 'active' and u.mode = 'cohort'
+         and (m.is_super_admin
+              or exists (select 1 from public.cohort_mentors cm where cm.user_id = m.id and cm.cohort_id = u.cohort_id))
+    ), flagged as (
+      select display_name, total,
+             case when idle is null then 'no check-ins yet'
+                  when idle >= 3 then 'no check-in for ' || idle || ' days'
+                  when total = 0 then 'nothing logged last week'
+                  when total < 0.6 * 1049 then 'red week'
+                  else reds || ' red goals' end as why
+        from people
+       where idle is null or idle >= 3 or total < 0.6 * 1049 or reds >= 2
+    )
+    select (select count(*) from people),
+           (select count(*) from people where total >= 0.8 * 1049),
+           (select count(*) from people where total >= 0.6 * 1049 and total < 0.8 * 1049),
+           (select count(*) from people where total < 0.6 * 1049),
+           (select string_agg(f.display_name || ' (' || f.why || ')', ', ' order by f.total)
+              from (select * from flagged order by total limit 3) f),
+           (select greatest(count(*) - 3, 0) from flagged)
+      into v_n, v_green, v_gray, v_red, v_flags, v_more;
+    continue when v_n = 0;
+
+    v_body := 'Last week: ' || v_green || ' green, ' || v_gray || ' gray, ' || v_red || ' red.'
+      || case when v_flags is null then ' Everyone is on track.'
+              else ' Check in on: ' || v_flags || case when v_more > 0 then ' and ' || v_more || ' more' else '' end || '.' end;
+    perform public.notify(m.id, 'admin_digest',
+      'Weekly digest: ' || v_n || case when v_n = 1 then ' person' else ' people' end,
+      v_body, '/admin/people', 'digest:' || v_week);
+    v_sent := v_sent + 1;
+  end loop;
+  return v_sent;
 end $function$
 ;
 

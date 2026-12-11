@@ -1,5 +1,5 @@
 diff --git a/scripts/test-sql.mjs b/scripts/test-sql.mjs
-index d1cb294..6f766c1 100644
+index 0d5a1f6..b2e9aaa 100644
 --- a/scripts/test-sql.mjs
 +++ b/scripts/test-sql.mjs
 @@ -23,6 +23,16 @@ await db.exec(`
@@ -19,7 +19,7 @@ index d1cb294..6f766c1 100644
  `);
  
  const dir = fileURLToPath(new URL('../supabase/migrations/', import.meta.url));
-@@ -1395,4 +1405,165 @@ const hdPun = await one(`insert into punishments (user_id, week_start_date, cate
+@@ -1408,4 +1418,242 @@ const hdPun = await one(`insert into punishments (user_id, week_start_date, cate
  await db.query(`delete from cohort_mentors where user_id=$1`, [M2]);
  console.log('✓ pre-launch hardening: removed accounts, reading privacy, emblem art, no self-review');
  
@@ -130,6 +130,82 @@ index d1cb294..6f766c1 100644
 +  console.log('✓ Tree bonuses: achievement badges');
 +}
 +
++// --- Tree bonuses: mentors who take part (migration 64), Mentor Material, mentor digest ----
++{
++  // M2 takes part in their own journey and joins the badge test cohort for these checks
++  const m2Was = await one(`select cohort_id, mode, status, is_test, mentor_participates, timezone, is_mentor from profiles where id=$1`, [M2]);
++  await db.query(`update profiles set cohort_id=$2, mode='cohort', status='active', is_test=false, mentor_participates=true where id=$1`, [M2, bdCohort]);
++  assert.equal((await one(`select badge_eligible($1) e`, [M2])).e, true, 'M2 is a participating mentor');
++  const put = (id, wk, total, tree) => db.query(`insert into weekly_scores (user_id, week_start_date, total_points, tree_bonus_points, finalized)
++    values ($1, $2, $3, $4, true) on conflict (user_id, week_start_date)
++    do update set total_points = excluded.total_points, tree_bonus_points = excluded.tree_bonus_points, finalized = true`, [id, wk, total, tree]);
++
++  // badge_cohort_top: a participating mentor's Tree bonus can't make them #1 in the cohort
++  const MW = '2022-08-01';
++  await put(M2, MW, 900, 200);                 // 700 Shadow points
++  await put(B2, MW, 850, 0);                   // 850 Shadow points
++  assert.equal((await one(`select badge_cohort_top($1, $2) t`, [M2, MW])).t, false, 'a participating mentor\'s Tree bonus cannot make them #1');
++  assert.equal((await one(`select badge_cohort_top($1, $2) t`, [B2, MW])).t, true, 'and does not take #1 from a participant');
++  await put(M2, MW, 900, 0);                   // the same total without Tree: now M2 is #1
++  assert.equal((await one(`select badge_cohort_top($1, $2) t`, [M2, MW])).t, true);
++  assert.equal((await one(`select badge_cohort_top($1, $2) t`, [B2, MW])).t, false);
++  await db.query(`delete from weekly_scores where week_start_date=$1`, [MW]);
++  console.log('✓ Tree bonuses: #1 in the cohort with participating mentors (badge_cohort_top)');
++
++  // award_badges, Mentor Material: top 3 in the cohort over the program, on Shadow-only points
++  const psMM = await one(`select start_date, ultimate_winner, ultimate_winner_start from program_settings where id=1`);
++  const MS = '2022-01-03';
++  await db.query(`update program_settings set start_date=$1 where id=1`, [MS]);
++  const fill = async (treeB2, treeM2) => { for (let w = 0; w < 10; w++) {
++    const wk = new Date(Date.parse(MS) + w * 7 * 864e5).toISOString().slice(0, 10);
++    await put(B1, wk, 1000, 0); await put(B3, wk, 950, 0); await put(BT, wk, 900, 0);
++    await put(B2, wk, 1040, treeB2); await put(M2, wk, 1040, treeM2);   // 1,040 total; 740 Shadow points with 300 from Tree
++  } };
++  const mm = async (id) => (await one(`select count(*)::int n from badge_awards a join badge_definitions d on d.id = a.badge_id
++    where a.user_id=$1 and d.key='mentor_material' and a.period_key=$2`, [id, `cycle:${MS}`])).n;
++  await fill(300, 300);
++  for (const id of [B2, M2]) await as(null, `select award_badges($1, true, true)`, [id]);
++  assert.equal(await mm(B2), 0, 'Tree bonuses never earn Mentor Material');
++  assert.equal(await mm(M2), 0, 'not for a participating mentor either');
++  await fill(0, 0);                            // the same totals without Tree: both are top 2
++  for (const id of [B2, M2]) await as(null, `select award_badges($1, true, true)`, [id]);
++  assert.equal(await mm(B2), 1);
++  assert.equal(await mm(M2), 1, 'a participating mentor earns Mentor Material on Shadow points');
++  await db.query(`delete from badge_awards where user_id = any($1) and (period_key = $2 or period_key like 'week:2022-%')`, [[B2, M2], `cycle:${MS}`]);
++  await db.query(`delete from weekly_scores where week_start_date between $1::date and $1::date + 63`, [MS]);
++  await db.query(`update program_settings set start_date=$1, ultimate_winner=$2, ultimate_winner_start=$3 where id=1`,
++    [psMM.start_date, psMM.ultimate_winner, psMM.ultimate_winner_start]);
++  for (const id of [B1, B2, B3, BT, M2]) await db.query(`select refresh_cumulative($1)`, [id]);
++  console.log('✓ Tree bonuses: Mentor Material ranking (award_badges)');
++
++  // mentor_digests: a week green only thanks to Tree bonuses is gray in the mentors' digest
++  await db.query(`update profiles set cohort_id=$2, mode=$3, status=$4, is_test=$5, mentor_participates=$6 where id=$1`,
++    [M2, m2Was.cohort_id, m2Was.mode, m2Was.status, m2Was.is_test, m2Was.mentor_participates]);
++  const adWas = await one(`select timezone, is_mentor from profiles where id=$1`, [ADMIN]);
++  await db.query(`update profiles set timezone='UTC', is_mentor=true where id=$1`, [ADMIN]);
++  const DW = '2026-08-17';
++  const digestCounts = async () => {
++    await db.query(`delete from notifications where type='admin_digest'`);
++    await as(null, `select mentor_digests('2026-08-24 10:00+00')`);
++    const b = (await one(`select body from notifications where user_id=$1 and type='admin_digest'`, [ADMIN])).body;
++    const m = b.match(/^Last week: (\d+) green, (\d+) gray, (\d+) red\./);
++    return { green: +m[1], gray: +m[2], red: +m[3], body: b };
++  };
++  await put(U1, DW, 900, 200);                 // 900 total, 700 Shadow points: gray
++  const withTree = await digestCounts();
++  await put(U1, DW, 900, 0);                   // 900 Shadow points: green
++  const noTree = await digestCounts();
++  assert.equal(withTree.green, noTree.green - 1, 'the digest does not count a Tree-only green week as green');
++  assert.equal(withTree.gray, noTree.gray + 1, 'it counts it as gray, on Shadow-only points');
++  await put(U1, DW, 700, 200);                 // 500 Shadow points: red week
++  const redWeek = await digestCounts();
++  assert.equal(redWeek.red, noTree.red + 1, 'a week red on Shadow points is red in the digest');
++  await db.query(`delete from weekly_scores where user_id=$1 and week_start_date=$2`, [U1, DW]);
++  await db.query(`delete from notifications where type='admin_digest'`);
++  await db.query(`update profiles set timezone=$2, is_mentor=$3 where id=$1`, [ADMIN, adWas.timezone, adWas.is_mentor]);
++  console.log('✓ Tree bonuses: mentors\' weekly digest colors (mentor_digests)');
++}
++
 +// --- Tree bonuses count for everyone, whoever triggers the scoring ------------
 +// tree.bonus_points has row-level security (a member reads only their own rows).
 +// The scoring functions must run as their owner (SECURITY DEFINER), or a member
@@ -137,7 +213,8 @@ index d1cb294..6f766c1 100644
 +{
 +  const definers = ['compute_week(date)', 'refresh_current_week()', 'finalize_previous_week()', 'finalize_week(date)',
 +    'submit_checkin(jsonb,boolean,jsonb)', 'weekly_recaps(timestamptz)', 'crown_ultimate()', 'ultimate_cuts()',
-+    'award_badges(uuid,boolean,boolean)', 'badge_cohort_top(uuid,date)', 'refresh_cumulative(uuid)'];
++    'award_badges(uuid,boolean,boolean)', 'badge_cohort_top(uuid,date)', 'refresh_cumulative(uuid)',
++    'mentor_digests(timestamptz)'];
 +  for (const f of definers) {
 +    assert.equal((await one(`select prosecdef d from pg_proc where oid = $1::regprocedure`, [`public.${f}`])).d, true, `${f} runs as its owner`);
 +  }
@@ -370,12 +447,12 @@ index 805f3c4..1e9be04 100644
          : { data: [] };
        if (!live) return;
        // Everyone in a cohort competes; mentors don't
-diff --git a/supabase/migrations/20261211000064_tree_bonus_points.sql b/supabase/migrations/20261211000064_tree_bonus_points.sql
+diff --git a/supabase/migrations/20261211000065_tree_bonus_points.sql b/supabase/migrations/20261211000065_tree_bonus_points.sql
 new file mode 100644
-index 0000000..61317e6
+index 0000000..0996303
 --- /dev/null
-+++ b/supabase/migrations/20261211000064_tree_bonus_points.sql
-@@ -0,0 +1,122 @@
++++ b/supabase/migrations/20261211000065_tree_bonus_points.sql
+@@ -0,0 +1,129 @@
 +-- Shadow Tree bonus points count toward the weekly score.
 +--
 +-- The Shadow Tree app (same Supabase project) writes its bonuses to
@@ -390,8 +467,10 @@ index 0000000..61317e6
 +-- * Punishments are unaffected: they use band_per_category only.
 +-- * Finished weeks stay locked (compute_week never rewrites a finalized week).
 +-- * Shadow-only points (total_points - tree_bonus_points) still decide: the
-+--   cycle rank (The Eclipse at 10,490), the weekly recap's Green/Gray/Red, The
-+--   Ultimate Shadow's win weeks and tie-break, and every achievement badge.
++--   cycle rank (The Eclipse at 10,490), the weekly recap's Green/Gray/Red, the
++--   mentors' weekly digest (green/gray/red counts and "red week" flags), The
++--   Ultimate Shadow's win weeks and tie-break, and every achievement badge
++--   (including mentors who take part, migration 64).
 +--   The app's Ultimate, Journey and run-summary screens do the same (shadowPoints()).
 +-- * Lifetime and solo points may include Tree bonuses.
 +create or replace function pg_temp.patch(p_fn regprocedure, p_old text, p_new text) returns void language plpgsql as $$
@@ -478,6 +557,11 @@ index 0000000..61317e6
 +select pg_temp.patch('public.weekly_recaps(timestamptz)',
 +$o$and finalized and total_points >= v_green) loop$o$,
 +$n$and finalized and total_points - tree_bonus_points >= v_green) loop$n$);
++
++--    Mentors' weekly digest: green/gray/red counts and "red week" flags
++select pg_temp.patch('public.mentor_digests(timestamptz)',
++  'coalesce(ws.total_points, 0) as total,',
++  'coalesce(ws.total_points - ws.tree_bonus_points, 0) as total,');
 +
 +-- 4. The Ultimate Shadow: win weeks and the points tie-break use Shadow-only points
 +--    (the same bracket in crown_ultimate(), ultimate_cuts() and src/lib/ultimate.ts)
