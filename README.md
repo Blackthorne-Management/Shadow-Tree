@@ -5,8 +5,30 @@ A native skill-tree app for calisthenics, mobility and strength that syncs with 
 ## Status
 
 - **Phase 1, seed the map:** done. The skill map is turned into seed data and checked.
-- **Phase 2, database:** built and tested locally. **Not applied to the live database yet.** See [`docs/database.md`](docs/database.md).
-- Phase 3 (app shell) has not started.
+- **Phase 2, database:** done and live in the `tree` schema. See [`docs/database.md`](docs/database.md).
+- **Phases 3–5 (app, training, review):** built overnight and checked with tests and a web build. Not yet tried on an iPhone. Decisions made without the owner are in [`docs/overnight-decisions.md`](docs/overnight-decisions.md); the morning summary is [`docs/morning-summary.md`](docs/morning-summary.md).
+
+## Layout
+
+| Folder | Holds |
+| --- | --- |
+| `engine/` | The rules engine in plain TypeScript: plate math, progression, workout generator, placement, rank checks. Used by the app and the Edge Function. |
+| `app/` | The Expo (React Native) app. |
+| `supabase/migrations/` | The `tree` schema, its functions and storage buckets. |
+| `supabase/functions/generate-plan/` | The Edge Function that builds a member's week. `_shared/engine/` is a generated copy of `engine/` (`npm run sync:engine`). |
+| `tests/` | Engine tests and database tests (in-memory Postgres). |
+
+## Running the app
+
+1. Copy `app/.env.example` to `app/.env` and fill in the Supabase URL and publishable key (Supabase dashboard → Project Settings → API).
+2. In the Supabase dashboard, add `tree` to Project Settings → Data API → Exposed schemas. The app can't reach Tree's tables until this is done.
+3. Then:
+
+```bash
+cd app && npm ci && npx expo start
+```
+
+Scan the QR code with Expo Go on an iPhone.
 
 ## How the seed works
 
@@ -35,4 +57,4 @@ npm ci
 npm run check
 ```
 
-`npm run check` runs the type check, rebuilds the seed, validates it and runs every test, including the database tests (in-memory Postgres; no keys needed).
+`npm run check` runs the type check, rebuilds the seed, validates it and runs every test, including the database tests (in-memory Postgres; no keys needed). `npm run check:app` type-checks the app.
