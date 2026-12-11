@@ -1,6 +1,6 @@
 # Shadow change: Tree bonus points in the weekly score
 
-**Status:** the owner approved the design (Dec 11, 2026). Steps 1–5 are done: Shadow Tree's migrations and seed are live. Shadow's mentor-badges branch (migration 64, live since Nov 23) was merged into Shadow `main` (`662df68`), so this change is now migration **65**. Its diff is waiting for the owner's OK. Nothing in Shadow has been applied live or pushed for it yet.
+**Status:** the owner approved the design and migration 65 (Dec 11, 2026). Steps 1–9 are done; migration 65 is live. Steps 1–5 were: Shadow Tree's migrations and seed are live. Shadow's mentor-badges branch (migration 64, live since Nov 23) was merged into Shadow `main` (`662df68`), so this change is now migration **65**. Its diff is waiting for the owner's OK. Nothing in Shadow has been applied live or pushed for it yet.
 
 The full diff is below and in [`shadow-change.diff`](shadow-change.diff). It applies cleanly to Shadow `main` at `662df68`. In a copy of Shadow `main` with the diff applied, all four Shadow checks pass:
 
@@ -89,7 +89,8 @@ The project ref comes from `.env`, not from any file in either repo. Claude stop
 
 **In between: done Dec 11, 2026.** Shadow's mentor-badges branch was merged into `main` (`662df68`) after its four checks passed and its live functions were confirmed identical. This change was renumbered to 65 and retested on top of it.
 
-**The Shadow Routine** (following its CLAUDE.md)
+**The Shadow Routine** (following its CLAUDE.md). Steps 6–9 done Dec 11, 2026: migration 65 applied at 04:11 UTC (the owner waived the cron window, as no users are live). It runs as one transaction, proven with a failing probe. Live functions match the expected md5 `5f9e4dcea57b943530cc61932b82d28e`. Every total, cycle rank and rank is unchanged. The Shadow commit waits on branch `claude/jolly-cannon-v5j2vp` for step 11.
+
 
 6. Run `git pull --rebase origin main`, then apply `docs/shadow-change.diff` from this repo (`git apply`).
 7. Run all four Shadow checks: `tsc`, `test:sql`, `test:bracket`, `build`. All must pass.
