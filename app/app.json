@@ -1,0 +1,52 @@
+{
+  "expo": {
+    "name": "Shadow Tree",
+    "slug": "shadow-tree",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "dark",
+    "ios": {
+      "supportsTablet": false,
+      "bundleIdentifier": "com.blackthorne.shadowtree",
+      "infoPlist": {
+        "NSCameraUsageDescription": "Shadow Tree uses the camera to film skill videos and take your workout photo.",
+        "NSMicrophoneUsageDescription": "Skill videos are recorded with sound off by default; iOS asks for the microphone when recording video.",
+        "NSPhotoLibraryUsageDescription": "Pick a workout photo or a skill video you recorded in the last 7 days."
+      }
+    },
+    "android": {
+      "adaptiveIcon": {
+        "backgroundColor": "#E6F4FE",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "predictiveBackGestureEnabled": false
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    },
+    "plugins": [
+      "expo-router",
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Pick a workout photo or a skill video you recorded in the last 7 days.",
+          "cameraPermission": "Film skill videos and take your workout photo."
+        }
+      ],
+      "expo-video",
+      [
+        "expo-media-library",
+        {
+          "photosPermission": "Check the date of a skill video you pick, so it was recorded in the last 7 days."
+        }
+      ]
+    ],
+    "scheme": "shadowtree",
+    "experiments": {
+      "typedRoutes": false
+    }
+  }
+}

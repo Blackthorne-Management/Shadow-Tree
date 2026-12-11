@@ -10,7 +10,8 @@
     "typecheck": "tsc --noEmit -p .",
     "check": "npm run typecheck && npm run seed && npm run validate && tsx scripts/sync-engine.ts --check && npm test",
     "test:sql": "vitest run tests/sql",
-    "sync:engine": "tsx scripts/sync-engine.ts"
+    "sync:engine": "tsx scripts/sync-engine.ts",
+    "check:app": "npm --prefix app run typecheck"
   },
   "devDependencies": {
     "@electric-sql/pglite": "^0.3.0",
