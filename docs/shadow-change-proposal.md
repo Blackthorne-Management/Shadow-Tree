@@ -1,6 +1,6 @@
 # Shadow change: Tree bonus points in the weekly score
 
-**Status:** the owner approved the design and migration 65 (Dec 11, 2026). Steps 1–9 are done; migration 65 is live. Shadow Tree's migrations and seed are live. Shadow's mentor-badges branch (migration 64, live since Nov 23) was merged into Shadow `main` (`662df68`), so this change is now migration **65**. Its diff is waiting for the owner's OK. Nothing in Shadow has been applied live or pushed for it yet.
+**Status:** the owner approved the design and migration 65 (Dec 11, 2026). Steps 1–9 are done; migration 65 is live. Shadow Tree's migrations and seed are live. Shadow's mentor-badges branch (migration 64, live since Nov 23) was merged into Shadow `main` (`662df68`), so this change is now migration **65**. The Shadow app code is not on Shadow `main` yet: step 11 waits for the owner's OK on the step 9 report.
 
 The full diff is below and in [`shadow-change.diff`](shadow-change.diff). It applies cleanly to Shadow `main` at `662df68`. In a copy of Shadow `main` with the diff applied, all four Shadow checks pass:
 
