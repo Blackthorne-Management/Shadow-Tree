@@ -6,3 +6,4 @@ export * from './tree.ts';
 export * from './generator.ts';
 export * from './placement.ts';
 export * from './rank.ts';
+export * from './history.ts';
