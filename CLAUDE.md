@@ -17,4 +17,18 @@
 - Deadlift flexibility gates stay as written in the spec for now.
 - Tier II is the midpoint between Pass and Mastered, using Mastered's format, rounded toward easier. Where there's no clean midpoint, it's flagged for a hand-filled value.
 - Camera angle and equipment are inferred and marked for review.
-- Open, Phase 2: Shadow has no `points_ledger` table. Its points come from daily entries and weekly scores, so how Tree bonuses reach Shadow needs a decision.
+- Points: Tree writes `tree.bonus_points` (unique per source type and source ID). Shadow's weekly score would add it, capped at 25%. That Shadow change is in `docs/shadow-change-proposal.md` and **waits for the owner's approval**; never edit the Shadow repo without it.
+- Tier II values hand-filled in `seed/source/inferred-fields.json` are proposals until the owner OKs them.
+
+## Phase 2 choices made where the spec was silent (flagged to the owner)
+
+- Rust dims only Mastered (Tier III) skills, per the gate rules. Logging a set of the skill counts as training it.
+- Implied passes cover same-domain ancestors only, at Tier III where the edge is a mastery gate. They earn no unlock bonus.
+- The unlock bonus is paid once per skill, on its first approved video.
+- Ranks climb one at a time and are never taken away. Ring slots are distinct skills; a higher-ring skill may fill a lower slot. The 40% balance and the Engine cap of 2 are applied per requirement.
+- Placement claims open training (and filming) of the next skills.
+
+## Database
+
+- Migrations are in `supabase/migrations/`; the map loads from `supabase/seed/tree_seed.sql` (generated).
+- SQL tests are in `tests/sql/` (PGlite). See `docs/database.md`.

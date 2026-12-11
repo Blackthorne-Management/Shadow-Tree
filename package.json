@@ -8,9 +8,11 @@
     "validate": "tsx scripts/validate-seed.ts",
     "test": "vitest run",
     "typecheck": "tsc --noEmit -p .",
-    "check": "npm run typecheck && npm run seed && npm run validate && npm test"
+    "check": "npm run typecheck && npm run seed && npm run validate && npm test",
+    "test:sql": "vitest run tests/sql"
   },
   "devDependencies": {
+    "@electric-sql/pglite": "^0.3.0",
     "@types/node": "^26.6.12",
     "tsx": "^4.23.15",
     "typescript": "^7.0.2",

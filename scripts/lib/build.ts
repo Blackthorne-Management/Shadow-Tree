@@ -213,3 +213,37 @@ export function domainOrder(id: string): number {
 }
 
 export const isId = (s: string) => ID_RE.test(s);
+
+export interface RankRule {
+  rank: number;
+  name_male: string;
+  kanji_male: string;
+  meaning_male: string;
+  name_female: string;
+  kanji_female: string;
+  meaning_female: string;
+  requirement: Record<string, unknown>;
+  requirement_text: string;
+}
+
+export interface RankSource {
+  ranks: Record<string, { text: string; requirement: Record<string, unknown> }>;
+}
+
+/** Names from the spec's ladder, requirements from seed/source/rank-requirements.json. */
+export function buildRankRules(spec: Spec, source: RankSource): RankRule[] {
+  return spec.ranks.map((r) => {
+    const src = source.ranks[String(r.rank)];
+    if (!src) throw new Error(`Rank ${r.rank} is in the spec but not in seed/source/rank-requirements.json`);
+    if (src.text !== r.requirement) {
+      throw new Error(`Rank ${r.rank}: the spec says "${r.requirement}" but rank-requirements.json encodes "${src.text}". Update the JSON to match.`);
+    }
+    return {
+      rank: r.rank,
+      name_male: r.male.name, kanji_male: r.male.kanji, meaning_male: r.male.meaning,
+      name_female: r.female.name, kanji_female: r.female.kanji, meaning_female: r.female.meaning,
+      requirement: src.requirement,
+      requirement_text: r.requirement,
+    };
+  });
+}

@@ -38,6 +38,22 @@ export interface Spec {
   fwRanges: string[]; // "X3–X14", "X24–X28"
   goalPaths: { goal: string; path: string[]; line: number }[];
   muscleCoverageIds: { muscle: string; ids: string[] }[];
+  ranks: SpecRankRow[];
+}
+
+export interface SpecRankRow {
+  rank: number;
+  male: { name: string; kanji: string; meaning: string };
+  female: { name: string; kanji: string; meaning: string };
+  requirement: string;
+  line: number;
+}
+
+/** "Naegi 苗木 (sapling)" → parts */
+export function splitRankName(cell: string, line: number) {
+  const m = cell.match(/^(.+?) (\S+) \((.+)\)$/);
+  if (!m) throw new Error(`Spec line ${line}: can't read rank name "${cell}"`);
+  return { name: m[1]!, kanji: m[2]!, meaning: m[3]! };
 }
 
 const cells = (line: string) =>
@@ -70,6 +86,7 @@ export function parseSpec(markdown: string): Spec {
   const goalPaths: Spec['goalPaths'] = [];
   const muscleCoverageIds: Spec['muscleCoverageIds'] = [];
   const domainNames: Record<string, string> = {};
+  const ranks: SpecRankRow[] = [];
   let section = '';
 
   lines.forEach((raw, i) => {
@@ -90,6 +107,10 @@ export function parseSpec(markdown: string): Spec {
       const from = c[0]!.match(/^([A-Z]\d+)/)?.[1];
       const to = c[1]!.match(/^([A-Z]\d+)/)?.[1];
       if (from && to) support.push({ from, to, why: c[2] ?? '', line: lineNo });
+      return;
+    }
+    if (section === 'The ladder' && /^\d+$/.test(c[0] ?? '')) {
+      ranks.push({ rank: +c[0]!, male: splitRankName(c[1]!, lineNo), female: splitRankName(c[2]!, lineNo), requirement: c[3]!, line: lineNo });
       return;
     }
     if (section === 'Goal paths' && c[0] !== 'Goal') {
@@ -122,7 +143,7 @@ export function parseSpec(markdown: string): Spec {
   const fwLine = lines.find((l) => l.includes('hides barbell lifts (FW:')) ?? '';
   const fwRanges = (fwLine.match(/\(FW: ([^)]*)\)/)?.[1] ?? '').split(',').map((s) => s.trim()).filter(Boolean);
 
-  return { skills, support, mapSize: { nodes, perDomain, supportLinks }, domainNames, fwRanges, goalPaths, muscleCoverageIds };
+  return { skills, support, mapSize: { nodes, perDomain, supportLinks }, domainNames, fwRanges, goalPaths, muscleCoverageIds, ranks };
 }
 
 function ringNum(ring: string, line: number): number {

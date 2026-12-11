@@ -1,0 +1,177 @@
+[
+  {
+    "rank": 1,
+    "name_male": "Tane",
+    "kanji_male": "種",
+    "meaning_male": "seed",
+    "name_female": "Tane",
+    "kanji_female": "種",
+    "meaning_female": "seed",
+    "requirement": {
+      "special": "placement_and_first_workout"
+    },
+    "requirement_text": "Placement done + first workout with its photo"
+  },
+  {
+    "rank": 2,
+    "name_male": "Me",
+    "kanji_male": "芽",
+    "meaning_male": "sprout",
+    "name_female": "Me",
+    "kanji_female": "芽",
+    "meaning_female": "sprout",
+    "requirement": {
+      "rings": {
+        "0": 6
+      },
+      "min_domains": 3
+    },
+    "requirement_text": "6 R0 skills across 3+ domains"
+  },
+  {
+    "rank": 3,
+    "name_male": "Naegi",
+    "kanji_male": "苗木",
+    "meaning_male": "sapling",
+    "name_female": "Wakaba",
+    "kanji_female": "若葉",
+    "meaning_female": "young leaves",
+    "requirement": {
+      "rings": {
+        "0": 12,
+        "1": 4
+      },
+      "min_domains": 4
+    },
+    "requirement_text": "12 R0 + 4 R1 across 4+ domains"
+  },
+  {
+    "rank": 4,
+    "name_male": "Eda",
+    "kanji_male": "枝",
+    "meaning_male": "branch",
+    "name_female": "Tsubomi",
+    "kanji_female": "蕾",
+    "meaning_female": "bud",
+    "requirement": {
+      "rings": {
+        "1": 8,
+        "2": 3
+      },
+      "min_domains": 5,
+      "flex_mob": 1
+    },
+    "requirement_text": "8 R1 + 3 R2 across 5+ domains; 1+ Flexibility or Mobility skill"
+  },
+  {
+    "rank": 5,
+    "name_male": "Miki",
+    "kanji_male": "幹",
+    "meaning_male": "trunk",
+    "name_female": "Kaika",
+    "kanji_female": "開花",
+    "meaning_female": "first bloom",
+    "requirement": {
+      "rings": {
+        "1": 15,
+        "2": 8
+      },
+      "min_domains": 6,
+      "flex_mob": 2,
+      "mastered": 3
+    },
+    "requirement_text": "15 R1 + 8 R2 across 6+ domains; 2+ Flexibility or Mobility; 3 Mastered"
+  },
+  {
+    "rank": 6,
+    "name_male": "Kashi",
+    "kanji_male": "樫",
+    "meaning_male": "oak",
+    "name_female": "Gobuzaki",
+    "kanji_female": "五分咲き",
+    "meaning_female": "half bloom",
+    "requirement": {
+      "rings": {
+        "2": 12,
+        "3": 3
+      },
+      "min_domains": 6,
+      "mastered": 8
+    },
+    "requirement_text": "12 R2 + 3 R3 across 6+ domains; 8 Mastered"
+  },
+  {
+    "rank": 7,
+    "name_male": "Matsu",
+    "kanji_male": "松",
+    "meaning_male": "pine",
+    "name_female": "Mankai",
+    "kanji_female": "満開",
+    "meaning_female": "full bloom",
+    "requirement": {
+      "rings": {
+        "3": 8
+      },
+      "min_domains": 5,
+      "mastered": 15
+    },
+    "requirement_text": "8 R3 across 5+ domains; 15 Mastered"
+  },
+  {
+    "rank": 8,
+    "name_male": "Sugi",
+    "kanji_male": "杉",
+    "meaning_male": "cedar",
+    "name_female": "Hanafubuki",
+    "kanji_female": "花吹雪",
+    "meaning_female": "blossom storm",
+    "requirement": {
+      "rings": {
+        "3": 15,
+        "4": 3
+      },
+      "min_domains": 6,
+      "mastered": 25
+    },
+    "requirement_text": "15 R3 + 3 R4 across 6+ domains; 25 Mastered"
+  },
+  {
+    "rank": 9,
+    "name_male": "Kusunoki",
+    "kanji_male": "楠",
+    "meaning_male": "ancient camphor",
+    "name_female": "Yozakura",
+    "kanji_female": "夜桜",
+    "meaning_female": "night sakura",
+    "requirement": {
+      "rings": {
+        "4": 8,
+        "5": 1
+      },
+      "min_domains": 5,
+      "mastered": 40
+    },
+    "requirement_text": "8 R4 + 1 R5 across 5+ domains; 40 Mastered"
+  },
+  {
+    "rank": 10,
+    "name_male": "Sekaiju",
+    "kanji_male": "世界樹",
+    "meaning_male": "world tree",
+    "name_female": "Senbonzakura",
+    "kanji_female": "千本桜",
+    "meaning_female": "thousand cherry trees",
+    "requirement": {
+      "rings": {
+        "5": 5
+      },
+      "min_domains": 3,
+      "any_of": [
+        "F9",
+        "F10"
+      ],
+      "mastered": 60
+    },
+    "requirement_text": "5 R5 across 3+ domains + a full split (F9 or F10); 60 Mastered"
+  }
+]
