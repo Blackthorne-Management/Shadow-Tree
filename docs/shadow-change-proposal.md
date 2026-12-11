@@ -1,6 +1,6 @@
 # Shadow change: Tree bonus points in the weekly score
 
-**Status:** the owner approved the design and migration 65 (Dec 11, 2026). Steps 1–9 are done; migration 65 is live. Shadow Tree's migrations and seed are live. Shadow's mentor-badges branch (migration 64, live since Nov 23) was merged into Shadow `main` (`662df68`), so this change is now migration **65**. The Shadow app code is not on Shadow `main` yet: step 11 waits for the owner's OK on the step 9 report.
+**Status:** the owner approved the design and migration 65 (Dec 11, 2026). Done and live. Shadow Tree's migrations and seed are live. Shadow's mentor-badges branch (migration 64, live since Nov 23) was merged into Shadow `main` (`662df68`), so this change is now migration **65**. All steps 1–12 are done: the Shadow app code is on Shadow `main` (`bb0e2dc`) and live on Netlify. Step 13 (exposing the `tree` schema) is the owner's, for Phase 3.
 
 The full diff is below and in [`shadow-change.diff`](shadow-change.diff). It applies cleanly to Shadow `main` at `662df68`. In a copy of Shadow `main` with the diff applied, all four Shadow checks pass:
 
@@ -101,6 +101,12 @@ The project ref comes from `.env`, not from any file in either repo. Claude stop
    - running `refresh_current_week()` (what the app does when Home opens) changes nobody's `total_points` compared with the snapshot, apart from check-ins logged in between.
 
    **Stop and report.**
+Steps 10–12 done Dec 11, 2026:
+- HANDOFF and the session log were updated. The commit was brought onto `main`, the four checks passed, and it was pushed at 04:17 UTC. The new build was live at 04:18.
+- The live API accepted the new column before the push.
+- With the same sample data, the old build and the new live build show identical text on Today, Leaderboard, Journey and Ultimate. There were no console errors about `tree_bonus_points`.
+- Live dry run of the weekly recap for the week of Nov 30 (rolled back): the new code produced the same 4 recaps word for word as the ones sent Dec 7.
+
 10. Update Shadow's `HANDOFF.md` (new column, new migration, the Shadow-only points rule) and add a dated line to the session log in `docs/handoff-from-chats.md`.
 11. Commit to `main` and push. Netlify deploys the screens in 1–2 minutes. This must come **after step 8**, because the screens now ask for `tree_bonus_points`.
 12. Check the live app. Claude never signs in with test accounts, so Claude:
