@@ -34,11 +34,10 @@ These are D1–D26 in [`overnight-decisions.md`](overnight-decisions.md). The on
 
 1. **Expose the `tree` schema.** In Supabase, open Project Settings → Data API → Exposed schemas and add `tree`. Until then the app can't reach its data.
 2. **Create `app/.env`.** Copy `app/.env.example` and fill in the project URL and publishable key (Project Settings → API). Then run `cd app && npm ci && npx expo start` and open it in Expo Go on your iPhone.
-3. **Approve the live database step,** if it's still waiting. See "Live database" below.
-4. **Decide on video storage.** Skill videos could fill the free plan's storage. Options: keep videos only until they're reviewed, or upgrade later. Nothing is stored until people use the app.
-5. **Name the coaches.** Add the people who can judge R5 videos and appeals to `tree.reviewers`. I can do this once you tell me who.
-6. **Review the Shadow sync proposal.** It lets a Tree workout tick off Shadow's workout too. It's in [`shadow-sync-proposal.md`](shadow-sync-proposal.md) and is not applied, because it changes Shadow's tables.
-7. **Carried over:** turn on 2FA and leaked-password protection in Supabase. Shadow's leftover branch can be deleted.
+3. **Decide on video storage.** Skill videos could fill the free plan's storage. Options: keep videos only until they're reviewed, or upgrade later. Nothing is stored until people use the app.
+4. **Name the coaches.** Add the people who can judge R5 videos and appeals to `tree.reviewers`. I can do this once you tell me who.
+5. **Review the Shadow sync proposal.** It lets a Tree workout tick off Shadow's workout too. It's in [`shadow-sync-proposal.md`](shadow-sync-proposal.md) and is not applied, because it changes Shadow's tables.
+6. **Carried over:** turn on 2FA and leaked-password protection in Supabase. Shadow's leftover branch can be deleted.
 
 ## What's left (later phases)
 
@@ -49,4 +48,12 @@ These are D1–D26 in [`overnight-decisions.md`](overnight-decisions.md). The on
 
 ## Live database
 
-LIVE_STATUS
+Done tonight. Everything stayed in the `tree` schema and Tree's own storage, and no Shadow table or function was touched.
+
+- Migrations 3 (workouts, videos, reviews), 4 (two private storage buckets) and 5 (a small security fix) are applied.
+- One seed row was corrected: Engine skill E4, Tier II is now "6.5 min unbroken". It had been read as 6 reps.
+- The `generate-plan` Edge Function is deployed. Called without a login, it answers "not signed in", as it should.
+- Security advisor: no Tree warnings left. Shadow's existing warnings are unchanged, including leaked-password protection, which you need to turn on.
+- No one has a Tree account yet, so there's no data to check beyond that.
+
+How the Edge Function was deployed: it went up as one bundled file, made with `npx esbuild supabase/functions/generate-plan/index.ts --bundle --format=esm --platform=neutral --external:npm:*`. Redeploy the same way, or run `supabase functions deploy generate-plan` from a computer.
