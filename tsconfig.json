@@ -12,5 +12,5 @@
     "noEmit": true,
     "allowImportingTsExtensions": true
   },
-  "include": ["scripts", "tests"]
+  "include": ["scripts", "tests", "engine"]
 }

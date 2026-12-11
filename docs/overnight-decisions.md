@@ -1,0 +1,35 @@
+# Overnight decisions log (Dec 11, 2026)
+
+Rael asked for an overnight build of Phases 3 onward with no stops: where the spec is silent, pick a sensible default, write it here and keep going. Each line says what was decided and how to change it. Nothing here is final; say the word and it changes.
+
+## Ground rules I kept
+
+- Live database changes stay inside the `tree` schema (plus two private storage buckets for Tree). No Shadow table or function was changed tonight.
+- Nothing that costs money was turned on.
+- The Shadow side of "a Tree workout marks Shadow's workout done" needs a change to Shadow's tables, so it is written up as a proposal, not applied (see D14).
+
+## Decisions
+
+| # | Area | Decision | Why / how to change |
+| --- | --- | --- | --- |
+| D1 | Code layout | Pure engine code (plate math, progression, generator, placement) lives in `engine/`, plain TypeScript with no dependencies. The app (`app/`) and the plan Edge Function both import the same files. | One rules engine, tested once, used in both places. |
+| D2 | Ranges | Rep targets use a 2-rep range below the target (target 8 = range 6–8). Holds use 80–100% of the target. Load work uses fixed rep ranges per track: 5–8 strength, 8–12 aesthetics (Tsubasa, Momo). | The spec says "top of range" without giving the width. Change `REP_RANGE_WIDTH` / `HOLD_RANGE_FLOOR` in `engine/progression.ts`. |
+| D3 | "Clearly more" | A logged set counts as clearly more than prescribed at +3 reps, +25% hold time, or +5% load at the same reps. | Spec gives no threshold. `engine/progression.ts`. |
+| D4 | Stalls | "No progress" means the best set did not improve over 3 logged sessions of that exercise. The engine then suggests a support skill or the easier parent skill. | Spec: "No progress for 3 sessions". |
+| D5 | Deload | Deload weeks halve the number of sets (rounded up) and keep the targets. Every 5th training week, or when 2+ exercises stall in one week. | Spec: "about 50% volume". |
+| D6 | Below the bar | If a target weight is lighter than anything the equipment can load, the plan uses the lightest loadable weight and marks it "lightest you can load" (it never invents a weight). | Spec says round down; with nothing lower, this is the only honest option. |
+| D7 | Lower-body jump | Lower-body barbell lifts go up 5 kg / 10 lb per step when loadable, otherwise the smallest jump. Upper body always the smallest jump. | Spec: "lower body up to 10 lb (5 kg)". |
+| D8 | Sets per session | Working sets per session: 30 min = 10, 45 = 15, 60 = 20, 75 = 24. | Rough 2.5–3 min per set with rest. `engine/generator.ts`. |
+| D9 | What the plan trains | For each line of the tree the plan trains the member's current skill (highest passed or claimed, not yet Mastered) for volume, plus 1–2 practice sets of the next available skill. Goal-path skills come first. | Spec says the generator "prioritizes their path"; it doesn't say how many skills per session. |
+| D10 | Placement questions | Onboarding asks 3–4 yes/no questions per domain, starting mid-line and moving up or down (binary search over that domain's main line). A "yes" claims the skill at Tier I; the ancestors are claimed automatically. | Spec: "a few yes/no questions per domain, starting mid-line". The main lines are listed in `engine/placement.ts`. |
+| D11 | R0–R2 video check | Until the on-device pose check is built (Phase 6), R0–R2 videos are approved when submitted ("automatic" route), and 10% are picked at random for a human audit. An audit "reject" removes the pass and the bonus. | Spec puts the pose check in Phase 6 but unlocks in Phase 4. The alternative is that no one can unlock anything until Phase 6. Change in `tree.submit_attempt`. |
+| D12 | Peer review | R3–R4: 3 approvals decide. 2 "re-record" votes send it back; 2 "reject" votes reject it. Up to 5 peers are asked (users with a domain rank at that ring or higher in that domain). A coach's single vote decides. Rejected clips get one appeal, which goes to a coach. | Spec: "3 peer approvals ... or 1 coach". Vote thresholds for re-record and reject were not given. |
+| D13 | Coaches | Tree has its own `tree.reviewers` list (coach or admin), managed by the owner. It is not read from Shadow's roles yet. | Keeps Shadow untouched; can be linked to Shadow's mentor list later. |
+| D14 | Shadow check-in from Tree | Tree writes bonus points now (this already reaches Shadow's weekly score). Marking Shadow's daily workout done from a Tree photo needs a change to Shadow's `workouts` table, so it is written as a proposal in `docs/shadow-sync-proposal.md` and not applied. | CLAUDE.md: never alter Shadow's tables without approval. |
+| D15 | Shadow photos in Tree | A Shadow workout with a photo on the same local date counts as the photo for that day's Tree session (read-only lookup of Shadow's `workouts`). | Spec: "one photo, taken in either app". Read-only, so no Shadow change. |
+| D16 | Engine benchmarks | Reported in the app (self-report), +5 bonus, at most 2 per week, and only counted once that day's session has its photo. A reported Engine benchmark passes the E skill (Engine is self-reported by design, capped at 2 skills per rank requirement). | Spec section on Engine. |
+| D17 | Storage | Two private buckets: `tree-videos` (50 MB per file, video only) and `tree-photos` (10 MB, images). Each member can only read and write their own folder; reviewers read videos routed to them through signed links made by the server. | Video storage is the main cost risk on the free plan. Nothing is uploaded until people use the app. Rael should decide on video storage before launch (see the morning summary). |
+| D18 | Units in the database | Loads are stored in kg; the app converts for lb users and plate math runs in the member's units. | One unit in the database keeps comparisons simple. |
+| D19 | Cardio target | 150 min moderate or 75 min vigorous a week (1 vigorous minute = 2 moderate), shown as one progress bar. | Spec default. |
+| D20 | Plan generation | The plan is built by an Edge Function (`generate-plan`) when the member asks for it and once a week. The same engine also runs in the app if the function is unreachable, so the app always works. | Spec: rules engine in an Edge Function. |
+| D21 | App platform for checking | The app is checked as a web build in a headless browser here (no iOS simulator in the cloud). iOS-only pieces (camera) are written but untested on a device. | No Mac in a cloud session. |
