@@ -372,10 +372,10 @@ index 805f3c4..1e9be04 100644
        // Everyone in a cohort competes; mentors don't
 diff --git a/supabase/migrations/20261211000064_tree_bonus_points.sql b/supabase/migrations/20261211000064_tree_bonus_points.sql
 new file mode 100644
-index 0000000..f50ec1b
+index 0000000..61317e6
 --- /dev/null
 +++ b/supabase/migrations/20261211000064_tree_bonus_points.sql
-@@ -0,0 +1,121 @@
+@@ -0,0 +1,122 @@
 +-- Shadow Tree bonus points count toward the weekly score.
 +--
 +-- The Shadow Tree app (same Supabase project) writes its bonuses to
@@ -404,16 +404,11 @@ index 0000000..f50ec1b
 +alter table public.weekly_scores add column if not exists tree_bonus_points int not null default 0;
 +
 +-- 1. Weekly score: add the capped Tree bonus
++-- (The live function has its comments stripped, so no pattern below spans a comment line.)
 +select pg_temp.patch('public.compute_week(date)',
 +$o$  ranked as (
 +    select cat.*, coalesce(b.pts, 0) as bonus_pts,
-+           cat.total_cat + coalesce(b.pts, 0) as total,
-+           -- Mentors are scored but unranked: they can't take a place or "most consistent"
-+           case when not cat.is_mentor then
-+             rank() over (partition by cat.is_mentor order by cat.total_cat + coalesce(b.pts, 0) desc, cat.greens desc)
-+           end as rnk
-+      from cat left join bonus b on b.user_id = cat.user_id
-+  )$o$,
++           cat.total_cat + coalesce(b.pts, 0) as total,$o$,
 +$n$  tree as (
 +    select tb.user_id, sum(tb.points) as pts
 +      from tree.bonus_points tb
@@ -430,9 +425,15 @@ index 0000000..f50ec1b
 +  ),
 +  ranked as (
 +    select capped.*,
-+           total_cat + bonus_pts + tree_pts as total,
-+           -- Mentors are scored but unranked: they can't take a place or "most consistent"
-+           case when not is_mentor then
++           total_cat + bonus_pts + tree_pts as total,$n$);
++
++select pg_temp.patch('public.compute_week(date)',
++$o$           case when not cat.is_mentor then
++             rank() over (partition by cat.is_mentor order by cat.total_cat + coalesce(b.pts, 0) desc, cat.greens desc)
++           end as rnk
++      from cat left join bonus b on b.user_id = cat.user_id
++  )$o$,
++$n$           case when not is_mentor then
 +             rank() over (partition by is_mentor order by total_cat + bonus_pts + tree_pts desc, greens desc)
 +           end as rnk
 +      from capped
