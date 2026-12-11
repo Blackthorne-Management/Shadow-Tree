@@ -2913,20 +2913,20 @@
     "skill_id": "V10",
     "sex": "male",
     "tier": 2,
-    "text": "2x3 per side",
+    "text": "2x3 lowers per side",
     "parsed": {
       "sets": 2,
       "reps": 3,
       "per_side": true
     },
-    "source": "computed",
-    "note": "Midpoint between Pass and Mastered"
+    "source": "manual",
+    "note": "Filled by hand in seed/source/inferred-fields.json"
   },
   {
     "skill_id": "V10",
     "sex": "male",
     "tier": 3,
-    "text": "3x3 per side",
+    "text": "3x3 lowers per side",
     "parsed": {
       "sets": 3,
       "reps": 3,
@@ -2950,20 +2950,20 @@
     "skill_id": "V10",
     "sex": "female",
     "tier": 2,
-    "text": "2x3 per side",
+    "text": "2x3 lowers per side",
     "parsed": {
       "sets": 2,
       "reps": 3,
       "per_side": true
     },
-    "source": "computed",
-    "note": "Midpoint between Pass and Mastered"
+    "source": "manual",
+    "note": "Filled by hand in seed/source/inferred-fields.json"
   },
   {
     "skill_id": "V10",
     "sex": "female",
     "tier": 3,
-    "text": "3x3 per side",
+    "text": "3x3 lowers per side",
     "parsed": {
       "sets": 3,
       "reps": 3,
@@ -9425,9 +9425,9 @@
     "skill_id": "F6",
     "sex": "male",
     "tier": 2,
-    "text": "Chest within 30 cm of floor",
+    "text": "Chest within 22 cm of floor",
     "parsed": {
-      "cm": 30
+      "cm": 22
     },
     "source": "manual",
     "note": "Filled by hand in seed/source/inferred-fields.json"
@@ -9456,9 +9456,9 @@
     "skill_id": "F6",
     "sex": "female",
     "tier": 2,
-    "text": "Chest within 30 cm of floor",
+    "text": "Chest within 22 cm of floor",
     "parsed": {
-      "cm": 30
+      "cm": 22
     },
     "source": "manual",
     "note": "Filled by hand in seed/source/inferred-fields.json"

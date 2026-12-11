@@ -1,38 +1,73 @@
-# Proposed change to The Shadow Routine: Tree bonus points in the weekly score
+# Shadow change: Tree bonus points in the weekly score
 
-**Status: waiting for the owner's approval. Nothing in the Shadow repo or database has changed.**
+**Status:** the owner approved the design (Dec 11, 2026). **This exact diff still needs their OK.** Nothing has been applied to the live database or pushed to the Shadow repo.
 
-This was tested in a throwaway copy of the Shadow repo: Shadow's full SQL test suite passes with it, including the new test.
+The full diff is below and in [`shadow-change.diff`](shadow-change.diff). It applies cleanly to Shadow `main` at `fd0f032`. In a copy of the Shadow repo with the diff applied, all four Shadow checks pass:
 
-## What it does
+- `tsc`
+- `test:sql`, including 4 new tests
+- `test:bracket`, including 1 new test
+- `build`
 
-- `weekly_scores` gets one new column, `tree_bonus_points` (default 0).
-- `compute_week` adds each member's Tree bonus for the week, from `tree.bonus_points`, to `total_points`. It's capped at 25% of their Shadow points that week (goals plus bonus challenges).
-- The leaderboard, home screen and recaps already read `total_points`, so **no front-end change is needed**.
-- **Not affected:**
-  - Punishments: they read `band_per_category` only.
-  - Finished weeks: they stay locked.
-  - The Eclipse: the cycle rank sums `total_points - tree_bonus_points`, so a perfect cycle still means 10,490 Shadow points.
+## What changes in Shadow
 
-## Side effects to know about
+| Area | Change |
+| --- | --- |
+| Database | `weekly_scores.tree_bonus_points`, a new column with default 0 |
+| Weekly score (`compute_week`) | Adds the week's Tree bonus to `total_points`, capped at 25% of the week's Shadow points (goals plus challenges). The leaderboard and Home show it with no screen changes. |
+| The Eclipse (`refresh_cumulative`) | Cycle rank counts Shadow-only points |
+| Weekly recap (`weekly_recaps`) | Green/Gray/Red and the green streak use Shadow-only points. The title still shows the full total. |
+| The Ultimate Shadow (`crown_ultimate`, `ultimate_cuts`, `src/lib/ultimate.ts`) | Win weeks **and the points tie-break** use Shadow-only points |
+| Badges (`award_badges`, `badge_cohort_top`) | Green Week, Perfect Week and the other week-points badges, #1 in the cohort, and Mentor Material use Shadow-only points |
+| App screens | The Ultimate page, the Ultimate cut popup, Journey's week colors and green streaks, and the run summary's green-week count use `shadowPoints()` |
+| Unchanged | Punishments (they read goal colors only), lifetime points, solo points, and the leaderboard order (Tree bonuses do count there) |
 
-`total_points` can now go above 1,049 in a week, up to 1,049 plus 25%. These Shadow features read `total_points` and would see Tree bonuses:
+Two things go slightly beyond the list you gave:
 
-- the weekly recap's Green/Gray/Red color;
-- The Ultimate Shadow "win" weeks (80% of 1,049);
-- achievement badges that compare totals;
-- solo and lifetime points.
+- **Ultimate tie-break.** Shadow-only points now also break ties in The Ultimate Shadow, not only decide win weeks, because it decides an Eclipse. Reverting is a one-line change.
+- **Journey and run summary.** These screens use the same Green/Gray/Red rule as the recap, so they changed too.
 
-If any of these should ignore Tree bonuses, each is a one-line change like the Eclipse one.
+## Apply steps, in order (after the owner's OK)
 
-## Order of operations
+The project ref comes from `.env`, not from any file in either repo.
 
-1. Apply Shadow Tree's migrations, which create `tree.bonus_points`.
-2. Then apply this Shadow migration. Shadow's test file gets a stub of `tree.bonus_points`, the same way it stubs `auth`.
+**Shadow Tree (this repo)**
 
-## New Shadow migration: `supabase/migrations/20261211000064_tree_bonus_points.sql`
+1. Run `npm run check` here. It must pass.
+2. Apply `supabase/migrations/20261211000001_tree_schema.sql` with the Supabase connector's `apply_migration`, named `tree_schema`.
+3. Apply `supabase/migrations/20261211000002_tree_logic.sql` the same way, named `tree_logic`.
+4. Load `supabase/seed/tree_seed.sql` (190 KB) with `execute_sql`, in three parts: skills, then edges, then standards plus ranks.
+5. Check the load:
+   - counts are 207 skills, 280 edges, 1,242 standards and 10 ranks;
+   - `get_advisors` shows no new security warnings for the `tree` schema.
+
+**The Shadow Routine** (one session, following its CLAUDE.md)
+
+6. Run `git pull --rebase origin main`, then apply `docs/shadow-change.diff` from this repo (`git apply`).
+7. Run all four Shadow checks: `tsc`, `test:sql`, `test:bracket`, `build`. All must pass.
+8. Apply the Shadow migration `20261211000064_tree_bonus_points.sql` with `apply_migration`, named `tree_bonus_points`. **This must come after step 2,** because Shadow's weekly score reads `tree.bonus_points`.
+9. Check live:
+   - `weekly_scores.tree_bonus_points` exists and is 0 everywhere;
+   - running `compute_week` for the current week changes nobody's `total_points`.
+10. Update Shadow's `HANDOFF.md` (new column, new migration, the Shadow-only points rule) and add a dated line to the session log in `docs/handoff-from-chats.md`.
+11. Commit to `main` and push. Netlify deploys the screens in 1–2 minutes. This must come **after step 8**, because the screens now ask for `tree_bonus_points`.
+12. Look at the live app: Home, leaderboard, Journey, and the Ultimate page should look exactly as before, since nobody has Tree bonuses yet.
+
+**Later (owner, any time before Phase 3 needs it)**
+
+13. In the Supabase dashboard, go to **Project Settings → Data API → Exposed schemas** and add `tree`.
+
+**If something goes wrong:** undo in reverse order. Revert the Shadow app commit, then restore the Shadow functions from the previous migrations, then drop the column. Only after that can the `tree` schema be dropped, because Shadow's weekly score reads from it.
+
+## The diff
 
 ```diff
+diff --git a/supabase/migrations/20261211000064_tree_bonus_points.sql b/supabase/migrations/20261211000064_tree_bonus_points.sql
+new file mode 100644
+index 0000000..f50ec1b
+--- /dev/null
++++ b/supabase/migrations/20261211000064_tree_bonus_points.sql
+@@ -0,0 +1,121 @@
 +-- Shadow Tree bonus points count toward the weekly score.
 +--
 +-- The Shadow Tree app (same Supabase project) writes its bonuses to
@@ -46,8 +81,11 @@ If any of these should ignore Tree bonuses, each is a one-line change like the E
 +--   total_points, so the leaderboard, home screen and recaps show it.
 +-- * Punishments are unaffected: they use band_per_category only.
 +-- * Finished weeks stay locked (compute_week never rewrites a finalized week).
-+-- * The cycle rank ladder (The Eclipse at 10,490) counts Shadow points only, so
-+--   a perfect cycle still means a perfect cycle.
++-- * Shadow-only points (total_points - tree_bonus_points) still decide: the
++--   cycle rank (The Eclipse at 10,490), the weekly recap's Green/Gray/Red, The
++--   Ultimate Shadow's win weeks and tie-break, and every achievement badge.
++--   The app's Ultimate, Journey and run-summary screens do the same (shadowPoints()).
++-- * Lifetime and solo points may include Tree bonuses.
 +create or replace function pg_temp.patch(p_fn regprocedure, p_old text, p_new text) returns void language plpgsql as $$
 +declare def text := pg_get_functiondef(p_fn);
 +begin
@@ -121,12 +159,204 @@ If any of these should ignore Tree bonuses, each is a one-line change like the E
 +$n$             coalesce((select sum(ws.total_points - ws.tree_bonus_points) from public.weekly_scores ws
 +                        where ws.user_id = pr.id
 +                          and (v_start is null$n$);
-```
-
-## Shadow test changes: `scripts/test-sql.mjs`
-
-```diff
-@@ -23,6 +23,11 @@
++
++-- 3. Weekly recap: the week's color and green streak use Shadow-only points
++select pg_temp.patch('public.weekly_recaps(timestamptz)',
++$o$    v_color := case when s.total_points >= v_green then 'Green'
++                    when s.total_points >= 0.6 * 1049 then 'Gray' else 'Red' end;$o$,
++$n$    v_color := case when s.total_points - s.tree_bonus_points >= v_green then 'Green'
++                    when s.total_points - s.tree_bonus_points >= 0.6 * 1049 then 'Gray' else 'Red' end;$n$);
++select pg_temp.patch('public.weekly_recaps(timestamptz)',
++$o$and finalized and total_points >= v_green) loop$o$,
++$n$and finalized and total_points - tree_bonus_points >= v_green) loop$n$);
++
++-- 4. The Ultimate Shadow: win weeks and the points tie-break use Shadow-only points
++--    (the same bracket in crown_ultimate(), ultimate_cuts() and src/lib/ultimate.ts)
++select pg_temp.patch('public.crown_ultimate()', 'ws.total_points >= 0.8 * 1049', '(ws.total_points - ws.tree_bonus_points) >= 0.8 * 1049');
++select pg_temp.patch('public.crown_ultimate()', 'coalesce(sum(ws.total_points), 0) as pts', 'coalesce(sum(ws.total_points - ws.tree_bonus_points), 0) as pts');
++select pg_temp.patch('public.ultimate_cuts()', 'ws.total_points >= 0.8 * 1049', '(ws.total_points - ws.tree_bonus_points) >= 0.8 * 1049');
++select pg_temp.patch('public.ultimate_cuts()', 'coalesce(sum(ws.total_points), 0) as pts', 'coalesce(sum(ws.total_points - ws.tree_bonus_points), 0) as pts');
++
++-- 5. Achievement badges: Shadow-only points
++--    #1 in the cohort that week
++select pg_temp.patch('public.badge_cohort_top(uuid,date)', 'me.total_points', '(me.total_points - me.tree_bonus_points)');
++select pg_temp.patch('public.badge_cohort_top(uuid,date)', 'max(o.total_points)', 'max(o.total_points - o.tree_bonus_points)');
++--    Green Week, Perfect Week (and every badge built on the week's points)
++select pg_temp.patch('public.award_badges(uuid,boolean,boolean)',
++  'select ws.week_start_date, ws.total_points, ws.category_scores,',
++  'select ws.week_start_date, ws.total_points - ws.tree_bonus_points, ws.category_scores,');
++--    Mentor Material: top 3 in the cohort over the program
++select pg_temp.patch('public.award_badges(uuid,boolean,boolean)',
++  'rank() over (order by sum(o.total_points) desc)',
++  'rank() over (order by sum(o.total_points - o.tree_bonus_points) desc)');
+diff --git a/src/lib/ultimate.ts b/src/lib/ultimate.ts
+index aec1394..f98b0e5 100644
+--- a/src/lib/ultimate.ts
++++ b/src/lib/ultimate.ts
+@@ -16,7 +16,12 @@ export const CUT_WEEKS = [2, 4, 6, 7, 8, 9, 10];
+ export const PROGRAM_WEEKS = 10;
+ 
+ export interface Contender { id: string; display_name: string; cohort_id: string | null; sex: 'male' | 'female' | null; rank_level: number }
+-export interface ContenderWeek { user_id: string; week_start_date: string; total_points: number | string }
++export interface ContenderWeek { user_id: string; week_start_date: string; total_points: number | string; tree_bonus_points?: number | string | null }
++
++/** Shadow-only points: the week's total minus Shadow Tree bonuses. Green weeks,
++ *  checkpoint wins and the bracket's tie-break never count Tree bonuses. */
++export const shadowPoints = (r: { total_points: number | string; tree_bonus_points?: number | string | null }) =>
++  Number(r.total_points) - Number(r.tree_bonus_points ?? 0);
+ 
+ export interface Standing {
+   person: Contender;
+@@ -64,7 +69,7 @@ export function buildBracket(people: Contender[], rows: ContenderWeek[], start:
+       const w = weekOf.get(r.week_start_date);
+       if (!w) continue;
+       const a = pts.get(r.user_id) ?? Array(PROGRAM_WEEKS + 1).fill(0);
+-      a[w] = Number(r.total_points);
++      a[w] = shadowPoints(r);
+       pts.set(r.user_id, a);
+     }
+   }
+diff --git a/src/lib/types.ts b/src/lib/types.ts
+index 85a97bd..ba8537c 100644
+--- a/src/lib/types.ts
++++ b/src/lib/types.ts
+@@ -118,6 +118,8 @@ export interface WeeklyScore {
+   total_category_points: number;
+   bonus_points: number;
+   total_points: number;
++  /** Shadow Tree bonus inside total_points (capped at 25%); never counts toward green weeks, wins, badges or the cycle rank */
++  tree_bonus_points: number;
+   /** strict % of the full weekly target — drives punishments */
+   band_per_category: Partial<Record<Category, Band>>;
+   /** pace-adjusted — drives leaderboard dots / home colors */
+diff --git a/src/pages/Ultimate.tsx b/src/pages/Ultimate.tsx
+index 805f3c4..1e9be04 100644
+--- a/src/pages/Ultimate.tsx
++++ b/src/pages/Ultimate.tsx
+@@ -107,7 +107,7 @@ export default function Ultimate() {
+       const start = (program?.start_date as string | null) ?? null;
+       setProgramStart(start);
+       const { data: rows } = start
+-        ? await supabase.from('weekly_scores').select('user_id,week_start_date,total_points').gte('week_start_date', start)
++        ? await supabase.from('weekly_scores').select('user_id,week_start_date,total_points,tree_bonus_points').gte('week_start_date', start)
+         : { data: [] };
+       if (!live) return;
+       // Everyone in a cohort competes; mentors don't
+diff --git a/src/components/LoginPopups.tsx b/src/components/LoginPopups.tsx
+index 8743941..053f88d 100644
+--- a/src/components/LoginPopups.tsx
++++ b/src/components/LoginPopups.tsx
+@@ -115,7 +115,7 @@ export default function LoginPopups() {
+       if (start) {
+         const [{ data: people }, { data: rows }] = await Promise.all([
+           supabase.from('profiles').select('id,display_name,cohort_id,sex,rank_level,role,status').eq('mode', 'cohort'),
+-          supabase.from('weekly_scores').select('user_id,week_start_date,total_points').gte('week_start_date', start),
++          supabase.from('weekly_scores').select('user_id,week_start_date,total_points,tree_bonus_points').gte('week_start_date', start),
+         ]);
+         const contenders = ((people ?? []) as (Contender & { role: string; status: string })[])
+           .filter((p) => p.role === 'participant' && p.status === 'active');
+diff --git a/src/pages/Journey.tsx b/src/pages/Journey.tsx
+index 6469630..e500671 100644
+--- a/src/pages/Journey.tsx
++++ b/src/pages/Journey.tsx
+@@ -3,7 +3,7 @@ import { useAuth } from '../lib/auth';
+ import { supabase, friendlyError } from '../lib/supabase';
+ import { addDays, formatDay, formatWeek, localDate, weekStart } from '../lib/dates';
+ import { SCORED_CATEGORIES } from '../lib/goals';
+-import { GREEN_WEEK, WEEK_MAX } from '../lib/ultimate';
++import { GREEN_WEEK, WEEK_MAX, shadowPoints } from '../lib/ultimate';
+ import { planDef, soloOn, type SoloPlan } from '../lib/solo';
+ import type { Band, WeeklyScore } from '../lib/types';
+ import SoloRankCard from '../components/SoloRankCard';
+@@ -14,17 +14,17 @@ import RunSummary from '../components/RunSummary';
+ import BadgeCase from '../components/BadgeCase';
+ import { BandDot, Empty, ErrorText, TopBar } from '../components/ui';
+ 
+-type Week = Pick<WeeklyScore, 'week_start_date' | 'total_points' | 'band_per_category' | 'pace_band_per_category' | 'finalized'>;
++type Week = Pick<WeeklyScore, 'week_start_date' | 'total_points' | 'tree_bonus_points' | 'band_per_category' | 'pace_band_per_category' | 'finalized'>;
+ interface Run { id: string; plan: SoloPlan; started_on: string; ended_on: string; points: number }
+ 
+ const fmt = (n: number) => Math.round(n).toLocaleString();
+ const CHART_WEEKS = 26;
+-/** A week's color: green at 80%+, gray at 60%+, red below. */
++/** A week's color from Shadow-only points: green at 80%+, gray at 60%+, red below. */
+ const weekBand = (total: number): Band => (total >= GREEN_WEEK ? 'green' : total >= 0.6 * WEEK_MAX ? 'gray' : 'red');
+ 
+ /** Consecutive green weeks: finished weeks, plus this week once it's already green. */
+ function greenStreaks(weeks: Week[], thisWeek: string) {
+-  const byWeek = new Map(weeks.map((w) => [w.week_start_date, Number(w.total_points)]));
++  const byWeek = new Map(weeks.map((w) => [w.week_start_date, shadowPoints(w)]));
+   const first = weeks[0]?.week_start_date;
+   if (!first) return { cur: 0, best: 0 };
+   let best = 0, run = 0;
+@@ -51,7 +51,7 @@ export default function Journey() {
+     (async () => {
+       try {
+         const [w, r, d] = await Promise.all([
+-          supabase.from('weekly_scores').select('week_start_date,total_points,band_per_category,pace_band_per_category,finalized')
++          supabase.from('weekly_scores').select('week_start_date,total_points,tree_bonus_points,band_per_category,pace_band_per_category,finalized')
+             .eq('user_id', profile.id).order('week_start_date'),
+           supabase.from('solo_runs').select('id,plan,started_on,ended_on,points').eq('user_id', profile.id).order('ended_on', { ascending: false }),
+           checkinDays(profile.id),
+@@ -76,8 +76,8 @@ export default function Journey() {
+     // The chart starts at your first week (up to six months back)
+     const start = weeks[0] ? (weeks[0].week_start_date > addDays(thisWeek, -7 * (CHART_WEEKS - 1)) ? weeks[0].week_start_date : addDays(thisWeek, -7 * (CHART_WEEKS - 1))) : thisWeek;
+     const byWeek = new Map(weeks.map((w) => [w.week_start_date, w]));
+-    const chart: { week: string; total: number | null }[] = [];
+-    for (let w = start; w <= thisWeek; w = addDays(w, 7)) chart.push({ week: w, total: byWeek.has(w) ? Number(byWeek.get(w)!.total_points) : null });
++    const chart: { week: string; total: number | null; shadow: number }[] = [];
++    for (let w = start; w <= thisWeek; w = addDays(w, 7)) chart.push({ week: w, total: byWeek.has(w) ? Number(byWeek.get(w)!.total_points) : null, shadow: byWeek.has(w) ? shadowPoints(byWeek.get(w)!) : 0 });
+     return { scored: scored.length, best, chart, green: greenStreaks(weeks, thisWeek), days: dayStreaks(days, today) };
+   }, [weeks, days, thisWeek, today]);
+ 
+@@ -128,7 +128,7 @@ export default function Journey() {
+           <div className="journey-chart" role="img" aria-label={`Your last ${stats.chart.length} weeks`}>
+             {stats.chart.map((c) => (
+               <span key={c.week} className="journey-col" title={`${formatWeek(c.week)}: ${c.total == null ? 'no score' : fmt(c.total)}`}>
+-                <span className={`journey-bar ${c.total == null ? 'no-score' : `band-${weekBand(c.total)}`} ${c.week === thisWeek ? 'live' : ''}`}
++                <span className={`journey-bar ${c.total == null ? 'no-score' : `band-${weekBand(c.shadow)}`} ${c.week === thisWeek ? 'live' : ''}`}
+                   style={{ height: `${c.total == null ? 4 : Math.max(4, Math.min(100, (c.total / WEEK_MAX) * 100))}%` }} />
+               </span>
+             ))}
+diff --git a/src/components/RunSummary.tsx b/src/components/RunSummary.tsx
+index cbe0197..14287d4 100644
+--- a/src/components/RunSummary.tsx
++++ b/src/components/RunSummary.tsx
+@@ -4,7 +4,7 @@ import { Link } from 'react-router-dom';
+ import { useAuth } from '../lib/auth';
+ import { supabase, friendlyError } from '../lib/supabase';
+ import { addDays, formatDay, formatWeek, localDate, weekStart } from '../lib/dates';
+-import { GREEN_WEEK } from '../lib/ultimate';
++import { GREEN_WEEK, shadowPoints } from '../lib/ultimate';
+ import { isSoloAccount, planDef, runProgress, soloRank, type SoloPlan } from '../lib/solo';
+ import { checkinDays, dayStreaks } from '../lib/streaks';
+ import Emblem from './Emblem';
+@@ -23,17 +23,17 @@ interface Stats { weeks: number; green: number; best: { week: string; total: num
+ 
+ async function loadStats(uid: string, start: string, end: string): Promise<Stats> {
+   const [{ data, error }, days] = await Promise.all([
+-    supabase.from('weekly_scores').select('week_start_date,total_points,band_per_category')
++    supabase.from('weekly_scores').select('week_start_date,total_points,tree_bonus_points,band_per_category')
+       .eq('user_id', uid).gte('week_start_date', weekStart(start)).lte('week_start_date', end),
+     checkinDays(uid, start, end),
+   ]);
+   if (error) throw error;
+-  const rows = (data ?? []).map((r) => ({ week: r.week_start_date as string, total: Number(r.total_points), bands: (r.band_per_category ?? {}) as Record<string, string> }));
++  const rows = (data ?? []).map((r) => ({ week: r.week_start_date as string, total: Number(r.total_points), shadow: shadowPoints(r), bands: (r.band_per_category ?? {}) as Record<string, string> }));
+   const scored = rows.filter((r) => r.total > 0);
+   const best = scored.reduce<Stats['best']>((b, r) => (!b || r.total > b.total ? { week: r.week, total: r.total } : b), null);
+   return {
+     weeks: scored.length,
+-    green: rows.filter((r) => r.total >= GREEN_WEEK).length,
++    green: rows.filter((r) => r.shadow >= GREEN_WEEK).length,
+     best,
+     days: days.size,
+     streak: dayStreaks(days, end).best,
+diff --git a/scripts/test-sql.mjs b/scripts/test-sql.mjs
+index d1cb294..c5f8a79 100644
+--- a/scripts/test-sql.mjs
++++ b/scripts/test-sql.mjs
+@@ -23,6 +23,11 @@ await db.exec(`
    create publication supabase_realtime;
    create schema cron;
    create function cron.schedule(a text, b text, c text) returns int language sql as $$ select 1 $$;
@@ -138,7 +368,7 @@ If any of these should ignore Tree bonuses, each is a one-line change like the E
  `);
  
  const dir = fileURLToPath(new URL('../supabase/migrations/', import.meta.url));
-@@ -1395,4 +1400,41 @@
+@@ -1395,4 +1400,111 @@ const hdPun = await one(`insert into punishments (user_id, week_start_date, cate
  await db.query(`delete from cohort_mentors where user_id=$1`, [M2]);
  console.log('✓ pre-launch hardening: removed accounts, reading privacy, emblem art, no self-review');
  
@@ -179,5 +409,97 @@ If any of these should ignore Tree bonuses, each is a one-line change like the E
 +  console.log('✓ Shadow Tree bonus points (capped at 25%, cycle rank unaffected)');
 +}
 +
++// --- Tree bonuses never count toward week colors, Ultimate wins or badges ----
++{
++  // Weekly recap color and green streak
++  const tz0 = (await one(`select timezone from profiles where id=$1`, [U1])).timezone;
++  await db.query(`update profiles set timezone='UTC' where id=$1`, [U1]);
++  const putWeek = (id, wk, total, tree) => db.query(`insert into weekly_scores (user_id, week_start_date, total_points, tree_bonus_points, band_per_category, finalized)
++    values ($1, $2, $3, $4, '{"gym":"green"}', true) on conflict (user_id, week_start_date)
++    do update set total_points = excluded.total_points, tree_bonus_points = excluded.tree_bonus_points, finalized = true`, [id, wk, total, tree]);
++  const recap = async () => (await one(`select title, body from notifications where user_id=$1 and type='weekly_recap' and dedupe_key='recap:2026-08-03'`, [U1]));
++  await db.query(`delete from notifications where user_id=$1 and type='weekly_recap'`, [U1]);  // earlier recap tests
++  await putWeek(U1, '2026-07-27', 900, 100);   // 800 Shadow points: not green
++  await putWeek(U1, '2026-08-03', 912, 0);     // green
++  await as(null, `select weekly_recaps('2026-08-10 10:00+00')`);
++  assert.match((await recap()).body, /^Green week\. /, 'a week green only thanks to Tree bonuses does not extend the streak');
++  await db.query(`delete from notifications where user_id=$1 and type='weekly_recap'`, [U1]);
++  await putWeek(U1, '2026-08-03', 900, 100);   // 800 Shadow points: gray, even though the total is 900
++  await as(null, `select weekly_recaps('2026-08-10 10:00+00')`);
++  const r2 = await recap();
++  assert.equal(r2.title, 'Last week: 900 points', 'the recap still shows the full total');
++  assert.match(r2.body, /^Gray week \(green is 840\+\)/, 'recap color uses Shadow-only points');
++  await db.query(`delete from notifications where user_id=$1 and type='weekly_recap'`, [U1]);
++  await db.query(`delete from weekly_scores where user_id=$1 and week_start_date in ('2026-07-27', '2026-08-03')`, [U1]);
++  await db.query(`update profiles set timezone=$2 where id=$1`, [U1, tz0]);
++  console.log('✓ Tree bonuses: weekly recap color');
++
++  // The Ultimate Shadow: a "win" needs 80% of 1,049 in Shadow points alone
++  const ps0 = await one(`select start_date, ultimate_winner, ultimate_winner_start from program_settings where id=1`);
++  const US2 = '2023-01-02';
++  await db.query(`update program_settings set start_date=$1 where id=1`, [US2]);
++  const f2 = (await db.query(`select id from profiles where mode='cohort' and role='participant' and status='active' order by id`)).rows.map((r) => r.id);
++  const [TREEY, STEADY] = f2;
++  for (let w = 0; w < 10; w++) for (const [i, id] of f2.entries()) {
++    // TREEY: 1,000 total but only 800 Shadow points; STEADY: 860 Shadow points; everyone else red
++    const [total, tree] = id === TREEY ? [1000, 200] : id === STEADY ? [860, 0] : [100 + i * 7, 0];
++    await db.query(`insert into weekly_scores (user_id, week_start_date, total_points, tree_bonus_points, finalized)
++      values ($1, $2::date + $3::int, $4, $5, true)`, [id, US2, 7 * w, total, tree]);
++  }
++  assert.equal((await one(`select crown_ultimate() w`)).w, STEADY, 'Tree bonuses never turn a week into an Ultimate win');
++  const cuts = (await db.query(`select cut_week, survivors from ultimate_cuts() order by cut_week`)).rows;
++  assert.deepEqual(cuts.at(-1).survivors, [STEADY]);
++  await db.query(`delete from weekly_scores where week_start_date between $1::date and $1::date + 63`, [US2]);
++  await db.query(`delete from notifications where dedupe_key = $1`, [`ultimate:${US2}`]);
++  await db.query(`update program_settings set start_date=$1, ultimate_winner=$2, ultimate_winner_start=$3 where id=1`,
++    [ps0.start_date, ps0.ultimate_winner, ps0.ultimate_winner_start]);
++  for (const id of [TREEY, STEADY]) await db.query(`select refresh_cumulative($1)`, [id]);
++  console.log('✓ Tree bonuses: Ultimate Shadow win weeks');
++
++  // Badges: Green Week, Perfect Week and #1 in the cohort use Shadow-only points
++  const BW = '2023-06-05';
++  const bdHas2 = async (id, k) => (await one(`select count(*)::int n from badge_awards a join badge_definitions d on d.id = a.badge_id
++    where a.user_id=$1 and d.key=$2 and a.period_key=$3`, [id, k, `week:${BW}`])).n;
++  await putWeek(B2, BW, 1049, 210);            // 839 Shadow points: neither green nor perfect
++  await as(null, `select award_badges($1, true)`, [B2]);
++  assert.equal(await bdHas2(B2, 'perfect_week'), 0, 'no Perfect Week from Tree bonuses');
++  assert.equal(await bdHas2(B2, 'green_week'), 0, 'no Green Week from Tree bonuses');
++  await putWeek(B2, BW, 1049, 0);
++  await as(null, `select award_badges($1, true)`, [B2]);
++  assert.equal(await bdHas2(B2, 'perfect_week'), 1);
++  assert.equal(await bdHas2(B2, 'green_week'), 1);
++  const mate = (await one(`select o.id from profiles o join profiles me on me.cohort_id = o.cohort_id
++    where me.id=$1 and o.id <> $1 and o.mode='cohort' and o.role='participant' order by o.id limit 1`, [B2])).id;
++  await putWeek(B2, BW, 900, 200);             // 700 Shadow points
++  await putWeek(mate, BW, 850, 0);             // 850 Shadow points
++  assert.equal((await one(`select badge_cohort_top($1, $2) t`, [B2, BW])).t, false, 'a Tree bonus cannot make you #1 in the cohort');
++  assert.equal((await one(`select badge_cohort_top($1, $2) t`, [mate, BW])).t, true);
++  await db.query(`delete from badge_awards where period_key=$1`, [`week:${BW}`]);
++  await db.query(`delete from weekly_scores where week_start_date=$1`, [BW]);
++  console.log('✓ Tree bonuses: achievement badges');
++}
++
  console.log('\nAll SQL tests passed.');
+diff --git a/scripts/test-ultimate.mjs b/scripts/test-ultimate.mjs
+index d70b7f2..0d21a45 100644
+--- a/scripts/test-ultimate.mjs
++++ b/scripts/test-ultimate.mjs
+@@ -77,4 +77,17 @@ const duoRows = [
+ b = buildBracket(duo, duoRows, START, dayAfterWeek(2));
+ assert.equal(b.inTheRunning[0].person.id, 'steady');
+ assert.equal(b.eliminated[0].person.id, 'spike');
++// Tree bonuses never count toward a win or the tie-break
++{
++  const two = [{ id: 'a', display_name: 'A', cohort_id: 'c', sex: null, rank_level: 1 }, { id: 'b', display_name: 'B', cohort_id: 'c', sex: null, rank_level: 1 }];
++  const rows2 = [
++    { user_id: 'a', week_start_date: weekStart(1), total_points: 1000, tree_bonus_points: 200 }, // 800 Shadow points
++    { user_id: 'b', week_start_date: weekStart(1), total_points: 850, tree_bonus_points: 0 },
++  ];
++  const b2 = buildBracket(two, rows2, START, dayAfterWeek(1));
++  assert.equal(b2.inTheRunning[0].person.id, 'b');
++  assert.equal(b2.inTheRunning[0].wins, 1);
++  assert.equal(b2.inTheRunning[1].wins, 0);
++  assert.equal(b2.inTheRunning[1].points, 800);
++}
+ console.log('✓ Ultimate Shadow: individual bracket, cut schedule 100→1, wins over points, ties at the line, elimination weeks');
 ```

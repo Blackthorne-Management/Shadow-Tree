@@ -408,7 +408,7 @@ Metric, camera angle and equipment are not in the spec tables. They are filled f
 | V7 | 3 reps | 3x5 | 3x8 |
 | V8 | 1 per side | 3x3 per side | 3x5 per side |
 | V9 | 3 reps (side to side) | 3x4 | 3x5 |
-| V10 | 3 lowers of 5s per side | 2x3 per side | 3x3 per side |
+| V10 | 3 lowers of 5s per side | 2x3 lowers per side | 3x3 lowers per side |
 | V11 | 1 per side | 3x1 per side | 3x2 per side |
 | V12 | 3 reps | 3x6 | 3x10 |
 | V13 | 3 reps | 3x4 | 3x5 |
@@ -501,7 +501,7 @@ Metric, camera angle and equipment are not in the spec tables. They are filled f
 | F3 | Chest within 10 cm of thighs | Chest within 5 cm of thighs, 15s | Chest on thighs, 30s |
 | F4 | 30s per side, torso upright | 45s per side, torso upright | 60s per side, glute squeezed |
 | F5 | Hips within 20 cm of floor, square, both sides | Within 15 cm, both sides | Within 10 cm, both sides |
-| F6 | Legs at 100°+, forearms on floor | Chest within 30 cm of floor | Chest within 15 cm of floor |
+| F6 | Legs at 100°+, forearms on floor | Chest within 22 cm of floor | Chest within 15 cm of floor |
 | F7 | Chest to floor, 10s | Chest to floor, 20s | Chest to floor, 30s |
 | F8 | Hips within 20 cm of floor | Within 15 cm | Within 10 cm |
 | F9 | Both sides to floor, square hips, 10s | Both sides, 20s | Both sides, 30s |

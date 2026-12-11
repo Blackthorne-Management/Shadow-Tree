@@ -874,7 +874,7 @@
     "metric": "reps",
     "direction": "higher",
     "pass": "3 lowers of 5s per side",
-    "mastered": "3x3 per side",
+    "mastered": "3x3 lowers per side",
     "camera": "side",
     "equipment": [
       "bar|rings"

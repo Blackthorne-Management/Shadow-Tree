@@ -125,7 +125,7 @@ Kinetic placed you at Pike Push-up as "Intermediate I." This map puts pike push-
 | V7 | L-sit pull-up | R3 | V4(III), C6 | 3 reps | 3x8 |
 | V8 | Archer pull-up | R3 | V6 | 1 per side | 3x5 per side |
 | V9 | Typewriter pull-up | R4 | V8 | 3 reps (side to side) | 3x5 |
-| V10 | One-arm chin-up negative | R4 | V8(III), X15 | 3 lowers of 5s per side | 3x3 per side |
+| V10 | One-arm chin-up negative | R4 | V8(III), X15 | 3 lowers of 5s per side | 3x3 lowers per side |
 | V11 | One-arm pull-up | R5 | V10(III) | 1 per side | 3x2 per side |
 | V12 | Straight bar dip | R2 | P8 | 3 reps | 3x10 |
 | V13 | Explosive pull-up (bar to lower chest) | R2 | V6 | 3 reps | 3x5 |

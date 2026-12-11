@@ -465,7 +465,7 @@
     "F1": "Fingertips flat on floor, legs straight, 15s",
     "F3": "Chest within 5 cm of thighs, 15s",
     "F4": "45s per side, torso upright",
-    "F6": "Chest within 30 cm of floor",
+    "F6": "Chest within 22 cm of floor",
     "F11": "20s, shoulders moving toward hands",
     "F16": "Hips within 10 cm of knee height, 90s",
     "F17": "Within 10 cm, back straight",
@@ -479,6 +479,7 @@
     "E1": "30 min, 2 times in one week",
     "E2": "45 min, 2 times in one week",
     "E3": "150+ min of Zone 2 in one week",
-    "E6": "Same, 3 weeks in a row once a week"
+    "E6": "Same, 3 weeks in a row once a week",
+    "V10": "2x3 lowers per side"
   }
 }

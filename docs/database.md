@@ -32,10 +32,7 @@ Row-level security is on for every table.
 
 ## Applying it live (not done yet)
 
-1. Apply `supabase/migrations/20261211000001_tree_schema.sql`, then `20261211000002_tree_logic.sql`.
-2. Run `supabase/seed/tree_seed.sql`. Rerun it whenever the spec changes.
-3. In the Supabase dashboard, go to **Project Settings → Data API → Exposed schemas** and add `tree`, so the app can reach it.
-4. Only after the owner approves it: the Shadow change in `docs/shadow-change-proposal.md`.
+The exact steps, in order, together with the Shadow change, are in [`shadow-change-proposal.md`](shadow-change-proposal.md). Nothing is applied without the owner's OK.
 
 ## Tests
 

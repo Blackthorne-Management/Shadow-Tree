@@ -17,8 +17,9 @@
 - Deadlift flexibility gates stay as written in the spec for now.
 - Tier II is the midpoint between Pass and Mastered, using Mastered's format, rounded toward easier. Where there's no clean midpoint, it's flagged for a hand-filled value.
 - Camera angle and equipment are inferred and marked for review.
-- Points: Tree writes `tree.bonus_points` (unique per source type and source ID). Shadow's weekly score would add it, capped at 25%. That Shadow change is in `docs/shadow-change-proposal.md` and **waits for the owner's approval**; never edit the Shadow repo without it.
-- Tier II values hand-filled in `seed/source/inferred-fields.json` are proposals until the owner OKs them.
+- Points: Tree writes `tree.bonus_points` (unique per source type and source ID). Shadow's weekly score adds it, capped at 25%. Shadow-only points (`total_points - tree_bonus_points`) decide The Eclipse, the weekly recap color, Ultimate Shadow wins and tie-break, achievement badges, and the app's week colors. Lifetime and solo points may include Tree bonuses. The owner approved this design; the exact Shadow diff is in `docs/shadow-change-proposal.md` and still needs their OK before anything is applied or pushed.
+- Nothing goes to the live Supabase project without the owner's explicit OK. Order: Tree migrations, Tree seed, then the Shadow migration, then the Shadow app code.
+- Tier II values hand-filled in `seed/source/inferred-fields.json` were approved by the owner (Dec 2026), with F6 = 22 cm and V10 = 2x3 lowers per side.
 
 ## Phase 2 choices made where the spec was silent (flagged to the owner)
 
