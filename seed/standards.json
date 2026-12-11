@@ -13419,8 +13419,7 @@
     "tier": 2,
     "text": "6.5 min unbroken",
     "parsed": {
-      "reps": 6,
-      "minutes": 5
+      "minutes": 6.5
     },
     "source": "computed",
     "note": "Midpoint between Pass and Mastered"
@@ -13451,8 +13450,7 @@
     "tier": 2,
     "text": "6.5 min unbroken",
     "parsed": {
-      "reps": 6,
-      "minutes": 5
+      "minutes": 6.5
     },
     "source": "computed",
     "note": "Midpoint between Pass and Mastered"

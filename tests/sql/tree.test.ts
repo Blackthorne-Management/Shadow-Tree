@@ -288,20 +288,18 @@ describe('row-level security', () => {
     await expect(t.as(b, `insert into tree.workout_sessions (user_id, local_date) values ($1, current_date)`, [a])).rejects.toThrow(/row-level security/);
   });
 
-  it('videos always start pending; reviewers see only attempts routed to them', async () => {
+  it('videos go in only through submit_attempt; reviewers see only attempts routed to them', async () => {
     const u = await t.user();
     const r1 = await t.user();
     const r2 = await t.user();
-    await expect(t.as(u, `insert into tree.skill_attempts (user_id, skill_id, video_path, recorded_at, status) values ($1, 'P1', 'v', now(), 'approved')`, [u])).rejects.toThrow(/permission denied/);
-    const [a] = await t.as<{ id: string; status: string; route: string }>(u,
-      `insert into tree.skill_attempts (user_id, skill_id, video_path, recorded_at) values ($1, 'P1', 'v', now()) returning id, status, route`, [u]);
-    expect(a).toMatchObject({ status: 'pending', route: 'auto' });
-    await expect(t.as(u, `insert into tree.skill_attempts (user_id, skill_id, video_path, recorded_at) values ($1, 'P1', 'v', now() - interval '8 days')`, [u])).rejects.toThrow(/row-level security/);
+    await expect(t.as(u, `insert into tree.skill_attempts (user_id, skill_id, video_path, recorded_at) values ($1, 'P1', 'v', now())`, [u])).rejects.toThrow(/permission denied/);
+    await expect(t.as(u, `select tree.submit_attempt('P1', 1::smallint, $1, now() - interval '8 days')`, [`${u}/v.mp4`])).rejects.toThrow(/VIDEO_TOO_OLD/);
+    await expect(t.as(u, `select tree.submit_attempt('P1', 1::smallint, $1, now())`, [`${r1}/v.mp4`])).rejects.toThrow(/VIDEO_NOT_YOURS/);
+    const [a] = await t.sql<{ id: string }>(`insert into tree.skill_attempts (user_id, skill_id, video_path, recorded_at) values ($1, 'P1', 'v', now()) returning id`, [u]);
     await t.sql(`insert into tree.review_assignments (attempt_id, reviewer_id) values ($1, $2)`, [a!.id, r1]);
     expect(await t.as(r1, `select id from tree.skill_attempts`)).toEqual([{ id: a!.id }]);
     expect(await t.as(r2, `select id from tree.skill_attempts`)).toEqual([]);
-    await t.as(r1, `insert into tree.reviews (attempt_id, reviewer_id, vote) values ($1, $2, 'approve')`, [a!.id, r1]);
-    await expect(t.as(r2, `insert into tree.reviews (attempt_id, reviewer_id, vote) values ($1, $2, 'approve')`, [a!.id, r2])).rejects.toThrow(/row-level security/);
+    await expect(t.as(r1, `insert into tree.reviews (attempt_id, reviewer_id, vote) values ($1, $2, 'approve')`, [a!.id, r1])).rejects.toThrow(/permission denied/);
   });
 
   it('routes videos by ring', async () => {

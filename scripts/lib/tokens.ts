@@ -66,7 +66,7 @@ const RULES: Rule[] = [
   { re: /\b(\d+) cm\b/g, make: (m) => [{ field: 'cm', value: +m[1]!, style: 'plain' }] },
   { re: /\b(\d+)°/g, make: (m) => [{ field: 'deg', value: +m[1]!, style: 'plain' }] },
   { re: /\b(\d+) m\b/g, make: (m) => [{ field: 'meters', value: +m[1]!, style: 'plain' }] },
-  { re: /\b(\d+) min\b/g, make: (m) => [{ field: 'minutes', value: +m[1]!, style: 'plain' }] },
+  { re: /\b(\d+(?:\.\d+)?) min\b/g, make: (m) => [{ field: 'minutes', value: +m[1]!, style: 'plain' }] },
   { re: /\b(\d+)s\b/g, make: (m) => [{ field: 'seconds', value: +m[1]!, style: 'plain' }] },
   { re: /\b(\d+)\b/g, make: (m) => [{ field: 'reps', value: +m[1]!, style: 'plain' }] },
 ];
