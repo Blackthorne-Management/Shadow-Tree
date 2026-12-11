@@ -1,0 +1,1980 @@
+[
+  {
+    "parent": "P1",
+    "child": "P2",
+    "kind": "hard",
+    "or_group": null,
+    "cross_domain": false
+  },
+  {
+    "parent": "P1",
+    "child": "P3",
+    "kind": "hard",
+    "or_group": null,
+    "cross_domain": false
+  },
+  {
+    "parent": "P2",
+    "child": "P4",
+    "kind": "hard",
+    "or_group": "P4:or1",
+    "cross_domain": false
+  },
+  {
+    "parent": "P3",
+    "child": "P4",
+    "kind": "hard",
+    "or_group": "P4:or1",
+    "cross_domain": false
+  },
+  {
+    "parent": "P4",
+    "child": "P5",
+    "kind": "hard",
+    "or_group": null,
+    "cross_domain": false
+  },
+  {
+    "parent": "P4",
+    "child": "P6",
+    "kind": "hard",
+    "or_group": null,
+    "cross_domain": false
+  },
+  {
+    "parent": "P4",
+    "child": "P7",
+    "kind": "hard",
+    "or_group": null,
+    "cross_domain": false
+  },
+  {
+    "parent": "P7",
+    "child": "P8",
+    "kind": "hard",
+    "or_group": null,
+    "cross_domain": false
+  },
+  {
+    "parent": "P5",
+    "child": "P9",
+    "kind": "hard",
+    "or_group": null,
+    "cross_domain": false
+  },
+  {
+    "parent": "P4",
+    "child": "P10",
+    "kind": "hard",
+    "or_group": null,
+    "cross_domain": false
+  },
+  {
+    "parent": "P7",
+    "child": "P10",
+    "kind": "hard",
+    "or_group": null,
+    "cross_domain": false
+  },
+  {
+    "parent": "P7",
+    "child": "P11",
+    "kind": "hard",
+    "or_group": null,
+    "cross_domain": false
+  },
+  {
+    "parent": "P8",
+    "child": "P12",
+    "kind": "mastery",
+    "or_group": null,
+    "cross_domain": false
+  },
+  {
+    "parent": "P11",
+    "child": "P12",
+    "kind": "hard",
+    "or_group": null,
+    "cross_domain": false
+  },
+  {
+    "parent": "M14",
+    "child": "P12",
+    "kind": "hard",
+    "or_group": null,
+    "cross_domain": true
+  },
+  {
+    "parent": "P9",
+    "child": "P13",
+    "kind": "mastery",
+    "or_group": null,
+    "cross_domain": false
+  },
+  {
+    "parent": "P4",
+    "child": "P14",
+    "kind": "hard",
+    "or_group": null,
+    "cross_domain": false
+  },
+  {
+    "parent": "M1",
+    "child": "P14",
+    "kind": "hard",
+    "or_group": null,
+    "cross_domain": true
+  },
+  {
+    "parent": "P14",
+    "child": "P15",
+    "kind": "hard",
+    "or_group": null,
+    "cross_domain": false
+  },
+  {
+    "parent": "P5",
+    "child": "P15",
+    "kind": "hard",
+    "or_group": null,
+    "cross_domain": false
+  },
+  {
+    "parent": "M1",
+    "child": "P16",
+    "kind": "hard",
+    "or_group": null,
+    "cross_domain": true
+  },
+  {
+    "parent": "P16",
+    "child": "P17",
+    "kind": "hard",
+    "or_group": null,
+    "cross_domain": false
+  },
+  {
+    "parent": "P14",
+    "child": "P17",
+    "kind": "hard",
+    "or_group": null,
+    "cross_domain": false
+  },
+  {
+    "parent": "P17",
+    "child": "P18",
+    "kind": "hard",
+    "or_group": null,
+    "cross_domain": false
+  },
+  {
+    "parent": "P15",
+    "child": "P18",
+    "kind": "mastery",
+    "or_group": null,
+    "cross_domain": false
+  },
+  {
+    "parent": "P8",
+    "child": "P18",
+    "kind": "mastery",
+    "or_group": null,
+    "cross_domain": false
+  },
+  {
+    "parent": "P18",
+    "child": "P19",
+    "kind": "mastery",
+    "or_group": null,
+    "cross_domain": false
+  },
+  {
+    "parent": "P19",
+    "child": "P20",
+    "kind": "hard",
+    "or_group": null,
+    "cross_domain": false
+  },
+  {
+    "parent": "P19",
+    "child": "P21",
+    "kind": "mastery",
+    "or_group": null,
+    "cross_domain": false
+  },
+  {
+    "parent": "F6",
+    "child": "P21",
+    "kind": "hard",
+    "or_group": null,
+    "cross_domain": true
+  },
+  {
+    "parent": "P21",
+    "child": "P22",
+    "kind": "mastery",
+    "or_group": null,
+    "cross_domain": false
+  },
+  {
+    "parent": "P4",
+    "child": "H1",
+    "kind": "hard",
+    "or_group": null,
+    "cross_domain": true
+  },
+  {
+    "parent": "P4",
+    "child": "H2",
+    "kind": "hard",
+    "or_group": null,
+    "cross_domain": true
+  },
+  {
+    "parent": "M1",
+    "child": "H2",
+    "kind": "hard",
+    "or_group": null,
+    "cross_domain": true
+  },
+  {
+    "parent": "H1",
+    "child": "H3",
+    "kind": "mastery",
+    "or_group": null,
+    "cross_domain": false
+  },
+  {
+    "parent": "H2",
+    "child": "H4",
+    "kind": "hard",
+    "or_group": null,
+    "cross_domain": false
+  },
+  {
+    "parent": "H2",
+    "child": "H5",
+    "kind": "hard",
+    "or_group": null,
+    "cross_domain": false
+  },
+  {
+    "parent": "M4",
+    "child": "H5",
+    "kind": "hard",
+    "or_group": null,
+    "cross_domain": true
+  },
+  {
+    "parent": "H3",
+    "child": "H6",
+    "kind": "hard",
+    "or_group": null,
+    "cross_domain": false
+  },
+  {
+    "parent": "H5",
+    "child": "H6",
+    "kind": "hard",
+    "or_group": null,
+    "cross_domain": false
+  },
+  {
+    "parent": "H6",
+    "child": "H7",
+    "kind": "hard",
+    "or_group": null,
+    "cross_domain": false
+  },
+  {
+    "parent": "H7",
+    "child": "H8",
+    "kind": "mastery",
+    "or_group": null,
+    "cross_domain": false
+  },
+  {
+    "parent": "H5",
+    "child": "H9",
+    "kind": "mastery",
+    "or_group": null,
+    "cross_domain": false
+  },
+  {
+    "parent": "H4",
+    "child": "H9",
+    "kind": "hard",
+    "or_group": null,
+    "cross_domain": false
+  },
+  {
+    "parent": "H9",
+    "child": "H10",
+    "kind": "hard",
+    "or_group": null,
+    "cross_domain": false
+  },
+  {
+    "parent": "H9",
+    "child": "H11",
+    "kind": "mastery",
+    "or_group": null,
+    "cross_domain": false
+  },
+  {
+    "parent": "C17",
+    "child": "H11",
+    "kind": "hard",
+    "or_group": null,
+    "cross_domain": true
+  },
+  {
+    "parent": "F6",
+    "child": "H11",
+    "kind": "hard",
+    "or_group": null,
+    "cross_domain": true
+  },
+  {
+    "parent": "H8",
+    "child": "H12",
+    "kind": "hard",
+    "or_group": null,
+    "cross_domain": false
+  },
+  {
+    "parent": "H9",
+    "child": "H12",
+    "kind": "mastery",
+    "or_group": null,
+    "cross_domain": false
+  },
+  {
+    "parent": "H9",
+    "child": "H13",
+    "kind": "mastery",
+    "or_group": null,
+    "cross_domain": false
+  },
+  {
+    "parent": "V1",
+    "child": "V2",
+    "kind": "hard",
+    "or_group": null,
+    "cross_domain": false
+  },
+  {
+    "parent": "V2",
+    "child": "V3",
+    "kind": "hard",
+    "or_group": null,
+    "cross_domain": false
+  },
+  {
+    "parent": "V3",
+    "child": "V4",
+    "kind": "hard",
+    "or_group": null,
+    "cross_domain": false
+  },
+  {
+    "parent": "V3",
+    "child": "V5",
+    "kind": "hard",
+    "or_group": null,
+    "cross_domain": false
+  },
+  {
+    "parent": "V4",
+    "child": "V6",
+    "kind": "mastery",
+    "or_group": null,
+    "cross_domain": false
+  },
+  {
+    "parent": "V4",
+    "child": "V7",
+    "kind": "mastery",
+    "or_group": null,
+    "cross_domain": false
+  },
+  {
+    "parent": "C6",
+    "child": "V7",
+    "kind": "hard",
+    "or_group": null,
+    "cross_domain": true
+  },
+  {
+    "parent": "V6",
+    "child": "V8",
+    "kind": "hard",
+    "or_group": null,
+    "cross_domain": false
+  },
+  {
+    "parent": "V8",
+    "child": "V9",
+    "kind": "hard",
+    "or_group": null,
+    "cross_domain": false
+  },
+  {
+    "parent": "V8",
+    "child": "V10",
+    "kind": "mastery",
+    "or_group": null,
+    "cross_domain": false
+  },
+  {
+    "parent": "X15",
+    "child": "V10",
+    "kind": "hard",
+    "or_group": null,
+    "cross_domain": true
+  },
+  {
+    "parent": "V10",
+    "child": "V11",
+    "kind": "mastery",
+    "or_group": null,
+    "cross_domain": false
+  },
+  {
+    "parent": "P8",
+    "child": "V12",
+    "kind": "hard",
+    "or_group": null,
+    "cross_domain": true
+  },
+  {
+    "parent": "V6",
+    "child": "V13",
+    "kind": "hard",
+    "or_group": null,
+    "cross_domain": false
+  },
+  {
+    "parent": "V12",
+    "child": "V14",
+    "kind": "hard",
+    "or_group": null,
+    "cross_domain": false
+  },
+  {
+    "parent": "V13",
+    "child": "V14",
+    "kind": "hard",
+    "or_group": null,
+    "cross_domain": false
+  },
+  {
+    "parent": "V14",
+    "child": "V15",
+    "kind": "hard",
+    "or_group": null,
+    "cross_domain": false
+  },
+  {
+    "parent": "V6",
+    "child": "V15",
+    "kind": "mastery",
+    "or_group": null,
+    "cross_domain": false
+  },
+  {
+    "parent": "P8",
+    "child": "V15",
+    "kind": "mastery",
+    "or_group": null,
+    "cross_domain": true
+  },
+  {
+    "parent": "V4",
+    "child": "V16",
+    "kind": "hard",
+    "or_group": null,
+    "cross_domain": false
+  },
+  {
+    "parent": "V15",
+    "child": "V17",
+    "kind": "hard",
+    "or_group": null,
+    "cross_domain": false
+  },
+  {
+    "parent": "V16",
+    "child": "V17",
+    "kind": "hard",
+    "or_group": null,
+    "cross_domain": false
+  },
+  {
+    "parent": "P12",
+    "child": "V17",
+    "kind": "hard",
+    "or_group": null,
+    "cross_domain": true
+  },
+  {
+    "parent": "V17",
+    "child": "V18",
+    "kind": "mastery",
+    "or_group": null,
+    "cross_domain": false
+  },
+  {
+    "parent": "C6",
+    "child": "V18",
+    "kind": "mastery",
+    "or_group": null,
+    "cross_domain": true
+  },
+  {
+    "parent": "V4",
+    "child": "V19",
+    "kind": "mastery",
+    "or_group": null,
+    "cross_domain": false
+  },
+  {
+    "parent": "L1",
+    "child": "L2",
+    "kind": "mastery",
+    "or_group": null,
+    "cross_domain": false
+  },
+  {
+    "parent": "L2",
+    "child": "L3",
+    "kind": "mastery",
+    "or_group": null,
+    "cross_domain": false
+  },
+  {
+    "parent": "V4",
+    "child": "L4",
+    "kind": "hard",
+    "or_group": null,
+    "cross_domain": true
+  },
+  {
+    "parent": "C1",
+    "child": "L4",
+    "kind": "hard",
+    "or_group": null,
+    "cross_domain": true
+  },
+  {
+    "parent": "L4",
+    "child": "L5",
+    "kind": "mastery",
+    "or_group": null,
+    "cross_domain": false
+  },
+  {
+    "parent": "L5",
+    "child": "L6",
+    "kind": "hard",
+    "or_group": null,
+    "cross_domain": false
+  },
+  {
+    "parent": "L5",
+    "child": "L7",
+    "kind": "mastery",
+    "or_group": null,
+    "cross_domain": false
+  },
+  {
+    "parent": "L7",
+    "child": "L8",
+    "kind": "hard",
+    "or_group": null,
+    "cross_domain": false
+  },
+  {
+    "parent": "L8",
+    "child": "L9",
+    "kind": "mastery",
+    "or_group": null,
+    "cross_domain": false
+  },
+  {
+    "parent": "M6",
+    "child": "L10",
+    "kind": "hard",
+    "or_group": null,
+    "cross_domain": true
+  },
+  {
+    "parent": "V4",
+    "child": "L10",
+    "kind": "hard",
+    "or_group": null,
+    "cross_domain": true
+  },
+  {
+    "parent": "L10",
+    "child": "L11",
+    "kind": "mastery",
+    "or_group": null,
+    "cross_domain": false
+  },
+  {
+    "parent": "L11",
+    "child": "L12",
+    "kind": "hard",
+    "or_group": null,
+    "cross_domain": false
+  },
+  {
+    "parent": "L12",
+    "child": "L13",
+    "kind": "mastery",
+    "or_group": null,
+    "cross_domain": false
+  },
+  {
+    "parent": "V6",
+    "child": "L14",
+    "kind": "hard",
+    "or_group": null,
+    "cross_domain": true
+  },
+  {
+    "parent": "H3",
+    "child": "L14",
+    "kind": "hard",
+    "or_group": null,
+    "cross_domain": true
+  },
+  {
+    "parent": "C3",
+    "child": "L14",
+    "kind": "mastery",
+    "or_group": null,
+    "cross_domain": true
+  },
+  {
+    "parent": "L14",
+    "child": "L15",
+    "kind": "mastery",
+    "or_group": null,
+    "cross_domain": false
+  },
+  {
+    "parent": "L15",
+    "child": "L16",
+    "kind": "mastery",
+    "or_group": null,
+    "cross_domain": false
+  },
+  {
+    "parent": "L1",
+    "child": "L17",
+    "kind": "hard",
+    "or_group": null,
+    "cross_domain": false
+  },
+  {
+    "parent": "L2",
+    "child": "L18",
+    "kind": "mastery",
+    "or_group": null,
+    "cross_domain": false
+  },
+  {
+    "parent": "V1",
+    "child": "C4",
+    "kind": "hard",
+    "or_group": null,
+    "cross_domain": true
+  },
+  {
+    "parent": "P7",
+    "child": "C5",
+    "kind": "hard",
+    "or_group": null,
+    "cross_domain": true
+  },
+  {
+    "parent": "C5",
+    "child": "C6",
+    "kind": "mastery",
+    "or_group": null,
+    "cross_domain": false
+  },
+  {
+    "parent": "F2",
+    "child": "C6",
+    "kind": "hard",
+    "or_group": null,
+    "cross_domain": true
+  },
+  {
+    "parent": "C4",
+    "child": "C7",
+    "kind": "mastery",
+    "or_group": null,
+    "cross_domain": false
+  },
+  {
+    "parent": "C7",
+    "child": "C8",
+    "kind": "hard",
+    "or_group": null,
+    "cross_domain": false
+  },
+  {
+    "parent": "F2",
+    "child": "C8",
+    "kind": "hard",
+    "or_group": null,
+    "cross_domain": true
+  },
+  {
+    "parent": "C1",
+    "child": "C9",
+    "kind": "mastery",
+    "or_group": null,
+    "cross_domain": false
+  },
+  {
+    "parent": "C9",
+    "child": "C10",
+    "kind": "mastery",
+    "or_group": null,
+    "cross_domain": false
+  },
+  {
+    "parent": "F2",
+    "child": "C11",
+    "kind": "hard",
+    "or_group": null,
+    "cross_domain": true
+  },
+  {
+    "parent": "C1",
+    "child": "C12",
+    "kind": "mastery",
+    "or_group": null,
+    "cross_domain": false
+  },
+  {
+    "parent": "C7",
+    "child": "C12",
+    "kind": "hard",
+    "or_group": null,
+    "cross_domain": false
+  },
+  {
+    "parent": "C12",
+    "child": "C13",
+    "kind": "mastery",
+    "or_group": null,
+    "cross_domain": false
+  },
+  {
+    "parent": "C8",
+    "child": "C14",
+    "kind": "hard",
+    "or_group": null,
+    "cross_domain": false
+  },
+  {
+    "parent": "C6",
+    "child": "C15",
+    "kind": "mastery",
+    "or_group": null,
+    "cross_domain": false
+  },
+  {
+    "parent": "C11",
+    "child": "C15",
+    "kind": "mastery",
+    "or_group": null,
+    "cross_domain": false
+  },
+  {
+    "parent": "F3",
+    "child": "C15",
+    "kind": "hard",
+    "or_group": null,
+    "cross_domain": true
+  },
+  {
+    "parent": "C15",
+    "child": "C16",
+    "kind": "mastery",
+    "or_group": null,
+    "cross_domain": false
+  },
+  {
+    "parent": "M9",
+    "child": "C16",
+    "kind": "mastery",
+    "or_group": null,
+    "cross_domain": true
+  },
+  {
+    "parent": "C11",
+    "child": "C17",
+    "kind": "hard",
+    "or_group": null,
+    "cross_domain": false
+  },
+  {
+    "parent": "F6",
+    "child": "C17",
+    "kind": "hard",
+    "or_group": null,
+    "cross_domain": true
+  },
+  {
+    "parent": "C7",
+    "child": "C18",
+    "kind": "mastery",
+    "or_group": null,
+    "cross_domain": false
+  },
+  {
+    "parent": "G1",
+    "child": "G3",
+    "kind": "hard",
+    "or_group": null,
+    "cross_domain": false
+  },
+  {
+    "parent": "G3",
+    "child": "G5",
+    "kind": "mastery",
+    "or_group": null,
+    "cross_domain": false
+  },
+  {
+    "parent": "G3",
+    "child": "G6",
+    "kind": "hard",
+    "or_group": null,
+    "cross_domain": false
+  },
+  {
+    "parent": "G5",
+    "child": "G7",
+    "kind": "hard",
+    "or_group": null,
+    "cross_domain": false
+  },
+  {
+    "parent": "M3",
+    "child": "G7",
+    "kind": "hard",
+    "or_group": null,
+    "cross_domain": true
+  },
+  {
+    "parent": "G7",
+    "child": "G8",
+    "kind": "mastery",
+    "or_group": null,
+    "cross_domain": false
+  },
+  {
+    "parent": "M2",
+    "child": "G8",
+    "kind": "hard",
+    "or_group": null,
+    "cross_domain": true
+  },
+  {
+    "parent": "M3",
+    "child": "G8",
+    "kind": "hard",
+    "or_group": null,
+    "cross_domain": true
+  },
+  {
+    "parent": "G5",
+    "child": "G9",
+    "kind": "mastery",
+    "or_group": null,
+    "cross_domain": false
+  },
+  {
+    "parent": "G9",
+    "child": "G10",
+    "kind": "mastery",
+    "or_group": null,
+    "cross_domain": false
+  },
+  {
+    "parent": "F4",
+    "child": "G10",
+    "kind": "hard",
+    "or_group": null,
+    "cross_domain": true
+  },
+  {
+    "parent": "G5",
+    "child": "G11",
+    "kind": "mastery",
+    "or_group": null,
+    "cross_domain": false
+  },
+  {
+    "parent": "G2",
+    "child": "G12",
+    "kind": "mastery",
+    "or_group": null,
+    "cross_domain": false
+  },
+  {
+    "parent": "G12",
+    "child": "G13",
+    "kind": "mastery",
+    "or_group": null,
+    "cross_domain": false
+  },
+  {
+    "parent": "C3",
+    "child": "G14",
+    "kind": "hard",
+    "or_group": null,
+    "cross_domain": true
+  },
+  {
+    "parent": "G8",
+    "child": "G15",
+    "kind": "mastery",
+    "or_group": null,
+    "cross_domain": false
+  },
+  {
+    "parent": "G8",
+    "child": "G16",
+    "kind": "mastery",
+    "or_group": null,
+    "cross_domain": false
+  },
+  {
+    "parent": "F9",
+    "child": "G16",
+    "kind": "hard",
+    "or_group": null,
+    "cross_domain": true
+  },
+  {
+    "parent": "G2",
+    "child": "G17",
+    "kind": "hard",
+    "or_group": null,
+    "cross_domain": false
+  },
+  {
+    "parent": "G17",
+    "child": "G18",
+    "kind": "mastery",
+    "or_group": null,
+    "cross_domain": false
+  },
+  {
+    "parent": "G18",
+    "child": "G19",
+    "kind": "mastery",
+    "or_group": null,
+    "cross_domain": false
+  },
+  {
+    "parent": "G5",
+    "child": "G20",
+    "kind": "mastery",
+    "or_group": null,
+    "cross_domain": false
+  },
+  {
+    "parent": "G20",
+    "child": "G21",
+    "kind": "mastery",
+    "or_group": null,
+    "cross_domain": false
+  },
+  {
+    "parent": "G21",
+    "child": "G22",
+    "kind": "mastery",
+    "or_group": null,
+    "cross_domain": false
+  },
+  {
+    "parent": "X1",
+    "child": "G23",
+    "kind": "hard",
+    "or_group": null,
+    "cross_domain": true
+  },
+  {
+    "parent": "G2",
+    "child": "G23",
+    "kind": "hard",
+    "or_group": null,
+    "cross_domain": false
+  },
+  {
+    "parent": "G23",
+    "child": "G24",
+    "kind": "mastery",
+    "or_group": null,
+    "cross_domain": false
+  },
+  {
+    "parent": "F1",
+    "child": "G24",
+    "kind": "hard",
+    "or_group": null,
+    "cross_domain": true
+  },
+  {
+    "parent": "G3",
+    "child": "G25",
+    "kind": "mastery",
+    "or_group": null,
+    "cross_domain": false
+  },
+  {
+    "parent": "X1",
+    "child": "G27",
+    "kind": "hard",
+    "or_group": null,
+    "cross_domain": true
+  },
+  {
+    "parent": "G19",
+    "child": "G28",
+    "kind": "mastery",
+    "or_group": null,
+    "cross_domain": false
+  },
+  {
+    "parent": "G3",
+    "child": "G29",
+    "kind": "mastery",
+    "or_group": null,
+    "cross_domain": false
+  },
+  {
+    "parent": "X1",
+    "child": "G30",
+    "kind": "hard",
+    "or_group": null,
+    "cross_domain": true
+  },
+  {
+    "parent": "F1",
+    "child": "G30",
+    "kind": "hard",
+    "or_group": null,
+    "cross_domain": true
+  },
+  {
+    "parent": "P4",
+    "child": "A1",
+    "kind": "hard",
+    "or_group": null,
+    "cross_domain": true
+  },
+  {
+    "parent": "A1",
+    "child": "A2",
+    "kind": "mastery",
+    "or_group": null,
+    "cross_domain": false
+  },
+  {
+    "parent": "L1",
+    "child": "A3",
+    "kind": "hard",
+    "or_group": null,
+    "cross_domain": true
+  },
+  {
+    "parent": "A3",
+    "child": "A4",
+    "kind": "mastery",
+    "or_group": null,
+    "cross_domain": false
+  },
+  {
+    "parent": "A5",
+    "child": "A6",
+    "kind": "mastery",
+    "or_group": null,
+    "cross_domain": false
+  },
+  {
+    "parent": "A7",
+    "child": "A8",
+    "kind": "mastery",
+    "or_group": null,
+    "cross_domain": false
+  },
+  {
+    "parent": "A1",
+    "child": "A10",
+    "kind": "hard",
+    "or_group": null,
+    "cross_domain": false
+  },
+  {
+    "parent": "V5",
+    "child": "A11",
+    "kind": "mastery",
+    "or_group": null,
+    "cross_domain": true
+  },
+  {
+    "parent": "A11",
+    "child": "A12",
+    "kind": "mastery",
+    "or_group": null,
+    "cross_domain": false
+  },
+  {
+    "parent": "F1",
+    "child": "F2",
+    "kind": "hard",
+    "or_group": null,
+    "cross_domain": false
+  },
+  {
+    "parent": "F2",
+    "child": "F3",
+    "kind": "mastery",
+    "or_group": null,
+    "cross_domain": false
+  },
+  {
+    "parent": "F2",
+    "child": "F5",
+    "kind": "hard",
+    "or_group": null,
+    "cross_domain": false
+  },
+  {
+    "parent": "F4",
+    "child": "F5",
+    "kind": "hard",
+    "or_group": null,
+    "cross_domain": false
+  },
+  {
+    "parent": "F2",
+    "child": "F6",
+    "kind": "hard",
+    "or_group": null,
+    "cross_domain": false
+  },
+  {
+    "parent": "F17",
+    "child": "F6",
+    "kind": "hard",
+    "or_group": null,
+    "cross_domain": false
+  },
+  {
+    "parent": "F6",
+    "child": "F7",
+    "kind": "mastery",
+    "or_group": null,
+    "cross_domain": false
+  },
+  {
+    "parent": "F6",
+    "child": "F8",
+    "kind": "hard",
+    "or_group": null,
+    "cross_domain": false
+  },
+  {
+    "parent": "F16",
+    "child": "F8",
+    "kind": "hard",
+    "or_group": null,
+    "cross_domain": false
+  },
+  {
+    "parent": "G14",
+    "child": "F8",
+    "kind": "hard",
+    "or_group": null,
+    "cross_domain": true
+  },
+  {
+    "parent": "F5",
+    "child": "F9",
+    "kind": "mastery",
+    "or_group": null,
+    "cross_domain": false
+  },
+  {
+    "parent": "F4",
+    "child": "F9",
+    "kind": "mastery",
+    "or_group": null,
+    "cross_domain": false
+  },
+  {
+    "parent": "F8",
+    "child": "F10",
+    "kind": "mastery",
+    "or_group": null,
+    "cross_domain": false
+  },
+  {
+    "parent": "F7",
+    "child": "F10",
+    "kind": "hard",
+    "or_group": null,
+    "cross_domain": false
+  },
+  {
+    "parent": "M4",
+    "child": "F11",
+    "kind": "hard",
+    "or_group": null,
+    "cross_domain": true
+  },
+  {
+    "parent": "M13",
+    "child": "F11",
+    "kind": "hard",
+    "or_group": null,
+    "cross_domain": true
+  },
+  {
+    "parent": "F19",
+    "child": "F11",
+    "kind": "hard",
+    "or_group": null,
+    "cross_domain": false
+  },
+  {
+    "parent": "F11",
+    "child": "F12",
+    "kind": "mastery",
+    "or_group": null,
+    "cross_domain": false
+  },
+  {
+    "parent": "F9",
+    "child": "F13",
+    "kind": "mastery",
+    "or_group": null,
+    "cross_domain": false
+  },
+  {
+    "parent": "F2",
+    "child": "F14",
+    "kind": "hard",
+    "or_group": null,
+    "cross_domain": false
+  },
+  {
+    "parent": "C1",
+    "child": "F14",
+    "kind": "hard",
+    "or_group": null,
+    "cross_domain": true
+  },
+  {
+    "parent": "F6",
+    "child": "F15",
+    "kind": "hard",
+    "or_group": null,
+    "cross_domain": false
+  },
+  {
+    "parent": "C3",
+    "child": "F15",
+    "kind": "hard",
+    "or_group": null,
+    "cross_domain": true
+  },
+  {
+    "parent": "F17",
+    "child": "F16",
+    "kind": "hard",
+    "or_group": null,
+    "cross_domain": false
+  },
+  {
+    "parent": "M8",
+    "child": "F18",
+    "kind": "hard",
+    "or_group": null,
+    "cross_domain": true
+  },
+  {
+    "parent": "F4",
+    "child": "F19",
+    "kind": "hard",
+    "or_group": null,
+    "cross_domain": false
+  },
+  {
+    "parent": "V1",
+    "child": "M6",
+    "kind": "hard",
+    "or_group": null,
+    "cross_domain": true
+  },
+  {
+    "parent": "M4",
+    "child": "M6",
+    "kind": "hard",
+    "or_group": null,
+    "cross_domain": false
+  },
+  {
+    "parent": "M6",
+    "child": "M7",
+    "kind": "mastery",
+    "or_group": null,
+    "cross_domain": false
+  },
+  {
+    "parent": "V4",
+    "child": "M7",
+    "kind": "hard",
+    "or_group": null,
+    "cross_domain": true
+  },
+  {
+    "parent": "M4",
+    "child": "M9",
+    "kind": "hard",
+    "or_group": null,
+    "cross_domain": false
+  },
+  {
+    "parent": "M2",
+    "child": "M10",
+    "kind": "hard",
+    "or_group": null,
+    "cross_domain": false
+  },
+  {
+    "parent": "M8",
+    "child": "M10",
+    "kind": "hard",
+    "or_group": null,
+    "cross_domain": false
+  },
+  {
+    "parent": "F1",
+    "child": "M11",
+    "kind": "hard",
+    "or_group": null,
+    "cross_domain": true
+  },
+  {
+    "parent": "M4",
+    "child": "M13",
+    "kind": "hard",
+    "or_group": null,
+    "cross_domain": false
+  },
+  {
+    "parent": "G1",
+    "child": "X2",
+    "kind": "hard",
+    "or_group": null,
+    "cross_domain": true
+  },
+  {
+    "parent": "X2",
+    "child": "X3",
+    "kind": "hard",
+    "or_group": null,
+    "cross_domain": false
+  },
+  {
+    "parent": "M2",
+    "child": "X3",
+    "kind": "hard",
+    "or_group": null,
+    "cross_domain": true
+  },
+  {
+    "parent": "M3",
+    "child": "X3",
+    "kind": "hard",
+    "or_group": null,
+    "cross_domain": true
+  },
+  {
+    "parent": "X3",
+    "child": "X4",
+    "kind": "mastery",
+    "or_group": null,
+    "cross_domain": false
+  },
+  {
+    "parent": "M2",
+    "child": "X4",
+    "kind": "mastery",
+    "or_group": null,
+    "cross_domain": true
+  },
+  {
+    "parent": "M3",
+    "child": "X4",
+    "kind": "mastery",
+    "or_group": null,
+    "cross_domain": true
+  },
+  {
+    "parent": "X4",
+    "child": "X5",
+    "kind": "mastery",
+    "or_group": null,
+    "cross_domain": false
+  },
+  {
+    "parent": "M10",
+    "child": "X5",
+    "kind": "hard",
+    "or_group": null,
+    "cross_domain": true
+  },
+  {
+    "parent": "X1",
+    "child": "X6",
+    "kind": "hard",
+    "or_group": null,
+    "cross_domain": false
+  },
+  {
+    "parent": "F1",
+    "child": "X6",
+    "kind": "hard",
+    "or_group": null,
+    "cross_domain": true
+  },
+  {
+    "parent": "X6",
+    "child": "X7",
+    "kind": "mastery",
+    "or_group": null,
+    "cross_domain": false
+  },
+  {
+    "parent": "F2",
+    "child": "X7",
+    "kind": "hard",
+    "or_group": null,
+    "cross_domain": true
+  },
+  {
+    "parent": "X7",
+    "child": "X8",
+    "kind": "mastery",
+    "or_group": null,
+    "cross_domain": false
+  },
+  {
+    "parent": "F2",
+    "child": "X8",
+    "kind": "mastery",
+    "or_group": null,
+    "cross_domain": true
+  },
+  {
+    "parent": "P4",
+    "child": "X9",
+    "kind": "mastery",
+    "or_group": null,
+    "cross_domain": true
+  },
+  {
+    "parent": "X9",
+    "child": "X10",
+    "kind": "mastery",
+    "or_group": null,
+    "cross_domain": false
+  },
+  {
+    "parent": "M14",
+    "child": "X10",
+    "kind": "hard",
+    "or_group": null,
+    "cross_domain": true
+  },
+  {
+    "parent": "X10",
+    "child": "X11",
+    "kind": "mastery",
+    "or_group": null,
+    "cross_domain": false
+  },
+  {
+    "parent": "M14",
+    "child": "X11",
+    "kind": "mastery",
+    "or_group": null,
+    "cross_domain": true
+  },
+  {
+    "parent": "M13",
+    "child": "X11",
+    "kind": "hard",
+    "or_group": null,
+    "cross_domain": true
+  },
+  {
+    "parent": "H1",
+    "child": "X12",
+    "kind": "hard",
+    "or_group": null,
+    "cross_domain": true
+  },
+  {
+    "parent": "M4",
+    "child": "X12",
+    "kind": "hard",
+    "or_group": null,
+    "cross_domain": true
+  },
+  {
+    "parent": "X12",
+    "child": "X13",
+    "kind": "mastery",
+    "or_group": null,
+    "cross_domain": false
+  },
+  {
+    "parent": "M4",
+    "child": "X13",
+    "kind": "mastery",
+    "or_group": null,
+    "cross_domain": true
+  },
+  {
+    "parent": "X13",
+    "child": "X14",
+    "kind": "mastery",
+    "or_group": null,
+    "cross_domain": false
+  },
+  {
+    "parent": "M13",
+    "child": "X14",
+    "kind": "mastery",
+    "or_group": null,
+    "cross_domain": true
+  },
+  {
+    "parent": "V4",
+    "child": "X15",
+    "kind": "mastery",
+    "or_group": null,
+    "cross_domain": true
+  },
+  {
+    "parent": "X15",
+    "child": "X16",
+    "kind": "mastery",
+    "or_group": null,
+    "cross_domain": false
+  },
+  {
+    "parent": "M12",
+    "child": "X16",
+    "kind": "hard",
+    "or_group": null,
+    "cross_domain": true
+  },
+  {
+    "parent": "P8",
+    "child": "X17",
+    "kind": "mastery",
+    "or_group": null,
+    "cross_domain": true
+  },
+  {
+    "parent": "M9",
+    "child": "X17",
+    "kind": "hard",
+    "or_group": null,
+    "cross_domain": true
+  },
+  {
+    "parent": "X17",
+    "child": "X18",
+    "kind": "mastery",
+    "or_group": null,
+    "cross_domain": false
+  },
+  {
+    "parent": "M9",
+    "child": "X18",
+    "kind": "mastery",
+    "or_group": null,
+    "cross_domain": true
+  },
+  {
+    "parent": "M14",
+    "child": "X18",
+    "kind": "hard",
+    "or_group": null,
+    "cross_domain": true
+  },
+  {
+    "parent": "V1",
+    "child": "X19",
+    "kind": "hard",
+    "or_group": null,
+    "cross_domain": true
+  },
+  {
+    "parent": "G1",
+    "child": "X20",
+    "kind": "hard",
+    "or_group": null,
+    "cross_domain": true
+  },
+  {
+    "parent": "G5",
+    "child": "X21",
+    "kind": "hard",
+    "or_group": null,
+    "cross_domain": true
+  },
+  {
+    "parent": "M3",
+    "child": "X21",
+    "kind": "hard",
+    "or_group": null,
+    "cross_domain": true
+  },
+  {
+    "parent": "X1",
+    "child": "X22",
+    "kind": "hard",
+    "or_group": null,
+    "cross_domain": false
+  },
+  {
+    "parent": "X22",
+    "child": "X23",
+    "kind": "hard",
+    "or_group": null,
+    "cross_domain": false
+  },
+  {
+    "parent": "M4",
+    "child": "X23",
+    "kind": "hard",
+    "or_group": null,
+    "cross_domain": true
+  },
+  {
+    "parent": "M13",
+    "child": "X23",
+    "kind": "hard",
+    "or_group": null,
+    "cross_domain": true
+  },
+  {
+    "parent": "G17",
+    "child": "X24",
+    "kind": "mastery",
+    "or_group": null,
+    "cross_domain": true
+  },
+  {
+    "parent": "X1",
+    "child": "X24",
+    "kind": "hard",
+    "or_group": null,
+    "cross_domain": false
+  },
+  {
+    "parent": "X24",
+    "child": "X25",
+    "kind": "mastery",
+    "or_group": null,
+    "cross_domain": false
+  },
+  {
+    "parent": "X25",
+    "child": "X26",
+    "kind": "mastery",
+    "or_group": null,
+    "cross_domain": false
+  },
+  {
+    "parent": "G30",
+    "child": "X27",
+    "kind": "mastery",
+    "or_group": null,
+    "cross_domain": true
+  },
+  {
+    "parent": "F1",
+    "child": "X27",
+    "kind": "hard",
+    "or_group": null,
+    "cross_domain": true
+  },
+  {
+    "parent": "X27",
+    "child": "X28",
+    "kind": "mastery",
+    "or_group": null,
+    "cross_domain": false
+  },
+  {
+    "parent": "F2",
+    "child": "X28",
+    "kind": "hard",
+    "or_group": null,
+    "cross_domain": true
+  },
+  {
+    "parent": "E1",
+    "child": "E2",
+    "kind": "hard",
+    "or_group": null,
+    "cross_domain": false
+  },
+  {
+    "parent": "E2",
+    "child": "E3",
+    "kind": "hard",
+    "or_group": null,
+    "cross_domain": false
+  },
+  {
+    "parent": "E4",
+    "child": "E5",
+    "kind": "mastery",
+    "or_group": null,
+    "cross_domain": false
+  },
+  {
+    "parent": "E2",
+    "child": "E6",
+    "kind": "hard",
+    "or_group": null,
+    "cross_domain": false
+  },
+  {
+    "parent": "E4",
+    "child": "E7",
+    "kind": "hard",
+    "or_group": null,
+    "cross_domain": false
+  },
+  {
+    "parent": "E1",
+    "child": "E8",
+    "kind": "hard",
+    "or_group": null,
+    "cross_domain": false
+  },
+  {
+    "parent": "E8",
+    "child": "E9",
+    "kind": "mastery",
+    "or_group": null,
+    "cross_domain": false
+  },
+  {
+    "parent": "E9",
+    "child": "E10",
+    "kind": "mastery",
+    "or_group": null,
+    "cross_domain": false
+  },
+  {
+    "parent": "E2",
+    "child": "E11",
+    "kind": "hard",
+    "or_group": null,
+    "cross_domain": false
+  },
+  {
+    "parent": "E11",
+    "child": "E12",
+    "kind": "mastery",
+    "or_group": null,
+    "cross_domain": false
+  },
+  {
+    "parent": "E9",
+    "child": "E13",
+    "kind": "hard",
+    "or_group": null,
+    "cross_domain": false
+  },
+  {
+    "parent": "E3",
+    "child": "E13",
+    "kind": "hard",
+    "or_group": null,
+    "cross_domain": false
+  },
+  {
+    "parent": "E13",
+    "child": "E14",
+    "kind": "mastery",
+    "or_group": null,
+    "cross_domain": false
+  },
+  {
+    "parent": "P14",
+    "child": "H9",
+    "kind": "support",
+    "or_group": null,
+    "cross_domain": true,
+    "why": "Wrist and shoulder loading"
+  },
+  {
+    "parent": "P16",
+    "child": "H9",
+    "kind": "support",
+    "or_group": null,
+    "cross_domain": true,
+    "why": "Balancing on the hands"
+  },
+  {
+    "parent": "C1",
+    "child": "H5",
+    "kind": "support",
+    "or_group": null,
+    "cross_domain": true,
+    "why": "Straight line in the handstand"
+  },
+  {
+    "parent": "M13",
+    "child": "H9",
+    "kind": "support",
+    "or_group": null,
+    "cross_domain": true,
+    "why": "Upper back extension, no banana back"
+  },
+  {
+    "parent": "P8",
+    "child": "H7",
+    "kind": "support",
+    "or_group": null,
+    "cross_domain": true,
+    "why": "Pressing strength"
+  },
+  {
+    "parent": "X12",
+    "child": "H7",
+    "kind": "support",
+    "or_group": null,
+    "cross_domain": true,
+    "why": "Overhead pressing strength"
+  },
+  {
+    "parent": "H5",
+    "child": "P18",
+    "kind": "support",
+    "or_group": null,
+    "cross_domain": true,
+    "why": "Time on the hands, scapular control"
+  },
+  {
+    "parent": "C12",
+    "child": "L5",
+    "kind": "support",
+    "or_group": null,
+    "cross_domain": true,
+    "why": "Core under long-lever tension"
+  },
+  {
+    "parent": "G12",
+    "child": "X6",
+    "kind": "support",
+    "or_group": null,
+    "cross_domain": true,
+    "why": "Hamstring strength"
+  },
+  {
+    "parent": "M12",
+    "child": "M6",
+    "kind": "support",
+    "or_group": null,
+    "cross_domain": false,
+    "why": "Shoulder range"
+  },
+  {
+    "parent": "F18",
+    "child": "G8",
+    "kind": "support",
+    "or_group": null,
+    "cross_domain": true,
+    "why": "Hip rotation for knee tracking"
+  },
+  {
+    "parent": "F18",
+    "child": "M10",
+    "kind": "support",
+    "or_group": null,
+    "cross_domain": true,
+    "why": "Hip rotation"
+  },
+  {
+    "parent": "M14",
+    "child": "P10",
+    "kind": "support",
+    "or_group": null,
+    "cross_domain": true,
+    "why": "Chest range at the bottom"
+  },
+  {
+    "parent": "F14",
+    "child": "C15",
+    "kind": "support",
+    "or_group": null,
+    "cross_domain": true,
+    "why": "Active hip flexion range"
+  },
+  {
+    "parent": "F15",
+    "child": "H11",
+    "kind": "support",
+    "or_group": null,
+    "cross_domain": true,
+    "why": "Active straddle range"
+  },
+  {
+    "parent": "G18",
+    "child": "G8",
+    "kind": "support",
+    "or_group": null,
+    "cross_domain": false,
+    "why": "Single-leg hip extension and stability"
+  },
+  {
+    "parent": "G19",
+    "child": "X20",
+    "kind": "support",
+    "or_group": null,
+    "cross_domain": true,
+    "why": "Hip extension power"
+  },
+  {
+    "parent": "X24",
+    "child": "X7",
+    "kind": "support",
+    "or_group": null,
+    "cross_domain": false,
+    "why": "Lockout strength"
+  }
+]

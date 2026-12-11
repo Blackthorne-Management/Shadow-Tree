@@ -1,0 +1,4139 @@
+[
+  {
+    "id": "P1",
+    "name": "Wall push-up",
+    "domain": "P",
+    "domain_name": "Push (horizontal + planche)",
+    "ring": 0,
+    "mode": "BW",
+    "metric": "reps",
+    "direction": "higher",
+    "pass": "10 reps",
+    "mastered": "3x20",
+    "camera": "side",
+    "equipment": [
+      "wall"
+    ],
+    "inferred": [
+      "metric",
+      "camera",
+      "equipment"
+    ]
+  },
+  {
+    "id": "P2",
+    "name": "Incline push-up (bench)",
+    "domain": "P",
+    "domain_name": "Push (horizontal + planche)",
+    "ring": 0,
+    "mode": "BW",
+    "metric": "reps",
+    "direction": "higher",
+    "pass": "8 reps",
+    "mastered": "3x15",
+    "camera": "side",
+    "equipment": [
+      "bench"
+    ],
+    "inferred": [
+      "metric",
+      "camera",
+      "equipment"
+    ]
+  },
+  {
+    "id": "P3",
+    "name": "Knee push-up",
+    "domain": "P",
+    "domain_name": "Push (horizontal + planche)",
+    "ring": 0,
+    "mode": "BW",
+    "metric": "reps",
+    "direction": "higher",
+    "pass": "8 reps",
+    "mastered": "3x15",
+    "camera": "side",
+    "equipment": [],
+    "inferred": [
+      "metric",
+      "camera"
+    ]
+  },
+  {
+    "id": "P4",
+    "name": "Push-up",
+    "domain": "P",
+    "domain_name": "Push (horizontal + planche)",
+    "ring": 1,
+    "mode": "BW",
+    "metric": "reps",
+    "direction": "higher",
+    "pass": "5 reps, chest to fist height, body straight",
+    "mastered": "3x15",
+    "camera": "side",
+    "equipment": [],
+    "inferred": [
+      "metric",
+      "camera"
+    ]
+  },
+  {
+    "id": "P5",
+    "name": "Diamond push-up",
+    "domain": "P",
+    "domain_name": "Push (horizontal + planche)",
+    "ring": 1,
+    "mode": "BW",
+    "metric": "reps",
+    "direction": "higher",
+    "pass": "5 reps",
+    "mastered": "3x12",
+    "camera": "side",
+    "equipment": [],
+    "inferred": [
+      "metric",
+      "camera"
+    ]
+  },
+  {
+    "id": "P6",
+    "name": "Decline push-up (feet on bench)",
+    "domain": "P",
+    "domain_name": "Push (horizontal + planche)",
+    "ring": 1,
+    "mode": "BW",
+    "metric": "reps",
+    "direction": "higher",
+    "pass": "5 reps",
+    "mastered": "3x15",
+    "camera": "side",
+    "equipment": [
+      "bench"
+    ],
+    "inferred": [
+      "metric",
+      "camera",
+      "equipment"
+    ]
+  },
+  {
+    "id": "P7",
+    "name": "Parallel bar support hold",
+    "domain": "P",
+    "domain_name": "Push (horizontal + planche)",
+    "ring": 1,
+    "mode": "BW",
+    "metric": "hold",
+    "direction": "higher",
+    "pass": "30s, elbows locked, shoulders down",
+    "mastered": "60s",
+    "camera": "side",
+    "equipment": [
+      "dip_station"
+    ],
+    "inferred": [
+      "metric",
+      "camera",
+      "equipment"
+    ]
+  },
+  {
+    "id": "P8",
+    "name": "Parallel bar dip",
+    "domain": "P",
+    "domain_name": "Push (horizontal + planche)",
+    "ring": 2,
+    "mode": "BW",
+    "metric": "reps",
+    "direction": "higher",
+    "pass": "3 reps, shoulder below elbow",
+    "mastered": "3x10",
+    "camera": "side",
+    "equipment": [
+      "dip_station"
+    ],
+    "inferred": [
+      "metric",
+      "camera",
+      "equipment"
+    ]
+  },
+  {
+    "id": "P9",
+    "name": "Archer push-up",
+    "domain": "P",
+    "domain_name": "Push (horizontal + planche)",
+    "ring": 2,
+    "mode": "BW",
+    "metric": "reps",
+    "direction": "higher",
+    "pass": "3 per side",
+    "mastered": "3x8 per side",
+    "camera": "side",
+    "equipment": [],
+    "inferred": [
+      "metric",
+      "camera"
+    ]
+  },
+  {
+    "id": "P10",
+    "name": "Ring push-up (rings turned out at top)",
+    "domain": "P",
+    "domain_name": "Push (horizontal + planche)",
+    "ring": 2,
+    "mode": "BW",
+    "metric": "reps",
+    "direction": "higher",
+    "pass": "5 reps",
+    "mastered": "3x12",
+    "camera": "side",
+    "equipment": [
+      "rings"
+    ],
+    "inferred": [
+      "metric",
+      "camera",
+      "equipment"
+    ]
+  },
+  {
+    "id": "P11",
+    "name": "Ring support hold (rings turned out)",
+    "domain": "P",
+    "domain_name": "Push (horizontal + planche)",
+    "ring": 2,
+    "mode": "BW",
+    "metric": "hold",
+    "direction": "higher",
+    "pass": "20s",
+    "mastered": "60s",
+    "camera": "side",
+    "equipment": [
+      "rings"
+    ],
+    "inferred": [
+      "metric",
+      "camera",
+      "equipment"
+    ]
+  },
+  {
+    "id": "P12",
+    "name": "Ring dip",
+    "domain": "P",
+    "domain_name": "Push (horizontal + planche)",
+    "ring": 3,
+    "mode": "BW",
+    "metric": "reps",
+    "direction": "higher",
+    "pass": "3 reps",
+    "mastered": "3x8",
+    "camera": "side",
+    "equipment": [
+      "rings"
+    ],
+    "inferred": [
+      "metric",
+      "camera",
+      "equipment"
+    ]
+  },
+  {
+    "id": "P13",
+    "name": "One-arm push-up",
+    "domain": "P",
+    "domain_name": "Push (horizontal + planche)",
+    "ring": 3,
+    "mode": "BW",
+    "metric": "reps",
+    "direction": "higher",
+    "pass": "1 per side",
+    "mastered": "3x5 per side",
+    "camera": "side",
+    "equipment": [],
+    "inferred": [
+      "metric",
+      "camera"
+    ]
+  },
+  {
+    "id": "P14",
+    "name": "Planche lean",
+    "domain": "P",
+    "domain_name": "Push (horizontal + planche)",
+    "ring": 1,
+    "mode": "BW",
+    "metric": "hold",
+    "direction": "higher",
+    "pass": "15s, shoulders 10 cm past hands",
+    "mastered": "3x30s, shoulders 20 cm past hands",
+    "camera": "side",
+    "equipment": [],
+    "inferred": [
+      "metric",
+      "camera"
+    ]
+  },
+  {
+    "id": "P15",
+    "name": "Pseudo-planche push-up",
+    "domain": "P",
+    "domain_name": "Push (horizontal + planche)",
+    "ring": 2,
+    "mode": "BW",
+    "metric": "reps",
+    "direction": "higher",
+    "pass": "5 reps",
+    "mastered": "3x10",
+    "camera": "side",
+    "equipment": [],
+    "inferred": [
+      "metric",
+      "camera"
+    ]
+  },
+  {
+    "id": "P16",
+    "name": "Frog stand (crow)",
+    "domain": "P",
+    "domain_name": "Push (horizontal + planche)",
+    "ring": 1,
+    "mode": "BW",
+    "metric": "hold",
+    "direction": "higher",
+    "pass": "10s",
+    "mastered": "30s",
+    "camera": "side",
+    "equipment": [],
+    "inferred": [
+      "metric",
+      "camera"
+    ]
+  },
+  {
+    "id": "P17",
+    "name": "Straight-arm frog stand",
+    "domain": "P",
+    "domain_name": "Push (horizontal + planche)",
+    "ring": 2,
+    "mode": "BW",
+    "metric": "hold",
+    "direction": "higher",
+    "pass": "10s",
+    "mastered": "30s",
+    "camera": "side",
+    "equipment": [],
+    "inferred": [
+      "metric",
+      "camera"
+    ]
+  },
+  {
+    "id": "P18",
+    "name": "Tuck planche",
+    "domain": "P",
+    "domain_name": "Push (horizontal + planche)",
+    "ring": 3,
+    "mode": "BW",
+    "metric": "hold",
+    "direction": "higher",
+    "pass": "5s, hips at shoulder height",
+    "mastered": "3x15s",
+    "camera": "side",
+    "equipment": [],
+    "inferred": [
+      "metric",
+      "camera"
+    ]
+  },
+  {
+    "id": "P19",
+    "name": "Advanced tuck planche",
+    "domain": "P",
+    "domain_name": "Push (horizontal + planche)",
+    "ring": 4,
+    "mode": "BW",
+    "metric": "hold",
+    "direction": "higher",
+    "pass": "5s, flat back",
+    "mastered": "3x12s",
+    "camera": "side",
+    "equipment": [],
+    "inferred": [
+      "metric",
+      "camera"
+    ]
+  },
+  {
+    "id": "P20",
+    "name": "Tuck planche push-up",
+    "domain": "P",
+    "domain_name": "Push (horizontal + planche)",
+    "ring": 4,
+    "mode": "BW",
+    "metric": "reps",
+    "direction": "higher",
+    "pass": "1 rep",
+    "mastered": "3x5",
+    "camera": "side",
+    "equipment": [],
+    "inferred": [
+      "metric",
+      "camera"
+    ]
+  },
+  {
+    "id": "P21",
+    "name": "Straddle planche",
+    "domain": "P",
+    "domain_name": "Push (horizontal + planche)",
+    "ring": 5,
+    "mode": "BW",
+    "metric": "hold",
+    "direction": "higher",
+    "pass": "3s",
+    "mastered": "3x8s",
+    "camera": "side",
+    "equipment": [],
+    "inferred": [
+      "metric",
+      "camera"
+    ]
+  },
+  {
+    "id": "P22",
+    "name": "Full planche",
+    "domain": "P",
+    "domain_name": "Push (horizontal + planche)",
+    "ring": 5,
+    "mode": "BW",
+    "metric": "hold",
+    "direction": "higher",
+    "pass": "3s",
+    "mastered": "3x8s",
+    "camera": "side",
+    "equipment": [],
+    "inferred": [
+      "metric",
+      "camera"
+    ]
+  },
+  {
+    "id": "H1",
+    "name": "Pike push-up",
+    "domain": "H",
+    "domain_name": "Handstand + vertical push",
+    "ring": 1,
+    "mode": "BW",
+    "metric": "reps",
+    "direction": "higher",
+    "pass": "3 reps, head to hand level",
+    "mastered": "3x12",
+    "camera": "side",
+    "equipment": [],
+    "inferred": [
+      "metric",
+      "camera"
+    ]
+  },
+  {
+    "id": "H2",
+    "name": "Wall walk / wall plank",
+    "domain": "H",
+    "domain_name": "Handstand + vertical push",
+    "ring": 1,
+    "mode": "BW",
+    "metric": "hold",
+    "direction": "higher",
+    "pass": "2 walks, hands within 45 cm of wall, 20s hold",
+    "mastered": "60s hold",
+    "camera": "side",
+    "equipment": [
+      "wall"
+    ],
+    "inferred": [
+      "metric",
+      "camera",
+      "equipment"
+    ]
+  },
+  {
+    "id": "H3",
+    "name": "Elevated pike push-up (feet on box)",
+    "domain": "H",
+    "domain_name": "Handstand + vertical push",
+    "ring": 2,
+    "mode": "BW",
+    "metric": "reps",
+    "direction": "higher",
+    "pass": "3 reps",
+    "mastered": "3x10",
+    "camera": "side",
+    "equipment": [
+      "box|bench"
+    ],
+    "inferred": [
+      "metric",
+      "camera",
+      "equipment"
+    ]
+  },
+  {
+    "id": "H4",
+    "name": "Back-to-wall handstand (kick-up)",
+    "domain": "H",
+    "domain_name": "Handstand + vertical push",
+    "ring": 2,
+    "mode": "BW",
+    "metric": "hold",
+    "direction": "higher",
+    "pass": "20s",
+    "mastered": "60s",
+    "camera": "front_or_side",
+    "equipment": [
+      "wall"
+    ],
+    "inferred": [
+      "metric",
+      "camera",
+      "equipment"
+    ]
+  },
+  {
+    "id": "H5",
+    "name": "Chest-to-wall handstand",
+    "domain": "H",
+    "domain_name": "Handstand + vertical push",
+    "ring": 2,
+    "mode": "BW",
+    "metric": "hold",
+    "direction": "higher",
+    "pass": "30s, straight line",
+    "mastered": "60s",
+    "camera": "side",
+    "equipment": [
+      "wall"
+    ],
+    "inferred": [
+      "metric",
+      "camera",
+      "equipment"
+    ]
+  },
+  {
+    "id": "H6",
+    "name": "Wall HSPU negative",
+    "domain": "H",
+    "domain_name": "Handstand + vertical push",
+    "ring": 2,
+    "mode": "BW",
+    "metric": "reps",
+    "direction": "higher",
+    "pass": "3 lowers of 5s to head",
+    "mastered": "3x5 lowers",
+    "camera": "side",
+    "equipment": [
+      "wall"
+    ],
+    "inferred": [
+      "metric",
+      "camera",
+      "equipment"
+    ]
+  },
+  {
+    "id": "H7",
+    "name": "Wall handstand push-up",
+    "domain": "H",
+    "domain_name": "Handstand + vertical push",
+    "ring": 3,
+    "mode": "BW",
+    "metric": "reps",
+    "direction": "higher",
+    "pass": "1 rep, head to floor",
+    "mastered": "3x8",
+    "camera": "side",
+    "equipment": [
+      "wall"
+    ],
+    "inferred": [
+      "metric",
+      "camera",
+      "equipment"
+    ]
+  },
+  {
+    "id": "H8",
+    "name": "Deficit wall HSPU (parallettes)",
+    "domain": "H",
+    "domain_name": "Handstand + vertical push",
+    "ring": 4,
+    "mode": "BW",
+    "metric": "reps",
+    "direction": "higher",
+    "pass": "1 rep",
+    "mastered": "3x6",
+    "camera": "side",
+    "equipment": [
+      "wall",
+      "parallettes"
+    ],
+    "inferred": [
+      "metric",
+      "camera",
+      "equipment"
+    ]
+  },
+  {
+    "id": "H9",
+    "name": "Freestanding handstand",
+    "domain": "H",
+    "domain_name": "Handstand + vertical push",
+    "ring": 3,
+    "mode": "BW",
+    "metric": "hold",
+    "direction": "higher",
+    "pass": "10s",
+    "mastered": "60s",
+    "camera": "front_or_side",
+    "equipment": [],
+    "inferred": [
+      "metric",
+      "camera"
+    ]
+  },
+  {
+    "id": "H10",
+    "name": "Handstand walk",
+    "domain": "H",
+    "domain_name": "Handstand + vertical push",
+    "ring": 3,
+    "mode": "BW",
+    "metric": "distance",
+    "direction": "higher",
+    "pass": "5 m",
+    "mastered": "20 m",
+    "camera": "front_or_side",
+    "equipment": [],
+    "inferred": [
+      "metric",
+      "camera"
+    ]
+  },
+  {
+    "id": "H11",
+    "name": "Press to handstand (tuck or straddle)",
+    "domain": "H",
+    "domain_name": "Handstand + vertical push",
+    "ring": 4,
+    "mode": "BW",
+    "metric": "reps",
+    "direction": "higher",
+    "pass": "1 rep",
+    "mastered": "3x3",
+    "camera": "front_or_side",
+    "equipment": [],
+    "inferred": [
+      "metric",
+      "camera"
+    ]
+  },
+  {
+    "id": "H12",
+    "name": "Freestanding handstand push-up",
+    "domain": "H",
+    "domain_name": "Handstand + vertical push",
+    "ring": 5,
+    "mode": "BW",
+    "metric": "reps",
+    "direction": "higher",
+    "pass": "1 rep",
+    "mastered": "3x5",
+    "camera": "side",
+    "equipment": [],
+    "inferred": [
+      "metric",
+      "camera"
+    ]
+  },
+  {
+    "id": "H13",
+    "name": "One-arm handstand",
+    "domain": "H",
+    "domain_name": "Handstand + vertical push",
+    "ring": 5,
+    "mode": "BW",
+    "metric": "hold",
+    "direction": "higher",
+    "pass": "3s per side",
+    "mastered": "10s per side",
+    "camera": "front_or_side",
+    "equipment": [],
+    "inferred": [
+      "metric",
+      "camera"
+    ]
+  },
+  {
+    "id": "V1",
+    "name": "Dead hang",
+    "domain": "V",
+    "domain_name": "Vertical pull + muscle-up",
+    "ring": 0,
+    "mode": "BW",
+    "metric": "hold",
+    "direction": "higher",
+    "pass": "30s",
+    "mastered": "60s",
+    "camera": "side",
+    "equipment": [
+      "bar|rings"
+    ],
+    "inferred": [
+      "metric",
+      "camera",
+      "equipment"
+    ]
+  },
+  {
+    "id": "V2",
+    "name": "Scapular pull (active hang)",
+    "domain": "V",
+    "domain_name": "Vertical pull + muscle-up",
+    "ring": 0,
+    "mode": "BW",
+    "metric": "reps",
+    "direction": "higher",
+    "pass": "5 reps",
+    "mastered": "3x10",
+    "camera": "side",
+    "equipment": [
+      "bar|rings"
+    ],
+    "inferred": [
+      "metric",
+      "camera",
+      "equipment"
+    ]
+  },
+  {
+    "id": "V3",
+    "name": "Pull-up negative",
+    "domain": "V",
+    "domain_name": "Vertical pull + muscle-up",
+    "ring": 1,
+    "mode": "BW",
+    "metric": "reps",
+    "direction": "higher",
+    "pass": "3 lowers of 5s",
+    "mastered": "3x5 lowers",
+    "camera": "side",
+    "equipment": [
+      "bar|rings"
+    ],
+    "inferred": [
+      "metric",
+      "camera",
+      "equipment"
+    ]
+  },
+  {
+    "id": "V4",
+    "name": "Pull-up (overhand)",
+    "domain": "V",
+    "domain_name": "Vertical pull + muscle-up",
+    "ring": 1,
+    "mode": "BW",
+    "metric": "reps",
+    "direction": "higher",
+    "pass": "1 rep, dead hang to chin over bar",
+    "mastered": "3x10",
+    "camera": "side",
+    "equipment": [
+      "bar|rings"
+    ],
+    "inferred": [
+      "metric",
+      "camera",
+      "equipment"
+    ]
+  },
+  {
+    "id": "V5",
+    "name": "Chin-up (underhand)",
+    "domain": "V",
+    "domain_name": "Vertical pull + muscle-up",
+    "ring": 1,
+    "mode": "BW",
+    "metric": "reps",
+    "direction": "higher",
+    "pass": "1 rep",
+    "mastered": "3x10",
+    "camera": "side",
+    "equipment": [
+      "bar|rings"
+    ],
+    "inferred": [
+      "metric",
+      "camera",
+      "equipment"
+    ]
+  },
+  {
+    "id": "V6",
+    "name": "Chest-to-bar pull-up",
+    "domain": "V",
+    "domain_name": "Vertical pull + muscle-up",
+    "ring": 2,
+    "mode": "BW",
+    "metric": "reps",
+    "direction": "higher",
+    "pass": "3 reps",
+    "mastered": "3x8",
+    "camera": "side",
+    "equipment": [
+      "bar"
+    ],
+    "inferred": [
+      "metric",
+      "camera",
+      "equipment"
+    ]
+  },
+  {
+    "id": "V7",
+    "name": "L-sit pull-up",
+    "domain": "V",
+    "domain_name": "Vertical pull + muscle-up",
+    "ring": 3,
+    "mode": "BW",
+    "metric": "reps",
+    "direction": "higher",
+    "pass": "3 reps",
+    "mastered": "3x8",
+    "camera": "side",
+    "equipment": [
+      "bar|rings"
+    ],
+    "inferred": [
+      "metric",
+      "camera",
+      "equipment"
+    ]
+  },
+  {
+    "id": "V8",
+    "name": "Archer pull-up",
+    "domain": "V",
+    "domain_name": "Vertical pull + muscle-up",
+    "ring": 3,
+    "mode": "BW",
+    "metric": "reps",
+    "direction": "higher",
+    "pass": "1 per side",
+    "mastered": "3x5 per side",
+    "camera": "side",
+    "equipment": [
+      "bar"
+    ],
+    "inferred": [
+      "metric",
+      "camera",
+      "equipment"
+    ]
+  },
+  {
+    "id": "V9",
+    "name": "Typewriter pull-up",
+    "domain": "V",
+    "domain_name": "Vertical pull + muscle-up",
+    "ring": 4,
+    "mode": "BW",
+    "metric": "reps",
+    "direction": "higher",
+    "pass": "3 reps (side to side)",
+    "mastered": "3x5",
+    "camera": "side",
+    "equipment": [
+      "bar"
+    ],
+    "inferred": [
+      "metric",
+      "camera",
+      "equipment"
+    ]
+  },
+  {
+    "id": "V10",
+    "name": "One-arm chin-up negative",
+    "domain": "V",
+    "domain_name": "Vertical pull + muscle-up",
+    "ring": 4,
+    "mode": "BW",
+    "metric": "reps",
+    "direction": "higher",
+    "pass": "3 lowers of 5s per side",
+    "mastered": "3x3 per side",
+    "camera": "side",
+    "equipment": [
+      "bar|rings"
+    ],
+    "inferred": [
+      "metric",
+      "camera",
+      "equipment"
+    ]
+  },
+  {
+    "id": "V11",
+    "name": "One-arm pull-up",
+    "domain": "V",
+    "domain_name": "Vertical pull + muscle-up",
+    "ring": 5,
+    "mode": "BW",
+    "metric": "reps",
+    "direction": "higher",
+    "pass": "1 per side",
+    "mastered": "3x2 per side",
+    "camera": "side",
+    "equipment": [
+      "bar|rings"
+    ],
+    "inferred": [
+      "metric",
+      "camera",
+      "equipment"
+    ]
+  },
+  {
+    "id": "V12",
+    "name": "Straight bar dip",
+    "domain": "V",
+    "domain_name": "Vertical pull + muscle-up",
+    "ring": 2,
+    "mode": "BW",
+    "metric": "reps",
+    "direction": "higher",
+    "pass": "3 reps",
+    "mastered": "3x10",
+    "camera": "side",
+    "equipment": [
+      "bar"
+    ],
+    "inferred": [
+      "metric",
+      "camera",
+      "equipment"
+    ]
+  },
+  {
+    "id": "V13",
+    "name": "Explosive pull-up (bar to lower chest)",
+    "domain": "V",
+    "domain_name": "Vertical pull + muscle-up",
+    "ring": 2,
+    "mode": "BW",
+    "metric": "reps",
+    "direction": "higher",
+    "pass": "3 reps",
+    "mastered": "3x5",
+    "camera": "side",
+    "equipment": [
+      "bar"
+    ],
+    "inferred": [
+      "metric",
+      "camera",
+      "equipment"
+    ]
+  },
+  {
+    "id": "V14",
+    "name": "Muscle-up negative / transition drill",
+    "domain": "V",
+    "domain_name": "Vertical pull + muscle-up",
+    "ring": 2,
+    "mode": "BW",
+    "metric": "reps",
+    "direction": "higher",
+    "pass": "3 slow negatives",
+    "mastered": "3x5",
+    "camera": "side",
+    "equipment": [
+      "bar"
+    ],
+    "inferred": [
+      "metric",
+      "camera",
+      "equipment"
+    ]
+  },
+  {
+    "id": "V15",
+    "name": "Strict bar muscle-up",
+    "domain": "V",
+    "domain_name": "Vertical pull + muscle-up",
+    "ring": 3,
+    "mode": "BW",
+    "metric": "reps",
+    "direction": "higher",
+    "pass": "1 rep, no kip",
+    "mastered": "3x5",
+    "camera": "side",
+    "equipment": [
+      "bar"
+    ],
+    "inferred": [
+      "metric",
+      "camera",
+      "equipment"
+    ]
+  },
+  {
+    "id": "V16",
+    "name": "False grip hang (rings)",
+    "domain": "V",
+    "domain_name": "Vertical pull + muscle-up",
+    "ring": 2,
+    "mode": "BW",
+    "metric": "hold",
+    "direction": "higher",
+    "pass": "15s",
+    "mastered": "3x30s",
+    "camera": "side",
+    "equipment": [
+      "rings"
+    ],
+    "inferred": [
+      "metric",
+      "camera",
+      "equipment"
+    ]
+  },
+  {
+    "id": "V17",
+    "name": "Ring muscle-up",
+    "domain": "V",
+    "domain_name": "Vertical pull + muscle-up",
+    "ring": 4,
+    "mode": "BW",
+    "metric": "reps",
+    "direction": "higher",
+    "pass": "1 rep",
+    "mastered": "3x5",
+    "camera": "side",
+    "equipment": [
+      "rings"
+    ],
+    "inferred": [
+      "metric",
+      "camera",
+      "equipment"
+    ]
+  },
+  {
+    "id": "V18",
+    "name": "Strict L-sit muscle-up",
+    "domain": "V",
+    "domain_name": "Vertical pull + muscle-up",
+    "ring": 5,
+    "mode": "BW",
+    "metric": "reps",
+    "direction": "higher",
+    "pass": "1 rep",
+    "mastered": "3x3",
+    "camera": "side",
+    "equipment": [
+      "rings"
+    ],
+    "inferred": [
+      "metric",
+      "camera",
+      "equipment"
+    ]
+  },
+  {
+    "id": "V19",
+    "name": "Wide-grip pull-up (lat width)",
+    "domain": "V",
+    "domain_name": "Vertical pull + muscle-up",
+    "ring": 2,
+    "mode": "BW",
+    "metric": "reps",
+    "direction": "higher",
+    "pass": "3 reps, hands 1.5x shoulder width",
+    "mastered": "3x8",
+    "camera": "side",
+    "equipment": [
+      "bar"
+    ],
+    "inferred": [
+      "metric",
+      "camera",
+      "equipment"
+    ]
+  },
+  {
+    "id": "L1",
+    "name": "Australian (inverted) row",
+    "domain": "L",
+    "domain_name": "Horizontal pull + levers",
+    "ring": 0,
+    "mode": "BW",
+    "metric": "reps",
+    "direction": "higher",
+    "pass": "8 reps",
+    "mastered": "3x15",
+    "camera": "side",
+    "equipment": [
+      "low_bar|rings"
+    ],
+    "inferred": [
+      "metric",
+      "camera",
+      "equipment"
+    ]
+  },
+  {
+    "id": "L2",
+    "name": "Ring row, feet elevated",
+    "domain": "L",
+    "domain_name": "Horizontal pull + levers",
+    "ring": 1,
+    "mode": "BW",
+    "metric": "reps",
+    "direction": "higher",
+    "pass": "5 reps",
+    "mastered": "3x12",
+    "camera": "side",
+    "equipment": [
+      "rings",
+      "box|bench"
+    ],
+    "inferred": [
+      "metric",
+      "camera",
+      "equipment"
+    ]
+  },
+  {
+    "id": "L3",
+    "name": "Archer ring row",
+    "domain": "L",
+    "domain_name": "Horizontal pull + levers",
+    "ring": 2,
+    "mode": "BW",
+    "metric": "reps",
+    "direction": "higher",
+    "pass": "3 per side",
+    "mastered": "3x8 per side",
+    "camera": "side",
+    "equipment": [
+      "rings"
+    ],
+    "inferred": [
+      "metric",
+      "camera",
+      "equipment"
+    ]
+  },
+  {
+    "id": "L4",
+    "name": "Tuck front lever",
+    "domain": "L",
+    "domain_name": "Horizontal pull + levers",
+    "ring": 2,
+    "mode": "BW",
+    "metric": "hold",
+    "direction": "higher",
+    "pass": "5s",
+    "mastered": "3x15s",
+    "camera": "side",
+    "equipment": [
+      "bar|rings"
+    ],
+    "inferred": [
+      "metric",
+      "camera",
+      "equipment"
+    ]
+  },
+  {
+    "id": "L5",
+    "name": "Advanced tuck front lever",
+    "domain": "L",
+    "domain_name": "Horizontal pull + levers",
+    "ring": 3,
+    "mode": "BW",
+    "metric": "hold",
+    "direction": "higher",
+    "pass": "5s, flat back",
+    "mastered": "3x12s",
+    "camera": "side",
+    "equipment": [
+      "bar|rings"
+    ],
+    "inferred": [
+      "metric",
+      "camera",
+      "equipment"
+    ]
+  },
+  {
+    "id": "L6",
+    "name": "Advanced tuck front lever row",
+    "domain": "L",
+    "domain_name": "Horizontal pull + levers",
+    "ring": 3,
+    "mode": "BW",
+    "metric": "reps",
+    "direction": "higher",
+    "pass": "3 reps",
+    "mastered": "3x8",
+    "camera": "side",
+    "equipment": [
+      "bar|rings"
+    ],
+    "inferred": [
+      "metric",
+      "camera",
+      "equipment"
+    ]
+  },
+  {
+    "id": "L7",
+    "name": "One-leg front lever",
+    "domain": "L",
+    "domain_name": "Horizontal pull + levers",
+    "ring": 4,
+    "mode": "BW",
+    "metric": "hold",
+    "direction": "higher",
+    "pass": "5s",
+    "mastered": "3x10s",
+    "camera": "side",
+    "equipment": [
+      "bar|rings"
+    ],
+    "inferred": [
+      "metric",
+      "camera",
+      "equipment"
+    ]
+  },
+  {
+    "id": "L8",
+    "name": "Straddle front lever",
+    "domain": "L",
+    "domain_name": "Horizontal pull + levers",
+    "ring": 4,
+    "mode": "BW",
+    "metric": "hold",
+    "direction": "higher",
+    "pass": "3s",
+    "mastered": "3x10s",
+    "camera": "side",
+    "equipment": [
+      "bar|rings"
+    ],
+    "inferred": [
+      "metric",
+      "camera",
+      "equipment"
+    ]
+  },
+  {
+    "id": "L9",
+    "name": "Full front lever",
+    "domain": "L",
+    "domain_name": "Horizontal pull + levers",
+    "ring": 5,
+    "mode": "BW",
+    "metric": "hold",
+    "direction": "higher",
+    "pass": "3s",
+    "mastered": "3x8s",
+    "camera": "side",
+    "equipment": [
+      "bar|rings"
+    ],
+    "inferred": [
+      "metric",
+      "camera",
+      "equipment"
+    ]
+  },
+  {
+    "id": "L10",
+    "name": "Tuck back lever",
+    "domain": "L",
+    "domain_name": "Horizontal pull + levers",
+    "ring": 2,
+    "mode": "BW",
+    "metric": "hold",
+    "direction": "higher",
+    "pass": "5s",
+    "mastered": "3x15s",
+    "camera": "side",
+    "equipment": [
+      "bar|rings"
+    ],
+    "inferred": [
+      "metric",
+      "camera",
+      "equipment"
+    ]
+  },
+  {
+    "id": "L11",
+    "name": "Advanced tuck back lever",
+    "domain": "L",
+    "domain_name": "Horizontal pull + levers",
+    "ring": 3,
+    "mode": "BW",
+    "metric": "hold",
+    "direction": "higher",
+    "pass": "5s",
+    "mastered": "3x12s",
+    "camera": "side",
+    "equipment": [
+      "bar|rings"
+    ],
+    "inferred": [
+      "metric",
+      "camera",
+      "equipment"
+    ]
+  },
+  {
+    "id": "L12",
+    "name": "Straddle back lever",
+    "domain": "L",
+    "domain_name": "Horizontal pull + levers",
+    "ring": 3,
+    "mode": "BW",
+    "metric": "hold",
+    "direction": "higher",
+    "pass": "5s",
+    "mastered": "3x10s",
+    "camera": "side",
+    "equipment": [
+      "bar|rings"
+    ],
+    "inferred": [
+      "metric",
+      "camera",
+      "equipment"
+    ]
+  },
+  {
+    "id": "L13",
+    "name": "Full back lever",
+    "domain": "L",
+    "domain_name": "Horizontal pull + levers",
+    "ring": 4,
+    "mode": "BW",
+    "metric": "hold",
+    "direction": "higher",
+    "pass": "3s",
+    "mastered": "3x10s",
+    "camera": "side",
+    "equipment": [
+      "bar|rings"
+    ],
+    "inferred": [
+      "metric",
+      "camera",
+      "equipment"
+    ]
+  },
+  {
+    "id": "L14",
+    "name": "Tuck human flag",
+    "domain": "L",
+    "domain_name": "Horizontal pull + levers",
+    "ring": 3,
+    "mode": "BW",
+    "metric": "hold",
+    "direction": "higher",
+    "pass": "5s per side",
+    "mastered": "3x10s",
+    "camera": "front",
+    "equipment": [
+      "pole"
+    ],
+    "inferred": [
+      "metric",
+      "camera",
+      "equipment"
+    ]
+  },
+  {
+    "id": "L15",
+    "name": "Straddle human flag",
+    "domain": "L",
+    "domain_name": "Horizontal pull + levers",
+    "ring": 4,
+    "mode": "BW",
+    "metric": "hold",
+    "direction": "higher",
+    "pass": "3s per side",
+    "mastered": "10s per side",
+    "camera": "front",
+    "equipment": [
+      "pole"
+    ],
+    "inferred": [
+      "metric",
+      "camera",
+      "equipment"
+    ]
+  },
+  {
+    "id": "L16",
+    "name": "Full human flag",
+    "domain": "L",
+    "domain_name": "Horizontal pull + levers",
+    "ring": 5,
+    "mode": "BW",
+    "metric": "hold",
+    "direction": "higher",
+    "pass": "3s per side",
+    "mastered": "3x8s",
+    "camera": "front",
+    "equipment": [
+      "pole"
+    ],
+    "inferred": [
+      "metric",
+      "camera",
+      "equipment"
+    ]
+  },
+  {
+    "id": "L17",
+    "name": "One-arm dumbbell row",
+    "domain": "L",
+    "domain_name": "Horizontal pull + levers",
+    "ring": 1,
+    "mode": "WC",
+    "metric": "load",
+    "direction": "higher",
+    "pass": "10 per side at 20% BW",
+    "mastered": "3x12 per side at 35% BW",
+    "camera": "side",
+    "equipment": [
+      "dumbbell",
+      "bench"
+    ],
+    "inferred": [
+      "metric",
+      "camera",
+      "equipment"
+    ]
+  },
+  {
+    "id": "L18",
+    "name": "Weighted inverted row, vest",
+    "domain": "L",
+    "domain_name": "Horizontal pull + levers",
+    "ring": 3,
+    "mode": "WC",
+    "metric": "load",
+    "direction": "higher",
+    "pass": "8 reps at +15% BW",
+    "mastered": "3x10 at +15% BW",
+    "camera": "side",
+    "equipment": [
+      "low_bar|rings",
+      "weight_vest"
+    ],
+    "inferred": [
+      "metric",
+      "camera",
+      "equipment"
+    ]
+  },
+  {
+    "id": "C1",
+    "name": "Hollow body hold",
+    "domain": "C",
+    "domain_name": "Core + compression",
+    "ring": 0,
+    "mode": "BW",
+    "metric": "hold",
+    "direction": "higher",
+    "pass": "20s, lower back on floor",
+    "mastered": "60s",
+    "camera": "side",
+    "equipment": [],
+    "inferred": [
+      "metric",
+      "camera"
+    ]
+  },
+  {
+    "id": "C2",
+    "name": "Arch (superman) hold",
+    "domain": "C",
+    "domain_name": "Core + compression",
+    "ring": 0,
+    "mode": "BW",
+    "metric": "hold",
+    "direction": "higher",
+    "pass": "20s",
+    "mastered": "60s",
+    "camera": "side",
+    "equipment": [],
+    "inferred": [
+      "metric",
+      "camera"
+    ]
+  },
+  {
+    "id": "C3",
+    "name": "Side plank",
+    "domain": "C",
+    "domain_name": "Core + compression",
+    "ring": 0,
+    "mode": "BW",
+    "metric": "hold",
+    "direction": "higher",
+    "pass": "30s per side",
+    "mastered": "60s per side",
+    "camera": "front",
+    "equipment": [],
+    "inferred": [
+      "metric",
+      "camera"
+    ]
+  },
+  {
+    "id": "C4",
+    "name": "Hanging knee raise",
+    "domain": "C",
+    "domain_name": "Core + compression",
+    "ring": 1,
+    "mode": "BW",
+    "metric": "reps",
+    "direction": "higher",
+    "pass": "5 reps",
+    "mastered": "3x12",
+    "camera": "side",
+    "equipment": [
+      "bar|rings"
+    ],
+    "inferred": [
+      "metric",
+      "camera",
+      "equipment"
+    ]
+  },
+  {
+    "id": "C5",
+    "name": "Tuck L-sit (floor or parallettes)",
+    "domain": "C",
+    "domain_name": "Core + compression",
+    "ring": 1,
+    "mode": "BW",
+    "metric": "hold",
+    "direction": "higher",
+    "pass": "10s",
+    "mastered": "3x20s",
+    "camera": "side",
+    "equipment": [],
+    "inferred": [
+      "metric",
+      "camera"
+    ]
+  },
+  {
+    "id": "C6",
+    "name": "L-sit",
+    "domain": "C",
+    "domain_name": "Core + compression",
+    "ring": 2,
+    "mode": "BW",
+    "metric": "hold",
+    "direction": "higher",
+    "pass": "10s",
+    "mastered": "3x20s",
+    "camera": "side",
+    "equipment": [],
+    "inferred": [
+      "metric",
+      "camera"
+    ]
+  },
+  {
+    "id": "C7",
+    "name": "Hanging leg raise (straight legs to 90°)",
+    "domain": "C",
+    "domain_name": "Core + compression",
+    "ring": 2,
+    "mode": "BW",
+    "metric": "reps",
+    "direction": "higher",
+    "pass": "5 reps",
+    "mastered": "3x10",
+    "camera": "side",
+    "equipment": [
+      "bar|rings"
+    ],
+    "inferred": [
+      "metric",
+      "camera",
+      "equipment"
+    ]
+  },
+  {
+    "id": "C8",
+    "name": "Strict toes-to-bar",
+    "domain": "C",
+    "domain_name": "Core + compression",
+    "ring": 2,
+    "mode": "BW",
+    "metric": "reps",
+    "direction": "higher",
+    "pass": "5 reps",
+    "mastered": "3x10",
+    "camera": "side",
+    "equipment": [
+      "bar"
+    ],
+    "inferred": [
+      "metric",
+      "camera",
+      "equipment"
+    ]
+  },
+  {
+    "id": "C9",
+    "name": "Ab wheel rollout (from knees)",
+    "domain": "C",
+    "domain_name": "Core + compression",
+    "ring": 2,
+    "mode": "BW",
+    "metric": "reps",
+    "direction": "higher",
+    "pass": "5 reps",
+    "mastered": "3x10",
+    "camera": "side",
+    "equipment": [
+      "ab_wheel"
+    ],
+    "inferred": [
+      "metric",
+      "camera",
+      "equipment"
+    ]
+  },
+  {
+    "id": "C10",
+    "name": "Standing ab wheel rollout",
+    "domain": "C",
+    "domain_name": "Core + compression",
+    "ring": 4,
+    "mode": "BW",
+    "metric": "reps",
+    "direction": "higher",
+    "pass": "1 rep",
+    "mastered": "3x5",
+    "camera": "side",
+    "equipment": [
+      "ab_wheel"
+    ],
+    "inferred": [
+      "metric",
+      "camera",
+      "equipment"
+    ]
+  },
+  {
+    "id": "C11",
+    "name": "Seated pike compression lift",
+    "domain": "C",
+    "domain_name": "Core + compression",
+    "ring": 2,
+    "mode": "BW",
+    "metric": "reps",
+    "direction": "higher",
+    "pass": "5 lifts, heels clear 2s",
+    "mastered": "3x10",
+    "camera": "side",
+    "equipment": [],
+    "inferred": [
+      "metric",
+      "camera"
+    ]
+  },
+  {
+    "id": "C12",
+    "name": "Dragon flag negative",
+    "domain": "C",
+    "domain_name": "Core + compression",
+    "ring": 2,
+    "mode": "BW",
+    "metric": "reps",
+    "direction": "higher",
+    "pass": "3 lowers of 5s",
+    "mastered": "3x5 lowers",
+    "camera": "side",
+    "equipment": [
+      "bench"
+    ],
+    "inferred": [
+      "metric",
+      "camera",
+      "equipment"
+    ]
+  },
+  {
+    "id": "C13",
+    "name": "Dragon flag",
+    "domain": "C",
+    "domain_name": "Core + compression",
+    "ring": 3,
+    "mode": "BW",
+    "metric": "reps",
+    "direction": "higher",
+    "pass": "1 rep",
+    "mastered": "3x5",
+    "camera": "side",
+    "equipment": [
+      "bench"
+    ],
+    "inferred": [
+      "metric",
+      "camera",
+      "equipment"
+    ]
+  },
+  {
+    "id": "C14",
+    "name": "Windshield wiper (hanging)",
+    "domain": "C",
+    "domain_name": "Core + compression",
+    "ring": 3,
+    "mode": "BW",
+    "metric": "reps",
+    "direction": "higher",
+    "pass": "3 per side",
+    "mastered": "3x6 per side",
+    "camera": "side",
+    "equipment": [
+      "bar"
+    ],
+    "inferred": [
+      "metric",
+      "camera",
+      "equipment"
+    ]
+  },
+  {
+    "id": "C15",
+    "name": "V-sit",
+    "domain": "C",
+    "domain_name": "Core + compression",
+    "ring": 4,
+    "mode": "BW",
+    "metric": "hold",
+    "direction": "higher",
+    "pass": "5s",
+    "mastered": "3x10s",
+    "camera": "side",
+    "equipment": [],
+    "inferred": [
+      "metric",
+      "camera"
+    ]
+  },
+  {
+    "id": "C16",
+    "name": "Manna",
+    "domain": "C",
+    "domain_name": "Core + compression",
+    "ring": 5,
+    "mode": "BW",
+    "metric": "hold",
+    "direction": "higher",
+    "pass": "3s",
+    "mastered": "10s",
+    "camera": "side",
+    "equipment": [],
+    "inferred": [
+      "metric",
+      "camera"
+    ]
+  },
+  {
+    "id": "C17",
+    "name": "Straddle compression lift",
+    "domain": "C",
+    "domain_name": "Core + compression",
+    "ring": 3,
+    "mode": "BW",
+    "metric": "reps",
+    "direction": "higher",
+    "pass": "5 lifts, both legs clear 2s",
+    "mastered": "3x10",
+    "camera": "side",
+    "equipment": [],
+    "inferred": [
+      "metric",
+      "camera"
+    ]
+  },
+  {
+    "id": "C18",
+    "name": "Weighted hanging leg raise",
+    "domain": "C",
+    "domain_name": "Core + compression",
+    "ring": 3,
+    "mode": "WC",
+    "metric": "load",
+    "direction": "higher",
+    "pass": "8 reps, 5% BW between feet",
+    "mastered": "3x10 at 10% BW",
+    "camera": "side",
+    "equipment": [
+      "bar|rings",
+      "dumbbell"
+    ],
+    "inferred": [
+      "metric",
+      "camera",
+      "equipment"
+    ]
+  },
+  {
+    "id": "G1",
+    "name": "Bodyweight squat (hip below knee)",
+    "domain": "G",
+    "domain_name": "Legs + glutes",
+    "ring": 0,
+    "mode": "BW",
+    "metric": "reps",
+    "direction": "higher",
+    "pass": "20 reps",
+    "mastered": "3x25",
+    "camera": "side",
+    "equipment": [],
+    "inferred": [
+      "metric",
+      "camera"
+    ]
+  },
+  {
+    "id": "G2",
+    "name": "Single-leg glute bridge",
+    "domain": "G",
+    "domain_name": "Legs + glutes",
+    "ring": 0,
+    "mode": "BW",
+    "metric": "reps",
+    "direction": "higher",
+    "pass": "10 per side",
+    "mastered": "3x15 per side",
+    "camera": "side",
+    "equipment": [],
+    "inferred": [
+      "metric",
+      "camera"
+    ]
+  },
+  {
+    "id": "G3",
+    "name": "Split squat",
+    "domain": "G",
+    "domain_name": "Legs + glutes",
+    "ring": 0,
+    "mode": "BW",
+    "metric": "reps",
+    "direction": "higher",
+    "pass": "10 per side",
+    "mastered": "3x15 per side",
+    "camera": "side",
+    "equipment": [],
+    "inferred": [
+      "metric",
+      "camera"
+    ]
+  },
+  {
+    "id": "G4",
+    "name": "Single-leg calf raise (full range)",
+    "domain": "G",
+    "domain_name": "Legs + glutes",
+    "ring": 0,
+    "mode": "BW",
+    "metric": "reps",
+    "direction": "higher",
+    "pass": "15 per side",
+    "mastered": "3x25 per side",
+    "camera": "side",
+    "equipment": [],
+    "inferred": [
+      "metric",
+      "camera"
+    ]
+  },
+  {
+    "id": "G5",
+    "name": "Bulgarian split squat",
+    "domain": "G",
+    "domain_name": "Legs + glutes",
+    "ring": 1,
+    "mode": "BW",
+    "metric": "reps",
+    "direction": "higher",
+    "pass": "8 per side",
+    "mastered": "3x15 per side",
+    "camera": "side",
+    "equipment": [
+      "bench"
+    ],
+    "inferred": [
+      "metric",
+      "camera",
+      "equipment"
+    ]
+  },
+  {
+    "id": "G6",
+    "name": "High step-up (knee-height box)",
+    "domain": "G",
+    "domain_name": "Legs + glutes",
+    "ring": 1,
+    "mode": "BW",
+    "metric": "reps",
+    "direction": "higher",
+    "pass": "8 per side",
+    "mastered": "3x12 per side",
+    "camera": "side",
+    "equipment": [
+      "box|bench"
+    ],
+    "inferred": [
+      "metric",
+      "camera",
+      "equipment"
+    ]
+  },
+  {
+    "id": "G7",
+    "name": "Box pistol (to bench)",
+    "domain": "G",
+    "domain_name": "Legs + glutes",
+    "ring": 1,
+    "mode": "BW",
+    "metric": "reps",
+    "direction": "higher",
+    "pass": "5 per side",
+    "mastered": "3x10 per side",
+    "camera": "side",
+    "equipment": [
+      "bench"
+    ],
+    "inferred": [
+      "metric",
+      "camera",
+      "equipment"
+    ]
+  },
+  {
+    "id": "G8",
+    "name": "Pistol squat",
+    "domain": "G",
+    "domain_name": "Legs + glutes",
+    "ring": 2,
+    "mode": "BW",
+    "metric": "reps",
+    "direction": "higher",
+    "pass": "1 per side",
+    "mastered": "3x8 per side",
+    "camera": "side",
+    "equipment": [],
+    "inferred": [
+      "metric",
+      "camera"
+    ]
+  },
+  {
+    "id": "G9",
+    "name": "Beginner shrimp squat (knee to pad)",
+    "domain": "G",
+    "domain_name": "Legs + glutes",
+    "ring": 2,
+    "mode": "BW",
+    "metric": "reps",
+    "direction": "higher",
+    "pass": "3 per side",
+    "mastered": "3x8 per side",
+    "camera": "side",
+    "equipment": [],
+    "inferred": [
+      "metric",
+      "camera"
+    ]
+  },
+  {
+    "id": "G10",
+    "name": "Full shrimp squat (holding foot)",
+    "domain": "G",
+    "domain_name": "Legs + glutes",
+    "ring": 3,
+    "mode": "BW",
+    "metric": "reps",
+    "direction": "higher",
+    "pass": "1 per side",
+    "mastered": "3x5 per side",
+    "camera": "side",
+    "equipment": [],
+    "inferred": [
+      "metric",
+      "camera"
+    ]
+  },
+  {
+    "id": "G11",
+    "name": "Sissy squat (strict)",
+    "domain": "G",
+    "domain_name": "Legs + glutes",
+    "ring": 3,
+    "mode": "BW",
+    "metric": "reps",
+    "direction": "higher",
+    "pass": "3 reps",
+    "mastered": "3x10",
+    "camera": "side",
+    "equipment": [],
+    "inferred": [
+      "metric",
+      "camera"
+    ]
+  },
+  {
+    "id": "G12",
+    "name": "Nordic curl negative",
+    "domain": "G",
+    "domain_name": "Legs + glutes",
+    "ring": 2,
+    "mode": "BW",
+    "metric": "reps",
+    "direction": "higher",
+    "pass": "3 lowers of 3s",
+    "mastered": "3x5 lowers",
+    "camera": "side",
+    "equipment": [
+      "nordic_anchor"
+    ],
+    "inferred": [
+      "metric",
+      "camera",
+      "equipment"
+    ]
+  },
+  {
+    "id": "G13",
+    "name": "Nordic curl",
+    "domain": "G",
+    "domain_name": "Legs + glutes",
+    "ring": 4,
+    "mode": "BW",
+    "metric": "reps",
+    "direction": "higher",
+    "pass": "1 rep",
+    "mastered": "3x5",
+    "camera": "side",
+    "equipment": [
+      "nordic_anchor"
+    ],
+    "inferred": [
+      "metric",
+      "camera",
+      "equipment"
+    ]
+  },
+  {
+    "id": "G14",
+    "name": "Copenhagen plank",
+    "domain": "G",
+    "domain_name": "Legs + glutes",
+    "ring": 2,
+    "mode": "BW",
+    "metric": "hold",
+    "direction": "higher",
+    "pass": "20s per side",
+    "mastered": "45s per side",
+    "camera": "front",
+    "equipment": [
+      "bench"
+    ],
+    "inferred": [
+      "metric",
+      "camera",
+      "equipment"
+    ]
+  },
+  {
+    "id": "G15",
+    "name": "Weighted pistol (+20% BW)",
+    "domain": "G",
+    "domain_name": "Legs + glutes",
+    "ring": 4,
+    "mode": "WC",
+    "metric": "load",
+    "direction": "higher",
+    "pass": "1 per side",
+    "mastered": "3x5 per side",
+    "camera": "side",
+    "equipment": [
+      "dumbbell|kettlebell|weight_vest"
+    ],
+    "inferred": [
+      "metric",
+      "camera",
+      "equipment"
+    ]
+  },
+  {
+    "id": "G16",
+    "name": "Dragon pistol",
+    "domain": "G",
+    "domain_name": "Legs + glutes",
+    "ring": 5,
+    "mode": "BW",
+    "metric": "reps",
+    "direction": "higher",
+    "pass": "1 per side",
+    "mastered": "3x3 per side",
+    "camera": "side",
+    "equipment": [],
+    "inferred": [
+      "metric",
+      "camera"
+    ]
+  },
+  {
+    "id": "G17",
+    "name": "Hip thrust (bodyweight, shoulders on bench)",
+    "domain": "G",
+    "domain_name": "Legs + glutes",
+    "ring": 0,
+    "mode": "BW",
+    "metric": "reps",
+    "direction": "higher",
+    "pass": "15 reps, shins vertical at top, 1s squeeze",
+    "mastered": "3x20",
+    "camera": "side",
+    "equipment": [
+      "bench"
+    ],
+    "inferred": [
+      "metric",
+      "camera",
+      "equipment"
+    ]
+  },
+  {
+    "id": "G18",
+    "name": "Single-leg hip thrust",
+    "domain": "G",
+    "domain_name": "Legs + glutes",
+    "ring": 1,
+    "mode": "BW",
+    "metric": "reps",
+    "direction": "higher",
+    "pass": "10 per side, hips level",
+    "mastered": "3x15 per side",
+    "camera": "side",
+    "equipment": [
+      "bench"
+    ],
+    "inferred": [
+      "metric",
+      "camera",
+      "equipment"
+    ]
+  },
+  {
+    "id": "G19",
+    "name": "Single-leg hip thrust, foot elevated",
+    "domain": "G",
+    "domain_name": "Legs + glutes",
+    "ring": 2,
+    "mode": "BW",
+    "metric": "reps",
+    "direction": "higher",
+    "pass": "8 per side",
+    "mastered": "3x12 per side",
+    "camera": "side",
+    "equipment": [
+      "bench",
+      "box"
+    ],
+    "inferred": [
+      "metric",
+      "camera",
+      "equipment"
+    ]
+  },
+  {
+    "id": "G20",
+    "name": "Weighted Bulgarian split squat I",
+    "domain": "G",
+    "domain_name": "Legs + glutes",
+    "ring": 2,
+    "mode": "WC",
+    "metric": "load",
+    "direction": "higher",
+    "pass": "8 per side, 25% BW total in hands",
+    "mastered": "3x12 per side at 25% BW",
+    "camera": "side",
+    "equipment": [
+      "bench",
+      "dumbbell|kettlebell"
+    ],
+    "inferred": [
+      "metric",
+      "camera",
+      "equipment"
+    ]
+  },
+  {
+    "id": "G21",
+    "name": "Weighted Bulgarian split squat II",
+    "domain": "G",
+    "domain_name": "Legs + glutes",
+    "ring": 3,
+    "mode": "WC",
+    "metric": "load",
+    "direction": "higher",
+    "pass": "8 per side at 50% BW total",
+    "mastered": "3x10 per side at 50% BW",
+    "camera": "side",
+    "equipment": [
+      "bench",
+      "dumbbell|kettlebell"
+    ],
+    "inferred": [
+      "metric",
+      "camera",
+      "equipment"
+    ]
+  },
+  {
+    "id": "G22",
+    "name": "Weighted Bulgarian split squat III",
+    "domain": "G",
+    "domain_name": "Legs + glutes",
+    "ring": 4,
+    "mode": "WC",
+    "metric": "load",
+    "direction": "higher",
+    "pass": "8 per side at 75% BW total",
+    "mastered": "3x8 per side at 75% BW",
+    "camera": "side",
+    "equipment": [
+      "bench",
+      "dumbbell|kettlebell"
+    ],
+    "inferred": [
+      "metric",
+      "camera",
+      "equipment"
+    ]
+  },
+  {
+    "id": "G23",
+    "name": "Single-leg RDL",
+    "domain": "G",
+    "domain_name": "Legs + glutes",
+    "ring": 1,
+    "mode": "BW",
+    "metric": "load",
+    "direction": "higher",
+    "pass": "8 per side at bodyweight, no touch-down",
+    "mastered": "3x10 per side holding 20% BW",
+    "camera": "side",
+    "equipment": [],
+    "inferred": [
+      "metric",
+      "camera"
+    ]
+  },
+  {
+    "id": "G24",
+    "name": "Weighted single-leg RDL",
+    "domain": "G",
+    "domain_name": "Legs + glutes",
+    "ring": 3,
+    "mode": "WC",
+    "metric": "load",
+    "direction": "higher",
+    "pass": "8 per side at 40% BW",
+    "mastered": "3x10 per side at 40% BW",
+    "camera": "side",
+    "equipment": [
+      "dumbbell|kettlebell"
+    ],
+    "inferred": [
+      "metric",
+      "camera",
+      "equipment"
+    ]
+  },
+  {
+    "id": "G25",
+    "name": "Deficit reverse lunge",
+    "domain": "G",
+    "domain_name": "Legs + glutes",
+    "ring": 2,
+    "mode": "WC",
+    "metric": "load",
+    "direction": "higher",
+    "pass": "8 per side at 20% BW total",
+    "mastered": "3x12 per side at 30% BW",
+    "camera": "side",
+    "equipment": [
+      "box",
+      "dumbbell|kettlebell"
+    ],
+    "inferred": [
+      "metric",
+      "camera",
+      "equipment"
+    ]
+  },
+  {
+    "id": "G26",
+    "name": "Hip abduction (side-lying or banded)",
+    "domain": "G",
+    "domain_name": "Legs + glutes",
+    "ring": 0,
+    "mode": "BW",
+    "metric": "reps",
+    "direction": "higher",
+    "pass": "20 per side, slow",
+    "mastered": "3x25 per side with heavy band",
+    "camera": "front",
+    "equipment": [],
+    "inferred": [
+      "metric",
+      "camera"
+    ]
+  },
+  {
+    "id": "G27",
+    "name": "Glute-biased 45° back extension",
+    "domain": "G",
+    "domain_name": "Legs + glutes",
+    "ring": 1,
+    "mode": "BW",
+    "metric": "load",
+    "direction": "higher",
+    "pass": "12 reps, rounded upper back, hips drive",
+    "mastered": "3x15 holding 20% BW",
+    "camera": "side",
+    "equipment": [
+      "back_extension_bench"
+    ],
+    "inferred": [
+      "metric",
+      "camera",
+      "equipment"
+    ]
+  },
+  {
+    "id": "G28",
+    "name": "Weighted single-leg hip thrust",
+    "domain": "G",
+    "domain_name": "Legs + glutes",
+    "ring": 3,
+    "mode": "WC",
+    "metric": "load",
+    "direction": "higher",
+    "pass": "8 per side, 20% BW on hips",
+    "mastered": "3x12 per side at 30% BW",
+    "camera": "side",
+    "equipment": [
+      "bench",
+      "dumbbell|kettlebell"
+    ],
+    "inferred": [
+      "metric",
+      "camera",
+      "equipment"
+    ]
+  },
+  {
+    "id": "G29",
+    "name": "Weighted walking lunge",
+    "domain": "G",
+    "domain_name": "Legs + glutes",
+    "ring": 2,
+    "mode": "WC",
+    "metric": "load",
+    "direction": "higher",
+    "pass": "10 per side at 25% BW total",
+    "mastered": "3x12 per side at 40% BW",
+    "camera": "side",
+    "equipment": [
+      "dumbbell|kettlebell"
+    ],
+    "inferred": [
+      "metric",
+      "camera",
+      "equipment"
+    ]
+  },
+  {
+    "id": "G30",
+    "name": "Dumbbell RDL",
+    "domain": "G",
+    "domain_name": "Legs + glutes",
+    "ring": 1,
+    "mode": "WC",
+    "metric": "load",
+    "direction": "higher",
+    "pass": "10 reps at 30% BW total, flat back, hips back",
+    "mastered": "3x12 at 50% BW total",
+    "camera": "side",
+    "equipment": [
+      "dumbbell"
+    ],
+    "inferred": [
+      "metric",
+      "camera",
+      "equipment"
+    ]
+  },
+  {
+    "id": "A1",
+    "name": "Bodyweight triceps extension (bar at hip height)",
+    "domain": "A",
+    "domain_name": "Arms + shoulders",
+    "ring": 1,
+    "mode": "BW",
+    "metric": "reps",
+    "direction": "higher",
+    "pass": "8 reps",
+    "mastered": "3x12",
+    "camera": "side",
+    "equipment": [
+      "low_bar|rings"
+    ],
+    "inferred": [
+      "metric",
+      "camera",
+      "equipment"
+    ]
+  },
+  {
+    "id": "A2",
+    "name": "Bodyweight triceps extension (low bar or rings)",
+    "domain": "A",
+    "domain_name": "Arms + shoulders",
+    "ring": 3,
+    "mode": "BW",
+    "metric": "reps",
+    "direction": "higher",
+    "pass": "6 reps",
+    "mastered": "3x10",
+    "camera": "side",
+    "equipment": [
+      "low_bar|rings"
+    ],
+    "inferred": [
+      "metric",
+      "camera",
+      "equipment"
+    ]
+  },
+  {
+    "id": "A3",
+    "name": "Bodyweight biceps curl (rings or bar, body at 45°)",
+    "domain": "A",
+    "domain_name": "Arms + shoulders",
+    "ring": 1,
+    "mode": "BW",
+    "metric": "reps",
+    "direction": "higher",
+    "pass": "8 reps",
+    "mastered": "3x12",
+    "camera": "side",
+    "equipment": [
+      "low_bar|rings"
+    ],
+    "inferred": [
+      "metric",
+      "camera",
+      "equipment"
+    ]
+  },
+  {
+    "id": "A4",
+    "name": "Bodyweight biceps curl (body near horizontal)",
+    "domain": "A",
+    "domain_name": "Arms + shoulders",
+    "ring": 3,
+    "mode": "BW",
+    "metric": "reps",
+    "direction": "higher",
+    "pass": "6 reps",
+    "mastered": "3x10",
+    "camera": "side",
+    "equipment": [
+      "low_bar|rings"
+    ],
+    "inferred": [
+      "metric",
+      "camera",
+      "equipment"
+    ]
+  },
+  {
+    "id": "A5",
+    "name": "Dumbbell curl I",
+    "domain": "A",
+    "domain_name": "Arms + shoulders",
+    "ring": 1,
+    "mode": "WC",
+    "metric": "load",
+    "direction": "higher",
+    "pass": "10 reps at 10% BW per hand",
+    "mastered": "3x12 at 10% BW",
+    "camera": "side",
+    "equipment": [
+      "dumbbell"
+    ],
+    "inferred": [
+      "metric",
+      "camera",
+      "equipment"
+    ]
+  },
+  {
+    "id": "A6",
+    "name": "Dumbbell curl II",
+    "domain": "A",
+    "domain_name": "Arms + shoulders",
+    "ring": 3,
+    "mode": "WC",
+    "metric": "load",
+    "direction": "higher",
+    "pass": "8 reps at 20% BW per hand",
+    "mastered": "3x10 at 20% BW",
+    "camera": "side",
+    "equipment": [
+      "dumbbell"
+    ],
+    "inferred": [
+      "metric",
+      "camera",
+      "equipment"
+    ]
+  },
+  {
+    "id": "A7",
+    "name": "Lateral raise I",
+    "domain": "A",
+    "domain_name": "Arms + shoulders",
+    "ring": 1,
+    "mode": "WC",
+    "metric": "load",
+    "direction": "higher",
+    "pass": "12 reps at 5% BW per hand",
+    "mastered": "3x15 at 7.5% BW",
+    "camera": "front",
+    "equipment": [
+      "dumbbell"
+    ],
+    "inferred": [
+      "metric",
+      "camera",
+      "equipment"
+    ]
+  },
+  {
+    "id": "A8",
+    "name": "Lateral raise II",
+    "domain": "A",
+    "domain_name": "Arms + shoulders",
+    "ring": 3,
+    "mode": "WC",
+    "metric": "load",
+    "direction": "higher",
+    "pass": "12 reps at 10% BW per hand",
+    "mastered": "3x15 at 10% BW",
+    "camera": "side",
+    "equipment": [
+      "dumbbell"
+    ],
+    "inferred": [
+      "metric",
+      "camera",
+      "equipment"
+    ]
+  },
+  {
+    "id": "A9",
+    "name": "Band pull-apart (rear delts)",
+    "domain": "A",
+    "domain_name": "Arms + shoulders",
+    "ring": 0,
+    "mode": "BW",
+    "metric": "reps",
+    "direction": "higher",
+    "pass": "20 reps",
+    "mastered": "3x25",
+    "camera": "front",
+    "equipment": [
+      "band"
+    ],
+    "inferred": [
+      "metric",
+      "camera",
+      "equipment"
+    ]
+  },
+  {
+    "id": "A10",
+    "name": "Overhead dumbbell triceps extension",
+    "domain": "A",
+    "domain_name": "Arms + shoulders",
+    "ring": 2,
+    "mode": "WC",
+    "metric": "load",
+    "direction": "higher",
+    "pass": "10 reps at 15% BW, one dumbbell",
+    "mastered": "3x12 at 25% BW",
+    "camera": "side",
+    "equipment": [
+      "dumbbell"
+    ],
+    "inferred": [
+      "metric",
+      "camera",
+      "equipment"
+    ]
+  },
+  {
+    "id": "A11",
+    "name": "Weighted chin-up I",
+    "domain": "A",
+    "domain_name": "Arms + shoulders",
+    "ring": 3,
+    "mode": "WC",
+    "metric": "load",
+    "direction": "higher",
+    "pass": "5 reps at +20% BW",
+    "mastered": "3x8 at +20% BW",
+    "camera": "side",
+    "equipment": [
+      "bar",
+      "dip_belt|weight_vest"
+    ],
+    "inferred": [
+      "metric",
+      "camera",
+      "equipment"
+    ]
+  },
+  {
+    "id": "A12",
+    "name": "Weighted chin-up II",
+    "domain": "A",
+    "domain_name": "Arms + shoulders",
+    "ring": 4,
+    "mode": "WC",
+    "metric": "load",
+    "direction": "higher",
+    "pass": "3 reps at +40% BW",
+    "mastered": "3x5 at +40% BW",
+    "camera": "side",
+    "equipment": [
+      "bar",
+      "dip_belt|weight_vest"
+    ],
+    "inferred": [
+      "metric",
+      "camera",
+      "equipment"
+    ]
+  },
+  {
+    "id": "F1",
+    "name": "Standing forward fold",
+    "domain": "F",
+    "domain_name": "Flexibility",
+    "ring": 0,
+    "mode": "BW",
+    "metric": "range",
+    "direction": "higher",
+    "pass": "Fingertips to floor, legs straight, 5s",
+    "mastered": "Knuckles flat, 30s",
+    "camera": "side",
+    "equipment": [],
+    "inferred": [
+      "metric",
+      "camera"
+    ]
+  },
+  {
+    "id": "F2",
+    "name": "Standing pike, palms flat",
+    "domain": "F",
+    "domain_name": "Flexibility",
+    "ring": 1,
+    "mode": "BW",
+    "metric": "range",
+    "direction": "higher",
+    "pass": "Palms flat, 5s",
+    "mastered": "Palms flat, 30s",
+    "camera": "side",
+    "equipment": [],
+    "inferred": [
+      "metric",
+      "camera"
+    ]
+  },
+  {
+    "id": "F3",
+    "name": "Seated pike",
+    "domain": "F",
+    "domain_name": "Flexibility",
+    "ring": 3,
+    "mode": "BW",
+    "metric": "range",
+    "direction": "higher",
+    "pass": "Chest within 10 cm of thighs",
+    "mastered": "Chest on thighs, 30s",
+    "camera": "side",
+    "equipment": [],
+    "inferred": [
+      "metric",
+      "camera"
+    ]
+  },
+  {
+    "id": "F4",
+    "name": "Couch stretch (hip flexor and quad)",
+    "domain": "F",
+    "domain_name": "Flexibility",
+    "ring": 0,
+    "mode": "BW",
+    "metric": "range",
+    "direction": "higher",
+    "pass": "30s per side, torso upright",
+    "mastered": "60s per side, glute squeezed",
+    "camera": "side",
+    "equipment": [],
+    "inferred": [
+      "metric",
+      "camera"
+    ]
+  },
+  {
+    "id": "F5",
+    "name": "Front split, partial",
+    "domain": "F",
+    "domain_name": "Flexibility",
+    "ring": 2,
+    "mode": "BW",
+    "metric": "range",
+    "direction": "higher",
+    "pass": "Hips within 20 cm of floor, square, both sides",
+    "mastered": "Within 10 cm, both sides",
+    "camera": "front",
+    "equipment": [],
+    "inferred": [
+      "metric",
+      "camera"
+    ]
+  },
+  {
+    "id": "F6",
+    "name": "Pancake I (seated straddle)",
+    "domain": "F",
+    "domain_name": "Flexibility",
+    "ring": 2,
+    "mode": "BW",
+    "metric": "range",
+    "direction": "higher",
+    "pass": "Legs at 100°+, forearms on floor",
+    "mastered": "Chest within 15 cm of floor",
+    "camera": "side",
+    "equipment": [],
+    "inferred": [
+      "metric",
+      "camera"
+    ]
+  },
+  {
+    "id": "F7",
+    "name": "Pancake II",
+    "domain": "F",
+    "domain_name": "Flexibility",
+    "ring": 4,
+    "mode": "BW",
+    "metric": "range",
+    "direction": "higher",
+    "pass": "Chest to floor, 10s",
+    "mastered": "Chest to floor, 30s",
+    "camera": "side",
+    "equipment": [],
+    "inferred": [
+      "metric",
+      "camera"
+    ]
+  },
+  {
+    "id": "F8",
+    "name": "Middle split, partial",
+    "domain": "F",
+    "domain_name": "Flexibility",
+    "ring": 3,
+    "mode": "BW",
+    "metric": "range",
+    "direction": "higher",
+    "pass": "Hips within 20 cm of floor",
+    "mastered": "Within 10 cm",
+    "camera": "front",
+    "equipment": [],
+    "inferred": [
+      "metric",
+      "camera"
+    ]
+  },
+  {
+    "id": "F9",
+    "name": "Full front split",
+    "domain": "F",
+    "domain_name": "Flexibility",
+    "ring": 4,
+    "mode": "BW",
+    "metric": "range",
+    "direction": "higher",
+    "pass": "Both sides to floor, square hips, 10s",
+    "mastered": "Both sides, 30s",
+    "camera": "front",
+    "equipment": [],
+    "inferred": [
+      "metric",
+      "camera"
+    ]
+  },
+  {
+    "id": "F10",
+    "name": "Full middle split",
+    "domain": "F",
+    "domain_name": "Flexibility",
+    "ring": 5,
+    "mode": "BW",
+    "metric": "range",
+    "direction": "higher",
+    "pass": "Hips to floor, 10s",
+    "mastered": "30s",
+    "camera": "front",
+    "equipment": [],
+    "inferred": [
+      "metric",
+      "camera"
+    ]
+  },
+  {
+    "id": "F11",
+    "name": "Bridge (wheel), straight arms",
+    "domain": "F",
+    "domain_name": "Flexibility",
+    "ring": 2,
+    "mode": "BW",
+    "metric": "range",
+    "direction": "higher",
+    "pass": "10s",
+    "mastered": "30s, shoulders over hands",
+    "camera": "side",
+    "equipment": [],
+    "inferred": [
+      "metric",
+      "camera"
+    ]
+  },
+  {
+    "id": "F12",
+    "name": "Stand-to-bridge (walk down and up)",
+    "domain": "F",
+    "domain_name": "Flexibility",
+    "ring": 4,
+    "mode": "BW",
+    "metric": "reps",
+    "direction": "higher",
+    "pass": "1 rep down and up",
+    "mastered": "3 reps",
+    "camera": "side",
+    "equipment": [],
+    "inferred": [
+      "metric",
+      "camera"
+    ]
+  },
+  {
+    "id": "F13",
+    "name": "Oversplit (front foot raised 15 cm)",
+    "domain": "F",
+    "domain_name": "Flexibility",
+    "ring": 5,
+    "mode": "BW",
+    "metric": "range",
+    "direction": "higher",
+    "pass": "Both sides, 10s",
+    "mastered": "Both sides, 30s",
+    "camera": "front",
+    "equipment": [],
+    "inferred": [
+      "metric",
+      "camera"
+    ]
+  },
+  {
+    "id": "F14",
+    "name": "Active front leg raise (standing)",
+    "domain": "F",
+    "domain_name": "Flexibility",
+    "ring": 2,
+    "mode": "BW",
+    "metric": "range",
+    "direction": "higher",
+    "pass": "Leg to 90°, no hands, 5s per side",
+    "mastered": "Leg to 110°, 10s per side",
+    "camera": "side",
+    "equipment": [],
+    "inferred": [
+      "metric",
+      "camera"
+    ]
+  },
+  {
+    "id": "F15",
+    "name": "Active side leg raise (standing)",
+    "domain": "F",
+    "domain_name": "Flexibility",
+    "ring": 2,
+    "mode": "BW",
+    "metric": "range",
+    "direction": "higher",
+    "pass": "Leg to 70°, 5s per side",
+    "mastered": "Leg to 90°, 10s per side",
+    "camera": "front",
+    "equipment": [],
+    "inferred": [
+      "metric",
+      "camera"
+    ]
+  },
+  {
+    "id": "F16",
+    "name": "Frog stretch",
+    "domain": "F",
+    "domain_name": "Flexibility",
+    "ring": 1,
+    "mode": "BW",
+    "metric": "range",
+    "direction": "higher",
+    "pass": "Knees and hips in line, 60s",
+    "mastered": "Hips at knee height, 2 min",
+    "camera": "front",
+    "equipment": [],
+    "inferred": [
+      "metric",
+      "camera"
+    ]
+  },
+  {
+    "id": "F17",
+    "name": "Butterfly",
+    "domain": "F",
+    "domain_name": "Flexibility",
+    "ring": 0,
+    "mode": "BW",
+    "metric": "range",
+    "direction": "higher",
+    "pass": "Knees within 20 cm of floor",
+    "mastered": "Within 5 cm, back straight",
+    "camera": "front",
+    "equipment": [],
+    "inferred": [
+      "metric",
+      "camera"
+    ]
+  },
+  {
+    "id": "F18",
+    "name": "Pigeon (hip external rotation)",
+    "domain": "F",
+    "domain_name": "Flexibility",
+    "ring": 1,
+    "mode": "BW",
+    "metric": "range",
+    "direction": "higher",
+    "pass": "Front shin at 45°, hips square, 60s per side",
+    "mastered": "Shin parallel to front of mat, 60s per side",
+    "camera": "side",
+    "equipment": [],
+    "inferred": [
+      "metric",
+      "camera"
+    ]
+  },
+  {
+    "id": "F19",
+    "name": "Kneeling backbend",
+    "domain": "F",
+    "domain_name": "Flexibility",
+    "ring": 1,
+    "mode": "BW",
+    "metric": "range",
+    "direction": "higher",
+    "pass": "Hands to heels, hips over knees, 10s",
+    "mastered": "30s",
+    "camera": "side",
+    "equipment": [],
+    "inferred": [
+      "metric",
+      "camera"
+    ]
+  },
+  {
+    "id": "M1",
+    "name": "Wrist prep (loaded extension)",
+    "domain": "M",
+    "domain_name": "Mobility",
+    "ring": 0,
+    "mode": "BW",
+    "metric": "hold",
+    "direction": "higher",
+    "pass": "60s quadruped rocks, fingers forward, pain-free",
+    "mastered": "30s with fingers pointing back, palms flat",
+    "camera": "side",
+    "equipment": [],
+    "inferred": [
+      "metric",
+      "camera"
+    ]
+  },
+  {
+    "id": "M2",
+    "name": "Deep squat hold, heels down",
+    "domain": "M",
+    "domain_name": "Mobility",
+    "ring": 0,
+    "mode": "BW",
+    "metric": "hold",
+    "direction": "higher",
+    "pass": "30s",
+    "mastered": "2 min",
+    "camera": "side",
+    "equipment": [],
+    "inferred": [
+      "metric",
+      "camera"
+    ]
+  },
+  {
+    "id": "M3",
+    "name": "Ankle dorsiflexion (knee-to-wall)",
+    "domain": "M",
+    "domain_name": "Mobility",
+    "ring": 1,
+    "mode": "BW",
+    "metric": "range",
+    "direction": "higher",
+    "pass": "Toe 10 cm from wall, knee touches, heel down",
+    "mastered": "12 cm",
+    "camera": "side",
+    "equipment": [
+      "wall"
+    ],
+    "inferred": [
+      "metric",
+      "camera",
+      "equipment"
+    ]
+  },
+  {
+    "id": "M4",
+    "name": "Overhead reach (back to wall)",
+    "domain": "M",
+    "domain_name": "Mobility",
+    "ring": 1,
+    "mode": "BW",
+    "metric": "range",
+    "direction": "higher",
+    "pass": "Thumbs touch wall, ribs down, low back flat",
+    "mastered": "30s, elbows locked",
+    "camera": "side",
+    "equipment": [
+      "wall"
+    ],
+    "inferred": [
+      "metric",
+      "camera",
+      "equipment"
+    ]
+  },
+  {
+    "id": "M5",
+    "name": "Thoracic rotation (open book)",
+    "domain": "M",
+    "domain_name": "Mobility",
+    "ring": 1,
+    "mode": "BW",
+    "metric": "range",
+    "direction": "higher",
+    "pass": "45° per side, hips stacked",
+    "mastered": "70° per side",
+    "camera": "front",
+    "equipment": [],
+    "inferred": [
+      "metric",
+      "camera"
+    ]
+  },
+  {
+    "id": "M6",
+    "name": "German hang",
+    "domain": "M",
+    "domain_name": "Mobility",
+    "ring": 2,
+    "mode": "BW",
+    "metric": "hold",
+    "direction": "higher",
+    "pass": "10s",
+    "mastered": "30s",
+    "camera": "side",
+    "equipment": [
+      "bar|rings"
+    ],
+    "inferred": [
+      "metric",
+      "camera",
+      "equipment"
+    ]
+  },
+  {
+    "id": "M7",
+    "name": "Skin the cat (through and back)",
+    "domain": "M",
+    "domain_name": "Mobility",
+    "ring": 3,
+    "mode": "BW",
+    "metric": "reps",
+    "direction": "higher",
+    "pass": "1 rep",
+    "mastered": "3x3",
+    "camera": "side",
+    "equipment": [
+      "bar|rings"
+    ],
+    "inferred": [
+      "metric",
+      "camera",
+      "equipment"
+    ]
+  },
+  {
+    "id": "M8",
+    "name": "90/90 hip switch, hands-free",
+    "domain": "M",
+    "domain_name": "Mobility",
+    "ring": 1,
+    "mode": "BW",
+    "metric": "reps",
+    "direction": "higher",
+    "pass": "5 per side",
+    "mastered": "10 per side, slow",
+    "camera": "front",
+    "equipment": [],
+    "inferred": [
+      "metric",
+      "camera"
+    ]
+  },
+  {
+    "id": "M9",
+    "name": "Shoulder extension (hands on bench behind)",
+    "domain": "M",
+    "domain_name": "Mobility",
+    "ring": 2,
+    "mode": "BW",
+    "metric": "hold",
+    "direction": "higher",
+    "pass": "30s, elbows straight",
+    "mastered": "60s, hips to floor level",
+    "camera": "side",
+    "equipment": [
+      "bench"
+    ],
+    "inferred": [
+      "metric",
+      "camera",
+      "equipment"
+    ]
+  },
+  {
+    "id": "M10",
+    "name": "Cossack squat, heel down",
+    "domain": "M",
+    "domain_name": "Mobility",
+    "ring": 2,
+    "mode": "BW",
+    "metric": "reps",
+    "direction": "higher",
+    "pass": "5 per side",
+    "mastered": "3x10 per side",
+    "camera": "front",
+    "equipment": [],
+    "inferred": [
+      "metric",
+      "camera"
+    ]
+  },
+  {
+    "id": "M11",
+    "name": "Jefferson curl",
+    "domain": "M",
+    "domain_name": "Mobility",
+    "ring": 2,
+    "mode": "BW",
+    "metric": "load",
+    "direction": "higher",
+    "pass": "5 slow reps at bodyweight",
+    "mastered": "5 reps at 10% BW",
+    "camera": "side",
+    "equipment": [],
+    "inferred": [
+      "metric",
+      "camera"
+    ]
+  },
+  {
+    "id": "M12",
+    "name": "Shoulder dislocate (dowel or band)",
+    "domain": "M",
+    "domain_name": "Mobility",
+    "ring": 1,
+    "mode": "BW",
+    "metric": "range",
+    "direction": "higher",
+    "pass": "10 reps, grip 2x shoulder width",
+    "mastered": "Grip 1.5x shoulder width",
+    "camera": "front",
+    "equipment": [
+      "dowel|band"
+    ],
+    "inferred": [
+      "metric",
+      "camera",
+      "equipment"
+    ]
+  },
+  {
+    "id": "M13",
+    "name": "Wall angel (thoracic extension)",
+    "domain": "M",
+    "domain_name": "Mobility",
+    "ring": 1,
+    "mode": "BW",
+    "metric": "reps",
+    "direction": "higher",
+    "pass": "5 reps, head, upper back, forearms on wall",
+    "mastered": "10 reps, arms fully overhead",
+    "camera": "side",
+    "equipment": [
+      "wall"
+    ],
+    "inferred": [
+      "metric",
+      "camera",
+      "equipment"
+    ]
+  },
+  {
+    "id": "M14",
+    "name": "Shoulder opener (horizontal abduction)",
+    "domain": "M",
+    "domain_name": "Mobility",
+    "ring": 1,
+    "mode": "BW",
+    "metric": "range",
+    "direction": "higher",
+    "pass": "Straight arm on wall at shoulder height, chest square, 30s per side",
+    "mastered": "Chest turned 30° away, 60s per side",
+    "camera": "front",
+    "equipment": [
+      "wall"
+    ],
+    "inferred": [
+      "metric",
+      "camera",
+      "equipment"
+    ]
+  },
+  {
+    "id": "X1",
+    "name": "Hip hinge with dowel",
+    "domain": "X",
+    "domain_name": "Compound strength + athletic",
+    "ring": 0,
+    "mode": "BW",
+    "metric": "reps",
+    "direction": "higher",
+    "pass": "10 reps, dowel touches head, back, hips",
+    "mastered": "3x10",
+    "camera": "side",
+    "equipment": [
+      "dowel"
+    ],
+    "inferred": [
+      "metric",
+      "camera",
+      "equipment"
+    ]
+  },
+  {
+    "id": "X2",
+    "name": "Goblet squat",
+    "domain": "X",
+    "domain_name": "Compound strength + athletic",
+    "ring": 1,
+    "mode": "WC",
+    "metric": "load",
+    "direction": "higher",
+    "pass": "10 reps at 25% BW",
+    "mastered": "10 reps at 40% BW",
+    "camera": "side",
+    "equipment": [
+      "dumbbell|kettlebell"
+    ],
+    "inferred": [
+      "metric",
+      "camera",
+      "equipment"
+    ]
+  },
+  {
+    "id": "X3",
+    "name": "Back squat I",
+    "domain": "X",
+    "domain_name": "Compound strength + athletic",
+    "ring": 2,
+    "mode": "FW",
+    "metric": "load",
+    "direction": "higher",
+    "pass": "1 rep at 1.0x BW",
+    "mastered": "5 reps at 1.0x BW",
+    "camera": "side",
+    "equipment": [
+      "barbell",
+      "squat_rack"
+    ],
+    "inferred": [
+      "metric",
+      "camera",
+      "equipment"
+    ]
+  },
+  {
+    "id": "X4",
+    "name": "Back squat II",
+    "domain": "X",
+    "domain_name": "Compound strength + athletic",
+    "ring": 3,
+    "mode": "FW",
+    "metric": "load",
+    "direction": "higher",
+    "pass": "1 rep at 1.5x BW",
+    "mastered": "3 reps at 1.5x BW",
+    "camera": "side",
+    "equipment": [
+      "barbell",
+      "squat_rack"
+    ],
+    "inferred": [
+      "metric",
+      "camera",
+      "equipment"
+    ]
+  },
+  {
+    "id": "X5",
+    "name": "Back squat III",
+    "domain": "X",
+    "domain_name": "Compound strength + athletic",
+    "ring": 5,
+    "mode": "FW",
+    "metric": "load",
+    "direction": "higher",
+    "pass": "1 rep at 2.0x BW",
+    "mastered": "3 reps at 2.0x BW",
+    "camera": "side",
+    "equipment": [
+      "barbell",
+      "squat_rack"
+    ],
+    "inferred": [
+      "metric",
+      "camera",
+      "equipment"
+    ]
+  },
+  {
+    "id": "X6",
+    "name": "Deadlift I",
+    "domain": "X",
+    "domain_name": "Compound strength + athletic",
+    "ring": 2,
+    "mode": "FW",
+    "metric": "load",
+    "direction": "higher",
+    "pass": "1 rep at 1.25x BW",
+    "mastered": "5 reps at 1.25x BW",
+    "camera": "side",
+    "equipment": [
+      "barbell"
+    ],
+    "inferred": [
+      "metric",
+      "camera",
+      "equipment"
+    ]
+  },
+  {
+    "id": "X7",
+    "name": "Deadlift II",
+    "domain": "X",
+    "domain_name": "Compound strength + athletic",
+    "ring": 3,
+    "mode": "FW",
+    "metric": "load",
+    "direction": "higher",
+    "pass": "1 rep at 2.0x BW",
+    "mastered": "3 reps at 2.0x BW",
+    "camera": "side",
+    "equipment": [
+      "barbell"
+    ],
+    "inferred": [
+      "metric",
+      "camera",
+      "equipment"
+    ]
+  },
+  {
+    "id": "X8",
+    "name": "Deadlift III",
+    "domain": "X",
+    "domain_name": "Compound strength + athletic",
+    "ring": 5,
+    "mode": "FW",
+    "metric": "load",
+    "direction": "higher",
+    "pass": "1 rep at 2.5x BW",
+    "mastered": "3 reps at 2.5x BW",
+    "camera": "side",
+    "equipment": [
+      "barbell"
+    ],
+    "inferred": [
+      "metric",
+      "camera",
+      "equipment"
+    ]
+  },
+  {
+    "id": "X9",
+    "name": "Bench press I",
+    "domain": "X",
+    "domain_name": "Compound strength + athletic",
+    "ring": 2,
+    "mode": "FW",
+    "metric": "load",
+    "direction": "higher",
+    "pass": "1 rep at 0.75x BW",
+    "mastered": "5 reps at 0.75x BW",
+    "camera": "side",
+    "equipment": [
+      "barbell",
+      "bench",
+      "squat_rack"
+    ],
+    "inferred": [
+      "metric",
+      "camera",
+      "equipment"
+    ]
+  },
+  {
+    "id": "X10",
+    "name": "Bench press II",
+    "domain": "X",
+    "domain_name": "Compound strength + athletic",
+    "ring": 3,
+    "mode": "FW",
+    "metric": "load",
+    "direction": "higher",
+    "pass": "1 rep at 1.0x BW",
+    "mastered": "5 reps at 1.0x BW",
+    "camera": "side",
+    "equipment": [
+      "barbell",
+      "bench",
+      "squat_rack"
+    ],
+    "inferred": [
+      "metric",
+      "camera",
+      "equipment"
+    ]
+  },
+  {
+    "id": "X11",
+    "name": "Bench press III",
+    "domain": "X",
+    "domain_name": "Compound strength + athletic",
+    "ring": 5,
+    "mode": "FW",
+    "metric": "load",
+    "direction": "higher",
+    "pass": "1 rep at 1.5x BW",
+    "mastered": "3 reps at 1.5x BW",
+    "camera": "side",
+    "equipment": [
+      "barbell",
+      "bench",
+      "squat_rack"
+    ],
+    "inferred": [
+      "metric",
+      "camera",
+      "equipment"
+    ]
+  },
+  {
+    "id": "X12",
+    "name": "Overhead press I",
+    "domain": "X",
+    "domain_name": "Compound strength + athletic",
+    "ring": 2,
+    "mode": "FW",
+    "metric": "load",
+    "direction": "higher",
+    "pass": "1 rep at 0.5x BW",
+    "mastered": "5 reps at 0.5x BW",
+    "camera": "side",
+    "equipment": [
+      "barbell",
+      "squat_rack"
+    ],
+    "inferred": [
+      "metric",
+      "camera",
+      "equipment"
+    ]
+  },
+  {
+    "id": "X13",
+    "name": "Overhead press II",
+    "domain": "X",
+    "domain_name": "Compound strength + athletic",
+    "ring": 3,
+    "mode": "FW",
+    "metric": "load",
+    "direction": "higher",
+    "pass": "1 rep at 0.75x BW",
+    "mastered": "3 reps at 0.75x BW",
+    "camera": "side",
+    "equipment": [
+      "barbell",
+      "squat_rack"
+    ],
+    "inferred": [
+      "metric",
+      "camera",
+      "equipment"
+    ]
+  },
+  {
+    "id": "X14",
+    "name": "Overhead press III",
+    "domain": "X",
+    "domain_name": "Compound strength + athletic",
+    "ring": 5,
+    "mode": "FW",
+    "metric": "load",
+    "direction": "higher",
+    "pass": "1 rep at 1.0x BW",
+    "mastered": "3 reps at 1.0x BW",
+    "camera": "side",
+    "equipment": [
+      "barbell",
+      "squat_rack"
+    ],
+    "inferred": [
+      "metric",
+      "camera",
+      "equipment"
+    ]
+  },
+  {
+    "id": "X15",
+    "name": "Weighted pull-up I",
+    "domain": "X",
+    "domain_name": "Compound strength + athletic",
+    "ring": 3,
+    "mode": "WC",
+    "metric": "load",
+    "direction": "higher",
+    "pass": "1 rep at +25% BW",
+    "mastered": "5 reps at +25% BW",
+    "camera": "side",
+    "equipment": [
+      "bar",
+      "dip_belt|weight_vest"
+    ],
+    "inferred": [
+      "metric",
+      "camera",
+      "equipment"
+    ]
+  },
+  {
+    "id": "X16",
+    "name": "Weighted pull-up II",
+    "domain": "X",
+    "domain_name": "Compound strength + athletic",
+    "ring": 4,
+    "mode": "WC",
+    "metric": "load",
+    "direction": "higher",
+    "pass": "1 rep at +50% BW",
+    "mastered": "3 reps at +50% BW",
+    "camera": "side",
+    "equipment": [
+      "bar",
+      "dip_belt|weight_vest"
+    ],
+    "inferred": [
+      "metric",
+      "camera",
+      "equipment"
+    ]
+  },
+  {
+    "id": "X17",
+    "name": "Weighted dip I",
+    "domain": "X",
+    "domain_name": "Compound strength + athletic",
+    "ring": 3,
+    "mode": "WC",
+    "metric": "load",
+    "direction": "higher",
+    "pass": "1 rep at +25% BW",
+    "mastered": "5 reps at +25% BW",
+    "camera": "side",
+    "equipment": [
+      "dip_station",
+      "dip_belt|weight_vest"
+    ],
+    "inferred": [
+      "metric",
+      "camera",
+      "equipment"
+    ]
+  },
+  {
+    "id": "X18",
+    "name": "Weighted dip II",
+    "domain": "X",
+    "domain_name": "Compound strength + athletic",
+    "ring": 4,
+    "mode": "WC",
+    "metric": "load",
+    "direction": "higher",
+    "pass": "1 rep at +50% BW",
+    "mastered": "3 reps at +50% BW",
+    "camera": "side",
+    "equipment": [
+      "dip_station",
+      "dip_belt|weight_vest"
+    ],
+    "inferred": [
+      "metric",
+      "camera",
+      "equipment"
+    ]
+  },
+  {
+    "id": "X19",
+    "name": "Farmer carry",
+    "domain": "X",
+    "domain_name": "Compound strength + athletic",
+    "ring": 1,
+    "mode": "WC",
+    "metric": "load",
+    "direction": "higher",
+    "pass": "0.75x BW total, 30 m",
+    "mastered": "1.0x BW total, 40 m",
+    "camera": "side",
+    "equipment": [
+      "dumbbell|kettlebell|trap_bar"
+    ],
+    "inferred": [
+      "metric",
+      "camera",
+      "equipment"
+    ]
+  },
+  {
+    "id": "X20",
+    "name": "Broad jump",
+    "domain": "X",
+    "domain_name": "Compound strength + athletic",
+    "ring": 1,
+    "mode": "BW",
+    "metric": "distance",
+    "direction": "higher",
+    "pass": "1.0x your height",
+    "mastered": "1.25x your height",
+    "camera": "side",
+    "equipment": [],
+    "inferred": [
+      "metric",
+      "camera"
+    ]
+  },
+  {
+    "id": "X21",
+    "name": "Box jump, stuck landing",
+    "domain": "X",
+    "domain_name": "Compound strength + athletic",
+    "ring": 2,
+    "mode": "BW",
+    "metric": "distance",
+    "direction": "higher",
+    "pass": "60 cm box",
+    "mastered": "90 cm box",
+    "camera": "side",
+    "equipment": [
+      "box"
+    ],
+    "inferred": [
+      "metric",
+      "camera",
+      "equipment"
+    ]
+  },
+  {
+    "id": "X22",
+    "name": "Kettlebell swing",
+    "domain": "X",
+    "domain_name": "Compound strength + athletic",
+    "ring": 1,
+    "mode": "WC",
+    "metric": "load",
+    "direction": "higher",
+    "pass": "15 reps at 20% BW",
+    "mastered": "20 reps at 30% BW",
+    "camera": "side",
+    "equipment": [
+      "kettlebell"
+    ],
+    "inferred": [
+      "metric",
+      "camera",
+      "equipment"
+    ]
+  },
+  {
+    "id": "X23",
+    "name": "Turkish get-up",
+    "domain": "X",
+    "domain_name": "Compound strength + athletic",
+    "ring": 3,
+    "mode": "WC",
+    "metric": "load",
+    "direction": "higher",
+    "pass": "1 per side at 25% BW",
+    "mastered": "3 per side at 25% BW",
+    "camera": "side",
+    "equipment": [
+      "kettlebell|dumbbell"
+    ],
+    "inferred": [
+      "metric",
+      "camera",
+      "equipment"
+    ]
+  },
+  {
+    "id": "X24",
+    "name": "Barbell hip thrust I",
+    "domain": "X",
+    "domain_name": "Compound strength + athletic",
+    "ring": 2,
+    "mode": "FW",
+    "metric": "load",
+    "direction": "higher",
+    "pass": "5 reps at 1.0x BW",
+    "mastered": "10 reps at 1.0x BW",
+    "camera": "side",
+    "equipment": [
+      "barbell",
+      "bench"
+    ],
+    "inferred": [
+      "metric",
+      "camera",
+      "equipment"
+    ]
+  },
+  {
+    "id": "X25",
+    "name": "Barbell hip thrust II",
+    "domain": "X",
+    "domain_name": "Compound strength + athletic",
+    "ring": 3,
+    "mode": "FW",
+    "metric": "load",
+    "direction": "higher",
+    "pass": "5 reps at 1.5x BW",
+    "mastered": "10 reps at 1.5x BW",
+    "camera": "side",
+    "equipment": [
+      "barbell",
+      "bench"
+    ],
+    "inferred": [
+      "metric",
+      "camera",
+      "equipment"
+    ]
+  },
+  {
+    "id": "X26",
+    "name": "Barbell hip thrust III",
+    "domain": "X",
+    "domain_name": "Compound strength + athletic",
+    "ring": 4,
+    "mode": "FW",
+    "metric": "load",
+    "direction": "higher",
+    "pass": "5 reps at 2.0x BW",
+    "mastered": "10 reps at 2.0x BW",
+    "camera": "side",
+    "equipment": [
+      "barbell",
+      "bench"
+    ],
+    "inferred": [
+      "metric",
+      "camera",
+      "equipment"
+    ]
+  },
+  {
+    "id": "X27",
+    "name": "Barbell RDL I",
+    "domain": "X",
+    "domain_name": "Compound strength + athletic",
+    "ring": 2,
+    "mode": "FW",
+    "metric": "load",
+    "direction": "higher",
+    "pass": "8 reps at 0.75x BW",
+    "mastered": "3x10 at 0.75x BW",
+    "camera": "side",
+    "equipment": [
+      "barbell"
+    ],
+    "inferred": [
+      "metric",
+      "camera",
+      "equipment"
+    ]
+  },
+  {
+    "id": "X28",
+    "name": "Barbell RDL II",
+    "domain": "X",
+    "domain_name": "Compound strength + athletic",
+    "ring": 3,
+    "mode": "FW",
+    "metric": "load",
+    "direction": "higher",
+    "pass": "8 reps at 1.25x BW",
+    "mastered": "3x8 at 1.25x BW",
+    "camera": "side",
+    "equipment": [
+      "barbell"
+    ],
+    "inferred": [
+      "metric",
+      "camera",
+      "equipment"
+    ]
+  },
+  {
+    "id": "E1",
+    "name": "Zone 2, 30 min",
+    "domain": "E",
+    "domain_name": "Engine (cardio), self-reported",
+    "ring": 0,
+    "mode": "BW",
+    "metric": "time",
+    "direction": "higher",
+    "pass": "30 min continuous",
+    "mastered": "30 min, 3 times in one week",
+    "camera": "none",
+    "equipment": [],
+    "inferred": [
+      "metric"
+    ]
+  },
+  {
+    "id": "E2",
+    "name": "Zone 2, 45 min",
+    "domain": "E",
+    "domain_name": "Engine (cardio), self-reported",
+    "ring": 1,
+    "mode": "BW",
+    "metric": "time",
+    "direction": "higher",
+    "pass": "45 min continuous",
+    "mastered": "45 min, 3 times in one week",
+    "camera": "none",
+    "equipment": [],
+    "inferred": [
+      "metric"
+    ]
+  },
+  {
+    "id": "E3",
+    "name": "Zone 2, 60 min",
+    "domain": "E",
+    "domain_name": "Engine (cardio), self-reported",
+    "ring": 2,
+    "mode": "BW",
+    "metric": "time",
+    "direction": "higher",
+    "pass": "60 min continuous",
+    "mastered": "150+ min of Zone 2 per week for 4 weeks",
+    "camera": "none",
+    "equipment": [],
+    "inferred": [
+      "metric"
+    ]
+  },
+  {
+    "id": "E4",
+    "name": "Jump rope",
+    "domain": "E",
+    "domain_name": "Engine (cardio), self-reported",
+    "ring": 1,
+    "mode": "BW",
+    "metric": "time",
+    "direction": "higher",
+    "pass": "3 min unbroken",
+    "mastered": "10 min unbroken",
+    "camera": "none",
+    "equipment": [
+      "jump_rope"
+    ],
+    "inferred": [
+      "metric",
+      "equipment"
+    ]
+  },
+  {
+    "id": "E5",
+    "name": "Double-unders",
+    "domain": "E",
+    "domain_name": "Engine (cardio), self-reported",
+    "ring": 3,
+    "mode": "BW",
+    "metric": "reps",
+    "direction": "higher",
+    "pass": "20 unbroken",
+    "mastered": "50 unbroken",
+    "camera": "none",
+    "equipment": [
+      "jump_rope"
+    ],
+    "inferred": [
+      "metric",
+      "equipment"
+    ]
+  },
+  {
+    "id": "E6",
+    "name": "4x4 intervals",
+    "domain": "E",
+    "domain_name": "Engine (cardio), self-reported",
+    "ring": 2,
+    "mode": "BW",
+    "metric": "time",
+    "direction": "higher",
+    "pass": "4 x 4 min hard, 3 min easy",
+    "mastered": "Same, 6 weeks in a row once a week",
+    "camera": "none",
+    "equipment": [],
+    "inferred": [
+      "metric"
+    ]
+  },
+  {
+    "id": "E7",
+    "name": "100 burpees for time",
+    "domain": "E",
+    "domain_name": "Engine (cardio), self-reported",
+    "ring": 3,
+    "mode": "BW",
+    "metric": "time",
+    "direction": "lower",
+    "pass": "8:00 / 9:30",
+    "mastered": "6:00 / 7:00",
+    "camera": "none",
+    "equipment": [],
+    "inferred": [
+      "metric"
+    ]
+  },
+  {
+    "id": "E8",
+    "name": "1-mile run I",
+    "domain": "E",
+    "domain_name": "Engine (cardio), self-reported",
+    "ring": 1,
+    "mode": "BW",
+    "metric": "time",
+    "direction": "lower",
+    "pass": "10:00 / 11:30",
+    "mastered": "9:00 / 10:30",
+    "camera": "none",
+    "equipment": [],
+    "inferred": [
+      "metric"
+    ]
+  },
+  {
+    "id": "E9",
+    "name": "1-mile run II",
+    "domain": "E",
+    "domain_name": "Engine (cardio), self-reported",
+    "ring": 2,
+    "mode": "BW",
+    "metric": "time",
+    "direction": "lower",
+    "pass": "8:00 / 9:30",
+    "mastered": "7:15 / 8:30",
+    "camera": "none",
+    "equipment": [],
+    "inferred": [
+      "metric"
+    ]
+  },
+  {
+    "id": "E10",
+    "name": "1-mile run III",
+    "domain": "E",
+    "domain_name": "Engine (cardio), self-reported",
+    "ring": 3,
+    "mode": "BW",
+    "metric": "time",
+    "direction": "lower",
+    "pass": "6:30 / 7:45",
+    "mastered": "6:00 / 7:10",
+    "camera": "none",
+    "equipment": [],
+    "inferred": [
+      "metric"
+    ]
+  },
+  {
+    "id": "E11",
+    "name": "2,000 m row I",
+    "domain": "E",
+    "domain_name": "Engine (cardio), self-reported",
+    "ring": 2,
+    "mode": "BW",
+    "metric": "time",
+    "direction": "lower",
+    "pass": "8:00 / 9:00",
+    "mastered": "7:40 / 8:40",
+    "camera": "none",
+    "equipment": [
+      "rower"
+    ],
+    "inferred": [
+      "metric",
+      "equipment"
+    ]
+  },
+  {
+    "id": "E12",
+    "name": "2,000 m row II",
+    "domain": "E",
+    "domain_name": "Engine (cardio), self-reported",
+    "ring": 4,
+    "mode": "BW",
+    "metric": "time",
+    "direction": "lower",
+    "pass": "7:00 / 8:00",
+    "mastered": "6:40 / 7:40",
+    "camera": "none",
+    "equipment": [
+      "rower"
+    ],
+    "inferred": [
+      "metric",
+      "equipment"
+    ]
+  },
+  {
+    "id": "E13",
+    "name": "5k run I",
+    "domain": "E",
+    "domain_name": "Engine (cardio), self-reported",
+    "ring": 3,
+    "mode": "BW",
+    "metric": "time",
+    "direction": "lower",
+    "pass": "25:00 / 28:00",
+    "mastered": "23:00 / 26:00",
+    "camera": "none",
+    "equipment": [],
+    "inferred": [
+      "metric"
+    ]
+  },
+  {
+    "id": "E14",
+    "name": "5k run II",
+    "domain": "E",
+    "domain_name": "Engine (cardio), self-reported",
+    "ring": 5,
+    "mode": "BW",
+    "metric": "time",
+    "direction": "lower",
+    "pass": "20:00 / 23:00",
+    "mastered": "18:30 / 21:30",
+    "camera": "none",
+    "equipment": [],
+    "inferred": [
+      "metric"
+    ]
+  }
+]
