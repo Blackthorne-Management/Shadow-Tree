@@ -200,7 +200,7 @@ Kinetic placed you at Pike Push-up as "Intermediate I." This map puts pike push-
 | G12 | Nordic curl negative | R2 | G2(III) | 3 lowers of 3s | 3x5 lowers |
 | G13 | Nordic curl | R4 | G12(III) | 1 rep | 3x5 |
 | G14 | Copenhagen plank | R2 | C3 | 20s per side | 45s per side |
-| G15 | Weighted pistol (+20% BW, WC) | R4 | G8(III) | 1 per side | 3x5 per side |
+| G15 | Weighted pistol (+20% BW, WC) | R4 | G8(III) | 1 per side at +20% BW | 3x5 per side at +20% BW |
 | G16 | Dragon pistol | R5 | G8(III), F9 | 1 per side | 3x3 per side |
 | G17 | Hip thrust (bodyweight, shoulders on bench) | R0 | G2 | 15 reps, shins vertical at top, 1s squeeze | 3x20 |
 | G18 | Single-leg hip thrust | R1 | G17(III) | 10 per side, hips level | 3x15 per side |
@@ -357,13 +357,15 @@ The app should compute these automatically: pick a goal and it highlights the sh
 
 | Goal | Path |
 | --- | --- |
-| Front split (F9) | F1 → F2 → F4 → F5 → F5(III) + F4(III) → F9 |
-| Middle split (F10) | F1 → F2 → F6 → C3 → G14 → F8 → F6(III) → F7 → F8(III) → F10 |
+| Front split (F9) | F1 → F2 → F4 → F5 → F4(III) + F5(III) → F9 |
+| Middle split (F10) | F1 → F2 → F17 → F16 → F6 → C3 → G14 → F8 → F6(III) → F7 → F8(III) → F10 |
 | Freestanding handstand (H9) | P1 → P2 → P4 → M1 → H2 → M4 → H5 → H4 → H5(III) → H9 |
-| Strict bar muscle-up (V15) | V1 → V2 → V3 → V4 → V6 → P7 → P8 → V12 → V13 → V14 → V15 |
-| Front lever (L9) | V1 → V2 → V3 → V4 → C1 → L4 → L5 → L7 → L8 → L9 |
-| Pistol squat (G8) | G1 → G3 → G5 → M3 → G7 → M2 → G8 |
-| Full planche (P22) | P4 → M1 → P14 → P5 → P15 → P16 → P17 → P7 → P8 → P18 → P19 → F2 → F6 → P21 → P22 |
+| Strict bar muscle-up (V15) | P1 → P2 → P4 → V1 → V2 → V3 → V4 → V4(III) → V6 → V6(III) → P7 → P8 → P8(III) → V12 → V13 → V14 → V15 |
+| Front lever (L9) | V1 → V2 → V3 → V4 → C1 → L4 → L4(III) → L5 → L5(III) → L7 → L8 → L8(III) → L9 |
+| Pistol squat (G8) | G1 → G3 → G3(III) → G5 → M3 → G7 → G7(III) → M2 → G8 |
+| Full planche (P22) | P1 → P2 → P4 → M1 → P14 → P5 → P15 → P15(III) → P16 → P17 → P7 → P8 → P8(III) → P18 → P18(III) → P19 → P19(III) → F1 → F2 → F17 → F6 → P21 → P21(III) → P22 |
+
+Where a path shows P2, P3 (knee push-up) works too: push-up needs either one.
 
 ### Support links (non-blocking)
 

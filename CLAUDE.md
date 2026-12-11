@@ -6,8 +6,8 @@
 - Ask before any decision the spec leaves open. Ask before anything that costs money.
 - The spec is the source of truth for skills. Change the spec, then run `npm run seed`. Never hand-edit `seed/*.json` except `seed/source/inferred-fields.json`.
 - Before committing, run `npm run check`; it must pass.
-- The backend will be the existing Shadow Supabase project (`vkktttihfmthzswwalgn`), in a separate `tree` schema. Never alter Shadow's existing tables without approval.
-- Never commit secrets; use `.env` (gitignored).
+- The backend is the existing Shadow Supabase project (its ref is in `.env`, see `.env.example`), in a separate `tree` schema. Never alter Shadow's existing tables without approval.
+- Never commit secrets, keys or the Supabase project ref. They go in `.env` (gitignored); `.env.example` lists the names with placeholder values.
 
 ## Decisions so far (Dec 2026)
 

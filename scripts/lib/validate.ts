@@ -165,7 +165,9 @@ export function validate(input: ValidationInput): ValidationResult {
     const goalId = g.goal.match(/\(([A-Z]\d+)\)/)?.[1];
     for (const id of g.path) if (!byId.has(id)) errors.push(`Goal path "${g.goal}" mentions unknown skill ${id}`);
     if (goalId && byId.has(goalId)) {
-      const missing = [...ancestors(goalId, known)].filter((a) => !g.path.includes(a));
+      // An either/or prerequisite is covered when any one of its options is in the path
+      const orMates = (a: string) => known.filter((e) => e.or_group && e.parent === a).flatMap((e) => known.filter((x) => x.or_group === e.or_group).map((x) => x.parent));
+      const missing = [...ancestors(goalId, known)].filter((a) => !g.path.includes(a) && !orMates(a).some((m) => g.path.includes(m)));
       if (missing.length) warnings.push(`Goal path "${g.goal}" leaves out prerequisites ${missing.join(', ')} (the app computes paths from the edges, so this only affects the spec text)`);
     }
   }

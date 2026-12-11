@@ -6985,9 +6985,11 @@
     "skill_id": "G15",
     "sex": "male",
     "tier": 1,
-    "text": "1 per side",
+    "text": "1 per side at +20% BW",
     "parsed": {
       "reps": 1,
+      "load_bw": 0.2,
+      "load_added": true,
       "per_side": true
     },
     "source": "spec"
@@ -6996,10 +6998,12 @@
     "skill_id": "G15",
     "sex": "male",
     "tier": 2,
-    "text": "3x3 per side",
+    "text": "3x3 per side at +20% BW",
     "parsed": {
       "sets": 3,
       "reps": 3,
+      "load_bw": 0.2,
+      "load_added": true,
       "per_side": true
     },
     "source": "computed",
@@ -7009,10 +7013,12 @@
     "skill_id": "G15",
     "sex": "male",
     "tier": 3,
-    "text": "3x5 per side",
+    "text": "3x5 per side at +20% BW",
     "parsed": {
       "sets": 3,
       "reps": 5,
+      "load_bw": 0.2,
+      "load_added": true,
       "per_side": true
     },
     "source": "spec"
@@ -7021,21 +7027,26 @@
     "skill_id": "G15",
     "sex": "female",
     "tier": 1,
-    "text": "1 per side",
+    "text": "1 per side at +15% BW",
     "parsed": {
       "reps": 1,
+      "load_bw": 0.15,
+      "load_added": true,
       "per_side": true
     },
-    "source": "spec"
+    "source": "default_tune_later",
+    "note": "Default, tune later: 80% of men's load (lower body), rounded to 2.5% BW"
   },
   {
     "skill_id": "G15",
     "sex": "female",
     "tier": 2,
-    "text": "3x3 per side",
+    "text": "3x3 per side at +15% BW",
     "parsed": {
       "sets": 3,
       "reps": 3,
+      "load_bw": 0.15,
+      "load_added": true,
       "per_side": true
     },
     "source": "computed",
@@ -7045,13 +7056,16 @@
     "skill_id": "G15",
     "sex": "female",
     "tier": 3,
-    "text": "3x5 per side",
+    "text": "3x5 per side at +15% BW",
     "parsed": {
       "sets": 3,
       "reps": 5,
+      "load_bw": 0.15,
+      "load_added": true,
       "per_side": true
     },
-    "source": "spec"
+    "source": "default_tune_later",
+    "note": "Default, tune later: 80% of men's load (lower body), rounded to 2.5% BW"
   },
   {
     "skill_id": "G16",
@@ -7840,10 +7854,14 @@
     "skill_id": "G26",
     "sex": "male",
     "tier": 2,
-    "text": null,
-    "parsed": null,
-    "source": "needs_manual",
-    "note": "Mastered adds a condition Pass doesn't have (\"with heavy band\")"
+    "text": "3x20 per side with light band",
+    "parsed": {
+      "sets": 3,
+      "reps": 20,
+      "per_side": true
+    },
+    "source": "manual",
+    "note": "Filled by hand in seed/source/inferred-fields.json"
   },
   {
     "skill_id": "G26",
@@ -7872,10 +7890,14 @@
     "skill_id": "G26",
     "sex": "female",
     "tier": 2,
-    "text": null,
-    "parsed": null,
-    "source": "needs_manual",
-    "note": "Mastered adds a condition Pass doesn't have (\"with heavy band\")"
+    "text": "3x20 per side with light band",
+    "parsed": {
+      "sets": 3,
+      "reps": 20,
+      "per_side": true
+    },
+    "source": "manual",
+    "note": "Filled by hand in seed/source/inferred-fields.json"
   },
   {
     "skill_id": "G26",
@@ -7903,10 +7925,14 @@
     "skill_id": "G27",
     "sex": "male",
     "tier": 2,
-    "text": null,
-    "parsed": null,
-    "source": "needs_manual",
-    "note": "Pass has no \"load_bw\" value to compare with Mastered"
+    "text": "3x12 holding 10% BW",
+    "parsed": {
+      "sets": 3,
+      "reps": 12,
+      "load_bw": 0.1
+    },
+    "source": "manual",
+    "note": "Filled by hand in seed/source/inferred-fields.json"
   },
   {
     "skill_id": "G27",
@@ -7935,10 +7961,14 @@
     "skill_id": "G27",
     "sex": "female",
     "tier": 2,
-    "text": null,
-    "parsed": null,
-    "source": "needs_manual",
-    "note": "Pass has no \"load_bw\" value to compare with Mastered"
+    "text": "3x12 holding 7.5% BW",
+    "parsed": {
+      "sets": 3,
+      "reps": 12,
+      "load_bw": 0.075
+    },
+    "source": "manual",
+    "note": "Filled by hand in seed/source/inferred-fields.json"
   },
   {
     "skill_id": "G27",
@@ -9077,10 +9107,12 @@
     "skill_id": "F1",
     "sex": "male",
     "tier": 2,
-    "text": null,
-    "parsed": null,
-    "source": "needs_manual",
-    "note": "Mastered adds a condition Pass doesn't have (\"knuckles flat\")"
+    "text": "Fingertips flat on floor, legs straight, 15s",
+    "parsed": {
+      "seconds": 15
+    },
+    "source": "manual",
+    "note": "Filled by hand in seed/source/inferred-fields.json"
   },
   {
     "skill_id": "F1",
@@ -9106,10 +9138,12 @@
     "skill_id": "F1",
     "sex": "female",
     "tier": 2,
-    "text": null,
-    "parsed": null,
-    "source": "needs_manual",
-    "note": "Mastered adds a condition Pass doesn't have (\"knuckles flat\")"
+    "text": "Fingertips flat on floor, legs straight, 15s",
+    "parsed": {
+      "seconds": 15
+    },
+    "source": "manual",
+    "note": "Filled by hand in seed/source/inferred-fields.json"
   },
   {
     "skill_id": "F1",
@@ -9197,10 +9231,13 @@
     "skill_id": "F3",
     "sex": "male",
     "tier": 2,
-    "text": null,
-    "parsed": null,
-    "source": "needs_manual",
-    "note": "Mastered adds a condition Pass doesn't have (\"on\")"
+    "text": "Chest within 5 cm of thighs, 15s",
+    "parsed": {
+      "cm": 5,
+      "seconds": 15
+    },
+    "source": "manual",
+    "note": "Filled by hand in seed/source/inferred-fields.json"
   },
   {
     "skill_id": "F3",
@@ -9226,10 +9263,13 @@
     "skill_id": "F3",
     "sex": "female",
     "tier": 2,
-    "text": null,
-    "parsed": null,
-    "source": "needs_manual",
-    "note": "Mastered adds a condition Pass doesn't have (\"on\")"
+    "text": "Chest within 5 cm of thighs, 15s",
+    "parsed": {
+      "cm": 5,
+      "seconds": 15
+    },
+    "source": "manual",
+    "note": "Filled by hand in seed/source/inferred-fields.json"
   },
   {
     "skill_id": "F3",
@@ -9256,10 +9296,13 @@
     "skill_id": "F4",
     "sex": "male",
     "tier": 2,
-    "text": null,
-    "parsed": null,
-    "source": "needs_manual",
-    "note": "Mastered adds a condition Pass doesn't have (\"glute squeezed\")"
+    "text": "45s per side, torso upright",
+    "parsed": {
+      "seconds": 45,
+      "per_side": true
+    },
+    "source": "manual",
+    "note": "Filled by hand in seed/source/inferred-fields.json"
   },
   {
     "skill_id": "F4",
@@ -9287,10 +9330,13 @@
     "skill_id": "F4",
     "sex": "female",
     "tier": 2,
-    "text": null,
-    "parsed": null,
-    "source": "needs_manual",
-    "note": "Mastered adds a condition Pass doesn't have (\"glute squeezed\")"
+    "text": "45s per side, torso upright",
+    "parsed": {
+      "seconds": 45,
+      "per_side": true
+    },
+    "source": "manual",
+    "note": "Filled by hand in seed/source/inferred-fields.json"
   },
   {
     "skill_id": "F4",
@@ -9379,10 +9425,12 @@
     "skill_id": "F6",
     "sex": "male",
     "tier": 2,
-    "text": null,
-    "parsed": null,
-    "source": "needs_manual",
-    "note": "Mastered adds a condition Pass doesn't have (\"chest within\")"
+    "text": "Chest within 30 cm of floor",
+    "parsed": {
+      "cm": 30
+    },
+    "source": "manual",
+    "note": "Filled by hand in seed/source/inferred-fields.json"
   },
   {
     "skill_id": "F6",
@@ -9408,10 +9456,12 @@
     "skill_id": "F6",
     "sex": "female",
     "tier": 2,
-    "text": null,
-    "parsed": null,
-    "source": "needs_manual",
-    "note": "Mastered adds a condition Pass doesn't have (\"chest within\")"
+    "text": "Chest within 30 cm of floor",
+    "parsed": {
+      "cm": 30
+    },
+    "source": "manual",
+    "note": "Filled by hand in seed/source/inferred-fields.json"
   },
   {
     "skill_id": "F6",
@@ -9685,10 +9735,12 @@
     "skill_id": "F11",
     "sex": "male",
     "tier": 2,
-    "text": null,
-    "parsed": null,
-    "source": "needs_manual",
-    "note": "Mastered adds a condition Pass doesn't have (\"shoulders over hands\")"
+    "text": "20s, shoulders moving toward hands",
+    "parsed": {
+      "seconds": 20
+    },
+    "source": "manual",
+    "note": "Filled by hand in seed/source/inferred-fields.json"
   },
   {
     "skill_id": "F11",
@@ -9714,10 +9766,12 @@
     "skill_id": "F11",
     "sex": "female",
     "tier": 2,
-    "text": null,
-    "parsed": null,
-    "source": "needs_manual",
-    "note": "Mastered adds a condition Pass doesn't have (\"shoulders over hands\")"
+    "text": "20s, shoulders moving toward hands",
+    "parsed": {
+      "seconds": 20
+    },
+    "source": "manual",
+    "note": "Filled by hand in seed/source/inferred-fields.json"
   },
   {
     "skill_id": "F11",
@@ -10015,10 +10069,13 @@
     "skill_id": "F16",
     "sex": "male",
     "tier": 2,
-    "text": null,
-    "parsed": null,
-    "source": "needs_manual",
-    "note": "Mastered adds a condition Pass doesn't have (\"knee height\")"
+    "text": "Hips within 10 cm of knee height, 90s",
+    "parsed": {
+      "cm": 10,
+      "seconds": 90
+    },
+    "source": "manual",
+    "note": "Filled by hand in seed/source/inferred-fields.json"
   },
   {
     "skill_id": "F16",
@@ -10044,10 +10101,13 @@
     "skill_id": "F16",
     "sex": "female",
     "tier": 2,
-    "text": null,
-    "parsed": null,
-    "source": "needs_manual",
-    "note": "Mastered adds a condition Pass doesn't have (\"knee height\")"
+    "text": "Hips within 10 cm of knee height, 90s",
+    "parsed": {
+      "cm": 10,
+      "seconds": 90
+    },
+    "source": "manual",
+    "note": "Filled by hand in seed/source/inferred-fields.json"
   },
   {
     "skill_id": "F16",
@@ -10073,10 +10133,12 @@
     "skill_id": "F17",
     "sex": "male",
     "tier": 2,
-    "text": null,
-    "parsed": null,
-    "source": "needs_manual",
-    "note": "Mastered adds a condition Pass doesn't have (\"back straight\")"
+    "text": "Within 10 cm, back straight",
+    "parsed": {
+      "cm": 10
+    },
+    "source": "manual",
+    "note": "Filled by hand in seed/source/inferred-fields.json"
   },
   {
     "skill_id": "F17",
@@ -10102,10 +10164,12 @@
     "skill_id": "F17",
     "sex": "female",
     "tier": 2,
-    "text": null,
-    "parsed": null,
-    "source": "needs_manual",
-    "note": "Mastered adds a condition Pass doesn't have (\"back straight\")"
+    "text": "Within 10 cm, back straight",
+    "parsed": {
+      "cm": 10
+    },
+    "source": "manual",
+    "note": "Filled by hand in seed/source/inferred-fields.json"
   },
   {
     "skill_id": "F17",
@@ -10133,10 +10197,14 @@
     "skill_id": "F18",
     "sex": "male",
     "tier": 2,
-    "text": null,
-    "parsed": null,
-    "source": "needs_manual",
-    "note": "Mastered adds a condition Pass doesn't have (\"parallel to mat\")"
+    "text": "Front shin at 70°, hips square, 60s per side",
+    "parsed": {
+      "deg": 70,
+      "seconds": 60,
+      "per_side": true
+    },
+    "source": "manual",
+    "note": "Filled by hand in seed/source/inferred-fields.json"
   },
   {
     "skill_id": "F18",
@@ -10165,10 +10233,14 @@
     "skill_id": "F18",
     "sex": "female",
     "tier": 2,
-    "text": null,
-    "parsed": null,
-    "source": "needs_manual",
-    "note": "Mastered adds a condition Pass doesn't have (\"parallel to mat\")"
+    "text": "Front shin at 70°, hips square, 60s per side",
+    "parsed": {
+      "deg": 70,
+      "seconds": 60,
+      "per_side": true
+    },
+    "source": "manual",
+    "note": "Filled by hand in seed/source/inferred-fields.json"
   },
   {
     "skill_id": "F18",
@@ -10257,10 +10329,12 @@
     "skill_id": "M1",
     "sex": "male",
     "tier": 2,
-    "text": null,
-    "parsed": null,
-    "source": "needs_manual",
-    "note": "Mastered adds a condition Pass doesn't have (\"with pointing back palms flat\")"
+    "text": "30s with fingers pointing sideways, palms flat",
+    "parsed": {
+      "seconds": 30
+    },
+    "source": "manual",
+    "note": "Filled by hand in seed/source/inferred-fields.json"
   },
   {
     "skill_id": "M1",
@@ -10286,10 +10360,12 @@
     "skill_id": "M1",
     "sex": "female",
     "tier": 2,
-    "text": null,
-    "parsed": null,
-    "source": "needs_manual",
-    "note": "Mastered adds a condition Pass doesn't have (\"with pointing back palms flat\")"
+    "text": "30s with fingers pointing sideways, palms flat",
+    "parsed": {
+      "seconds": 30
+    },
+    "source": "manual",
+    "note": "Filled by hand in seed/source/inferred-fields.json"
   },
   {
     "skill_id": "M1",
@@ -10437,10 +10513,12 @@
     "skill_id": "M4",
     "sex": "male",
     "tier": 2,
-    "text": null,
-    "parsed": null,
-    "source": "needs_manual",
-    "note": "Mastered adds a condition Pass doesn't have (\"elbows locked\")"
+    "text": "Thumbs touch wall, ribs down, low back flat, 15s",
+    "parsed": {
+      "seconds": 15
+    },
+    "source": "manual",
+    "note": "Filled by hand in seed/source/inferred-fields.json"
   },
   {
     "skill_id": "M4",
@@ -10464,10 +10542,12 @@
     "skill_id": "M4",
     "sex": "female",
     "tier": 2,
-    "text": null,
-    "parsed": null,
-    "source": "needs_manual",
-    "note": "Mastered adds a condition Pass doesn't have (\"elbows locked\")"
+    "text": "Thumbs touch wall, ribs down, low back flat, 15s",
+    "parsed": {
+      "seconds": 15
+    },
+    "source": "manual",
+    "note": "Filled by hand in seed/source/inferred-fields.json"
   },
   {
     "skill_id": "M4",
@@ -10690,10 +10770,13 @@
     "skill_id": "M8",
     "sex": "male",
     "tier": 2,
-    "text": null,
-    "parsed": null,
-    "source": "needs_manual",
-    "note": "Mastered adds a condition Pass doesn't have (\"slow\")"
+    "text": "8 per side",
+    "parsed": {
+      "reps": 8,
+      "per_side": true
+    },
+    "source": "manual",
+    "note": "Filled by hand in seed/source/inferred-fields.json"
   },
   {
     "skill_id": "M8",
@@ -10721,10 +10804,13 @@
     "skill_id": "M8",
     "sex": "female",
     "tier": 2,
-    "text": null,
-    "parsed": null,
-    "source": "needs_manual",
-    "note": "Mastered adds a condition Pass doesn't have (\"slow\")"
+    "text": "8 per side",
+    "parsed": {
+      "reps": 8,
+      "per_side": true
+    },
+    "source": "manual",
+    "note": "Filled by hand in seed/source/inferred-fields.json"
   },
   {
     "skill_id": "M8",
@@ -10751,10 +10837,12 @@
     "skill_id": "M9",
     "sex": "male",
     "tier": 2,
-    "text": null,
-    "parsed": null,
-    "source": "needs_manual",
-    "note": "Mastered adds a condition Pass doesn't have (\"hips to floor level\")"
+    "text": "45s, elbows straight",
+    "parsed": {
+      "seconds": 45
+    },
+    "source": "manual",
+    "note": "Filled by hand in seed/source/inferred-fields.json"
   },
   {
     "skill_id": "M9",
@@ -10780,10 +10868,12 @@
     "skill_id": "M9",
     "sex": "female",
     "tier": 2,
-    "text": null,
-    "parsed": null,
-    "source": "needs_manual",
-    "note": "Mastered adds a condition Pass doesn't have (\"hips to floor level\")"
+    "text": "45s, elbows straight",
+    "parsed": {
+      "seconds": 45
+    },
+    "source": "manual",
+    "note": "Filled by hand in seed/source/inferred-fields.json"
   },
   {
     "skill_id": "M9",
@@ -11015,10 +11105,12 @@
     "skill_id": "M13",
     "sex": "male",
     "tier": 2,
-    "text": null,
-    "parsed": null,
-    "source": "needs_manual",
-    "note": "Mastered adds a condition Pass doesn't have (\"arms fully overhead\")"
+    "text": "8 reps, head, upper back, forearms on wall",
+    "parsed": {
+      "reps": 8
+    },
+    "source": "manual",
+    "note": "Filled by hand in seed/source/inferred-fields.json"
   },
   {
     "skill_id": "M13",
@@ -11044,10 +11136,12 @@
     "skill_id": "M13",
     "sex": "female",
     "tier": 2,
-    "text": null,
-    "parsed": null,
-    "source": "needs_manual",
-    "note": "Mastered adds a condition Pass doesn't have (\"arms fully overhead\")"
+    "text": "8 reps, head, upper back, forearms on wall",
+    "parsed": {
+      "reps": 8
+    },
+    "source": "manual",
+    "note": "Filled by hand in seed/source/inferred-fields.json"
   },
   {
     "skill_id": "M13",
@@ -11074,10 +11168,14 @@
     "skill_id": "M14",
     "sex": "male",
     "tier": 2,
-    "text": null,
-    "parsed": null,
-    "source": "needs_manual",
-    "note": "Mastered adds a condition Pass doesn't have (\"turned away\")"
+    "text": "Chest turned 15° away, 45s per side",
+    "parsed": {
+      "deg": 15,
+      "seconds": 45,
+      "per_side": true
+    },
+    "source": "manual",
+    "note": "Filled by hand in seed/source/inferred-fields.json"
   },
   {
     "skill_id": "M14",
@@ -11106,10 +11204,14 @@
     "skill_id": "M14",
     "sex": "female",
     "tier": 2,
-    "text": null,
-    "parsed": null,
-    "source": "needs_manual",
-    "note": "Mastered adds a condition Pass doesn't have (\"turned away\")"
+    "text": "Chest turned 15° away, 45s per side",
+    "parsed": {
+      "deg": 15,
+      "seconds": 45,
+      "per_side": true
+    },
+    "source": "manual",
+    "note": "Filled by hand in seed/source/inferred-fields.json"
   },
   {
     "skill_id": "M14",
@@ -13121,10 +13223,13 @@
     "skill_id": "E1",
     "sex": "male",
     "tier": 2,
-    "text": null,
-    "parsed": null,
-    "source": "needs_manual",
-    "note": "Mastered adds a condition Pass doesn't have (\"times in one week\")"
+    "text": "30 min, 2 times in one week",
+    "parsed": {
+      "minutes": 30,
+      "reps": 2
+    },
+    "source": "manual",
+    "note": "Filled by hand in seed/source/inferred-fields.json"
   },
   {
     "skill_id": "E1",
@@ -13151,10 +13256,13 @@
     "skill_id": "E1",
     "sex": "female",
     "tier": 2,
-    "text": null,
-    "parsed": null,
-    "source": "needs_manual",
-    "note": "Mastered adds a condition Pass doesn't have (\"times in one week\")"
+    "text": "30 min, 2 times in one week",
+    "parsed": {
+      "minutes": 30,
+      "reps": 2
+    },
+    "source": "manual",
+    "note": "Filled by hand in seed/source/inferred-fields.json"
   },
   {
     "skill_id": "E1",
@@ -13181,10 +13289,13 @@
     "skill_id": "E2",
     "sex": "male",
     "tier": 2,
-    "text": null,
-    "parsed": null,
-    "source": "needs_manual",
-    "note": "Mastered adds a condition Pass doesn't have (\"times in one week\")"
+    "text": "45 min, 2 times in one week",
+    "parsed": {
+      "minutes": 45,
+      "reps": 2
+    },
+    "source": "manual",
+    "note": "Filled by hand in seed/source/inferred-fields.json"
   },
   {
     "skill_id": "E2",
@@ -13211,10 +13322,13 @@
     "skill_id": "E2",
     "sex": "female",
     "tier": 2,
-    "text": null,
-    "parsed": null,
-    "source": "needs_manual",
-    "note": "Mastered adds a condition Pass doesn't have (\"times in one week\")"
+    "text": "45 min, 2 times in one week",
+    "parsed": {
+      "minutes": 45,
+      "reps": 2
+    },
+    "source": "manual",
+    "note": "Filled by hand in seed/source/inferred-fields.json"
   },
   {
     "skill_id": "E2",
@@ -13241,10 +13355,12 @@
     "skill_id": "E3",
     "sex": "male",
     "tier": 2,
-    "text": null,
-    "parsed": null,
-    "source": "needs_manual",
-    "note": "Mastered adds a condition Pass doesn't have (\"zone week for weeks\")"
+    "text": "150+ min of Zone 2 in one week",
+    "parsed": {
+      "reps": 150
+    },
+    "source": "manual",
+    "note": "Filled by hand in seed/source/inferred-fields.json"
   },
   {
     "skill_id": "E3",
@@ -13270,10 +13386,12 @@
     "skill_id": "E3",
     "sex": "female",
     "tier": 2,
-    "text": null,
-    "parsed": null,
-    "source": "needs_manual",
-    "note": "Mastered adds a condition Pass doesn't have (\"zone week for weeks\")"
+    "text": "150+ min of Zone 2 in one week",
+    "parsed": {
+      "reps": 150
+    },
+    "source": "manual",
+    "note": "Filled by hand in seed/source/inferred-fields.json"
   },
   {
     "skill_id": "E3",
@@ -13426,10 +13544,12 @@
     "skill_id": "E6",
     "sex": "male",
     "tier": 2,
-    "text": null,
-    "parsed": null,
-    "source": "needs_manual",
-    "note": "Mastered adds a condition Pass doesn't have (\"same weeks in a row once week\")"
+    "text": "Same, 3 weeks in a row once a week",
+    "parsed": {
+      "reps": 3
+    },
+    "source": "manual",
+    "note": "Filled by hand in seed/source/inferred-fields.json"
   },
   {
     "skill_id": "E6",
@@ -13456,10 +13576,12 @@
     "skill_id": "E6",
     "sex": "female",
     "tier": 2,
-    "text": null,
-    "parsed": null,
-    "source": "needs_manual",
-    "note": "Mastered adds a condition Pass doesn't have (\"same weeks in a row once week\")"
+    "text": "Same, 3 weeks in a row once a week",
+    "parsed": {
+      "reps": 3
+    },
+    "source": "manual",
+    "note": "Filled by hand in seed/source/inferred-fields.json"
   },
   {
     "skill_id": "E6",

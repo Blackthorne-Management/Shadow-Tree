@@ -2086,8 +2086,8 @@
     "mode": "WC",
     "metric": "load",
     "direction": "higher",
-    "pass": "1 per side",
-    "mastered": "3x5 per side",
+    "pass": "1 per side at +20% BW",
+    "mastered": "3x5 per side at +20% BW",
     "camera": "side",
     "equipment": [
       "dumbbell|kettlebell|weight_vest"
