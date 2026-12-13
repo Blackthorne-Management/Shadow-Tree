@@ -7,16 +7,17 @@ import type { SkillState } from '../../../engine/types.ts';
 import type { Profile } from './auth';
 import { todayIn } from './dates';
 import { supabase } from './supabase';
+import { fetchAll } from './fetchAll';
 
 export interface PlanResult { plan: Plan; readyToTest: string[]; source: 'saved' | 'server' | 'phone' }
 
 export async function loadSetRows(sinceDays = 56): Promise<SetRow[]> {
   const since = new Date(Date.now() - sinceDays * 86_400_000).toISOString().slice(0, 10);
-  const { data, error } = await supabase.from('workout_sets')
-    .select('session_id, skill_id, set_no, reps, seconds, load_kg, effort, prescribed, workout_sessions!inner(local_date)')
-    .gte('workout_sessions.local_date', since);
+  const { data, error } = await fetchAll<Record<string, unknown>>(() => supabase.from('workout_sets')
+    .select('id, session_id, skill_id, set_no, reps, seconds, load_kg, effort, prescribed, workout_sessions!inner(local_date)')
+    .gte('workout_sessions.local_date', since).order('id'));
   if (error) throw error;
-  return (data ?? []).map((r: Record<string, unknown>) => ({
+  return (data ?? []).map((r) => ({
     ...(r as unknown as SetRow),
     load_kg: r.load_kg === null ? null : Number(r.load_kg),
     local_date: (r.workout_sessions as { local_date: string }).local_date,

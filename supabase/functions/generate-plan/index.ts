@@ -15,6 +15,18 @@ const cors = {
   'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type',
   'Access-Control-Allow-Methods': 'POST, OPTIONS',
 };
+// Supabase returns at most 1000 rows per request: page until a short page comes back.
+// deno-lint-ignore no-explicit-any
+async function fetchAll(query: () => any): Promise<{ data: any[] | null; error: unknown }> {
+  const all: unknown[] = [];
+  for (let from = 0; ; from += 1000) {
+    const { data, error } = await query().range(from, from + 999);
+    if (error) return { data: null, error };
+    all.push(...(data ?? []));
+    if (!data || data.length < 1000) return { data: all, error: null };
+  }
+}
+
 const json = (body: unknown, status = 200) =>
   new Response(JSON.stringify(body), { status, headers: { ...cors, 'Content-Type': 'application/json' } });
 
@@ -41,11 +53,11 @@ Deno.serve(async (req) => {
   if (!catalogCache || Date.now() - catalogCache.at > 600_000) {
     const [skills, edges, standards] = await Promise.all([
       sb.from('skills').select('*'),
-      sb.from('skill_edges').select('*'),
-      sb.from('skill_standards').select('skill_id, sex, tier, text, parsed'),
+      fetchAll(() => sb.from('skill_edges').select('*').order('parent').order('child').order('kind')),
+      fetchAll(() => sb.from('skill_standards').select('skill_id, sex, tier, text, parsed').order('skill_id').order('sex').order('tier')),
     ]);
     if (skills.error || edges.error || standards.error) return json({ error: 'MAP_UNAVAILABLE' }, 500);
-    catalogCache = { at: Date.now(), data: { skills: skills.data, edges: edges.data, standards: standards.data } };
+    catalogCache = { at: Date.now(), data: { skills: skills.data, edges: edges.data ?? [], standards: standards.data ?? [] } };
   }
   const catalog = catalogCache.data;
 
@@ -61,8 +73,8 @@ Deno.serve(async (req) => {
   const [tree, weight, sets, sessions] = await Promise.all([
     sb.rpc('my_skill_tree'),
     sb.from('bodyweight_log').select('weight_kg, logged_on').order('logged_on', { ascending: false }).limit(1),
-    sb.from('workout_sets').select('session_id, skill_id, set_no, reps, seconds, load_kg, effort, prescribed, workout_sessions!inner(local_date)')
-      .gte('workout_sessions.local_date', since),
+    fetchAll(() => sb.from('workout_sets').select('id, session_id, skill_id, set_no, reps, seconds, load_kg, effort, prescribed, workout_sessions!inner(local_date)')
+      .gte('workout_sessions.local_date', since).order('id')),
     sb.from('workout_sessions').select('kind, activity, minutes, intensity, local_date, counted_at')
       .gte('local_date', weekStart).in('kind', ['cardio', 'class']),
   ]);
