@@ -3,14 +3,14 @@ import { router } from 'expo-router';
 import { useState } from 'react';
 import { View } from 'react-native';
 import type { PlanSession } from '../../../../engine/generator.ts';
-import { Button, Card, ErrorBox, H1, H2, Loading, P, Row, Screen } from '../../components/ui';
+import { Bar, Button, Card, ErrorBox, Eyebrow, H2, Loading, P, Row, Screen } from '../../components/ui';
 import { useAuth } from '../../lib/auth';
 import { useCatalog } from '../../lib/catalog';
 import { todayIn, weekdayIndex } from '../../lib/dates';
 import { useLoad } from '../../lib/hooks';
 import { getPlan } from '../../lib/plan';
 import { explain, supabase } from '../../lib/supabase';
-import { colors } from '../../lib/theme';
+import { useTheme } from '../../lib/theme';
 
 interface SessionRow { id: string; local_date: string; kind: string; activity: string | null; minutes: number | null; counted_at: string | null; completed_at: string | null; ended_at: string | null; photo_source: string | null }
 
@@ -20,6 +20,7 @@ export default function Train() {
   const [fresh, setFresh] = useState(0);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const t = useTheme();
   const plan = useLoad(async () => {
     if (!profile || catalog.loading) return null;
     await supabase.rpc('sync_my_sessions'); // Shadow photos taken since last time now count here too
@@ -61,15 +62,14 @@ export default function Train() {
   };
 
   return (
-    <Screen>
-      <H1>Train</H1>
+    <Screen title="Train" eyebrow={p ? p.split.label : 'This week'}>
       <ErrorBox message={plan.error ?? error} />
       {plan.loading && !p ? <Loading label="Building your week…" /> : null}
       {openToday ? <Button title="Continue today's workout" onPress={() => router.push(`/session/${openToday.id}`)} /> : null}
       {p ? (
         <View style={{ gap: 12 }}>
-          <P dim>{p.split.label}{p.deload ? ' · Deload week: half the sets' : ''}</P>
-          {p.warnings.map((w) => <P key={w} small style={{ color: colors.warn }}>{w}</P>)}
+          {p.deload ? <P dim>Deload week: half the sets</P> : null}
+          {p.warnings.map((w) => <P key={w} small style={{ color: t.amber }}>{w}</P>)}
           {plan.data?.readyToTest.length ? (
             <Card>
               <P>Ready to test? Your training numbers reached the pass standard:</P>
@@ -79,17 +79,17 @@ export default function Train() {
             </Card>
           ) : null}
           {p.sessions.map((ps) => (
-            <Card key={`${ps.day}-${ps.type}`} style={ps.day === todayIdx ? { borderColor: colors.accent } : undefined}>
+            <Card key={`${ps.day}-${ps.type}`} style={ps.day === todayIdx ? { borderColor: t.accent, borderWidth: 1 } : undefined}>
               <Row style={{ justifyContent: 'space-between' }}>
                 <P>{ps.label}</P>
-                {ps.day === todayIdx ? <P small style={{ color: colors.accent }}>Today</P> : null}
+                {ps.day === todayIdx ? <Eyebrow style={{ color: t.accent }}>Today</Eyebrow> : null}
               </Row>
               {ps.items.map((it, i) => (
                 <P key={i} small dim>
                   {it.role === 'practice' ? 'Practice · ' : ''}{it.name}: {it.text}{it.onGoalPath ? ' ★' : ''}{it.note ? ` (${it.note})` : ''}
                 </P>
               ))}
-              <Button title={ps.day === todayIdx ? 'Start' : 'Start this session today'} kind={ps.day === todayIdx ? 'primary' : 'ghost'} busy={busy} onPress={() => start(ps)} />
+              <Button title={ps.day === todayIdx ? 'Start' : 'Start this session today'} kind={ps.day === todayIdx ? 'accent' : 'ghost'} busy={busy} onPress={() => start(ps)} />
             </Card>
           ))}
           {p.micro.length ? (
@@ -100,9 +100,7 @@ export default function Train() {
           ) : null}
           <Card>
             <P>Cardio: {p.cardio.loggedMinutes} of {p.cardio.targetMinutes} min this week</P>
-            <View style={{ height: 6, backgroundColor: colors.line, borderRadius: 3 }}>
-              <View style={{ width: `${Math.min(100, (100 * p.cardio.loggedMinutes) / Math.max(1, p.cardio.targetMinutes))}%`, height: 6, backgroundColor: colors.available, borderRadius: 3 }} />
-            </View>
+            <Bar value={p.cardio.loggedMinutes / Math.max(1, p.cardio.targetMinutes)} color={t.jade} />
             {p.cardio.suggestions.map((s) => <P key={s} small dim>{s}</P>)}
             <Button title="Log cardio, a class or a benchmark" kind="ghost" onPress={() => router.push('/log-activity')} />
           </Card>
@@ -113,10 +111,10 @@ export default function Train() {
       <H2>Recent workouts</H2>
       {recent.data?.length === 0 ? <P dim>No workouts yet.</P> : null}
       {recent.data?.map((s) => (
-        <Card key={s.id} onPress={() => router.push(`/session/${s.id}`)}>
+        <Card light key={s.id} onPress={() => router.push(`/session/${s.id}`)}>
           <Row style={{ justifyContent: 'space-between' }}>
             <P>{s.local_date} · {s.activity ?? s.kind}{s.minutes ? ` · ${s.minutes} min` : ''}</P>
-            <P small style={{ color: s.counted_at ? colors.available : colors.warn }}>{s.counted_at ? 'Counted' : 'Draft: needs its photo'}</P>
+            <P small style={{ color: s.counted_at ? t.jade : t.amber }}>{s.counted_at ? 'Counted' : 'Draft: needs its photo'}</P>
           </Row>
           {s.counted_at && s.photo_source && s.photo_source !== 'tree' ? <P dim small>Photo from {s.photo_source === 'shadow' ? 'Shadow' : 'your skill video'}</P> : null}
         </Card>

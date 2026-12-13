@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Button, ErrorBox, Field, H1, P, Screen } from '../components/ui';
+import { Button, ErrorBox, Field, P, Screen } from '../components/ui';
 import { supabase } from '../lib/supabase';
 
 // Same accounts as The Shadow Routine. New accounts join through Shadow's invite flow.
@@ -17,8 +17,7 @@ export default function SignIn() {
   };
 
   return (
-    <Screen>
-      <H1>Shadow Tree</H1>
+    <Screen title="Shadow Tree" eyebrow="The Shadow Routine">
       <P dim>Sign in with your Shadow Routine account. Your workouts and points count in both apps.</P>
       <Field label="Email" value={email} onChangeText={setEmail} autoCapitalize="none" keyboardType="email-address" autoComplete="email" textContentType="emailAddress" />
       <Field label="Password" value={password} onChangeText={setPassword} secureTextEntry autoComplete="password" textContentType="password" />

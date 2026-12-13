@@ -5,13 +5,13 @@ import { useState } from 'react';
 import { Text } from 'react-native';
 import { checkRequirement, type CountedSkill } from '../../../../engine/rank.ts';
 import { DOMAINS } from '../../../../engine/tree.ts';
-import { Button, Card, ErrorBox, Field, H1, H2, P, Row, Screen } from '../../components/ui';
+import { Bar, Big, Button, Card, ErrorBox, Eyebrow, Field, H2, P, Row, Screen } from '../../components/ui';
 import { useAuth } from '../../lib/auth';
 import { useCatalog } from '../../lib/catalog';
 import { todayIn } from '../../lib/dates';
 import { loadTree, useLoad } from '../../lib/hooks';
 import { explain, supabase } from '../../lib/supabase';
-import { colors } from '../../lib/theme';
+import { font, useTheme } from '../../lib/theme';
 
 interface Overview { rank: number; domain_ranks: Record<string, number>; bonus_this_week: number; placement_done: boolean; counted_sessions: number; is_coach: boolean }
 
@@ -27,11 +27,16 @@ export default function Me() {
     return data as Overview;
   });
   const tree = useLoad(loadTree);
+  const t = useTheme();
   if (!profile || !session) return null;
   const female = profile.sex === 'female';
   const rankName = (n: number) => {
     const r = ranks.find((x) => x.rank === n);
-    return r ? `${female ? r.name_female : r.name_male} ${female ? r.kanji_female : r.kanji_male} (${female ? r.meaning_female : r.meaning_male})` : '';
+    return r ? `${female ? r.name_female : r.name_male} ${female ? r.kanji_female : r.kanji_male}` : '';
+  };
+  const meaning = (n: number) => {
+    const r = ranks.find((x) => x.rank === n);
+    return r ? (female ? r.meaning_female : r.meaning_male) : '';
   };
   const current = ov.data?.rank ?? 0;
   const next = ranks.find((r) => r.rank === current + 1);
@@ -50,33 +55,41 @@ export default function Me() {
     if (error) setError(explain(error)); else { setMsg('Weigh-in saved.'); setWeight(''); }
   };
 
+  const metCount = checks.filter((c) => c.met).length;
   return (
-    <Screen>
-      <H1>{current > 0 ? rankName(current) : 'No rank yet'}</H1>
-      <P dim>{female ? 'A blooming cherry tree' : 'A growing tree'} · Rank {current} of 10</P>
+    <Screen title={current > 0 ? rankName(current) : 'No rank yet'} eyebrow={`Rank ${current} of 10${current > 0 ? ` · ${meaning(current)}` : ''}`}>
       <ErrorBox message={ov.error ?? tree.error ?? error} />
       {next ? (
         <Card>
-          <P>Next: {rankName(next.rank)}</P>
+          <Eyebrow>Next rank</Eyebrow>
+          <Big of={`/ ${checks.length || 1}`}>{metCount}</Big>
+          <P>{rankName(next.rank)} · {meaning(next.rank)}</P>
+          <Bar value={checks.length ? metCount / checks.length : 0} color={t.accent} />
           <P dim small>{next.requirement_text}</P>
           {checks.map((c) => (
             <Row key={c.label} style={{ justifyContent: 'space-between' }}>
-              <Text style={{ color: c.met ? colors.available : colors.text }}>{c.met ? '✓' : '○'} {c.label}</Text>
-              <Text style={{ color: colors.dim }}>{Math.min(c.have, c.need)} / {c.need}</Text>
+              <Text style={{ fontFamily: font.regular, fontSize: 14, color: c.met ? t.jade : t.onPanel, flexShrink: 1 }}>{c.met ? '✓' : '○'}  {c.label}</Text>
+              <Text style={{ fontFamily: font.regular, fontSize: 14, color: t.onPanelMuted, fontVariant: ['tabular-nums'] }}>{Math.min(c.have, c.need)} / {c.need}</Text>
             </Row>
           ))}
           <P dim small>Only passed skills count (claims don't), rusty skills don't count, no domain over 40%, Engine at most 2.</P>
         </Card>
       ) : null}
       <Card>
-        <P>Tree bonus this week: {ov.data?.bonus_this_week ?? 0} points</P>
+        <Eyebrow>Tree bonus this week</Eyebrow>
+        <Big of="points">{ov.data?.bonus_this_week ?? 0}</Big>
         <P dim small>Added to your Shadow week, capped at 25% of your Shadow points.</P>
       </Card>
       <H2>Domain ranks</H2>
       <Row wrap gap={2}>
         {DOMAINS.map((d) => {
           const r = ov.data?.domain_ranks?.[d.id] ?? -1;
-          return <Card key={d.id} style={{ minWidth: 96 }}><P small dim>{d.name}</P><P>{r < 0 ? '—' : `R${r}`}</P></Card>;
+          return (
+            <Card key={d.id} style={{ width: '31%', padding: 14, gap: 4 }}>
+              <Eyebrow>{d.name}</Eyebrow>
+              <Text style={{ fontFamily: font.light, fontSize: 26, color: r < 0 ? t.onPanelMuted : t.onPanel }}>{r < 0 ? '—' : `R${r}`}</Text>
+            </Card>
+          );
         })}
       </Row>
       <H2>Weigh-in</H2>
@@ -86,6 +99,7 @@ export default function Me() {
       </Row>
       {msg ? <P dim small>{msg}</P> : null}
       <P dim small>Bodyweight-ratio standards (like 1.5x BW) use a weigh-in within 14 days of the video.</P>
+      <P dim small>Theme: {t.name}. It follows your Shadow theme; change it in Shadow under Me.</P>
       <Button title="Settings" kind="ghost" onPress={() => router.push('/settings')} />
       <Button title="Sign out" kind="ghost" onPress={signOut} />
     </Screen>

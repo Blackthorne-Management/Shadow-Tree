@@ -1,7 +1,7 @@
 // Videos waiting on you: peer reviews routed to you, and for coaches every video
 // waiting on a person (R5, appeals) plus automatic passes picked for audit.
 import { router } from 'expo-router';
-import { Card, ErrorBox, H1, Loading, P, Screen } from '../../components/ui';
+import { Card, ErrorBox, Loading, P, Screen } from '../../components/ui';
 import { useLoad } from '../../lib/hooks';
 import { supabase } from '../../lib/supabase';
 
@@ -15,8 +15,7 @@ export default function Review() {
     return data as QueueRow[];
   });
   return (
-    <Screen>
-      <H1>Review</H1>
+    <Screen title="Review" eyebrow="Peer and coach review">
       <P dim>Members ranked at a ring in a domain review that ring's videos. Three approvals pass a skill.</P>
       <ErrorBox message={q.error} />
       {q.loading && !q.data ? <Loading /> : null}

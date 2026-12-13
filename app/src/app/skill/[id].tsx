@@ -10,7 +10,7 @@ import { useAuth } from '../../lib/auth';
 import { useCatalog } from '../../lib/catalog';
 import { loadTree, TIER, useLoad } from '../../lib/hooks';
 import { explain, supabase } from '../../lib/supabase';
-import { colors, statusColor } from '../../lib/theme';
+import { font, statusColors, useTheme } from '../../lib/theme';
 
 const CAMERA: Record<string, string> = { side: 'Side view', front: 'Front view', front_or_side: 'Front or side view', none: 'No camera rule' };
 const REASON: Record<string, string> = {
@@ -22,6 +22,7 @@ interface Attempt { id: string; status: string; route: string; target_tier: numb
 
 export default function SkillScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
+  const t = useTheme();
   const { profile, refreshProfile } = useAuth();
   const { byId, edges, standards } = useCatalog();
   const skill = byId.get(id);
@@ -68,7 +69,7 @@ export default function SkillScreen() {
       <Stack.Screen options={{ title: skill.id }} />
       <H1>{skill.name}</H1>
       <P dim>{skill.domain_name ?? skill.domain} · Ring {skill.ring} · {skill.mode === 'FW' ? 'Barbell' : skill.mode === 'WC' ? 'Weighted calisthenics' : 'Bodyweight'}</P>
-      <Card style={{ borderLeftWidth: 4, borderLeftColor: statusColor[status] ?? colors.line }}>
+      <Card style={{ borderLeftWidth: 4, borderLeftColor: statusColors(t, true)[status] ?? t.panelLine }}>
         <P>{status === 'hidden' ? 'Hidden in calisthenics-only mode' : status === 'dimmed' ? 'Rusty: train it or film it again so it counts toward rank' : status[0]!.toUpperCase() + status.slice(1)}{st?.tier ? ` · Tier ${TIER[st.tier]}` : ''}</P>
         {row?.via === 'placement' ? <P dim small>Claimed at placement. A video makes it count for points and rank.</P> : null}
         {row?.last_verified_at ? <P dim small>Last verified {row.last_verified_at.slice(0, 10)}{row.last_trained_at ? ` · last trained ${row.last_trained_at.slice(0, 10)}` : ''}</P> : null}
@@ -77,8 +78,8 @@ export default function SkillScreen() {
       <H2>Standards</H2>
       {std.map((s, i) => (
         <Row key={i} style={{ justifyContent: 'space-between' }}>
-          <Text style={{ color: colors.dim, width: 90 }}>Tier {TIER[i + 1]}{i === 0 ? ' (Pass)' : i === 2 ? ' (Mastered)' : ''}</Text>
-          <Text style={{ color: colors.text, flex: 1 }}>{s?.text ?? '—'}</Text>
+          <Text style={{ color: t.inkMuted, fontFamily: font.regular, width: 90 }}>Tier {TIER[i + 1]}{i === 0 ? ' (Pass)' : i === 2 ? ' (Mastered)' : ''}</Text>
+          <Text style={{ color: t.ink, fontFamily: font.regular, flex: 1 }}>{s?.text ?? '—'}</Text>
         </Row>
       ))}
       <P dim small>Film it: {CAMERA[skill.camera ?? 'side']}. Gear: {skill.equipment.length ? skill.equipment.map((e) => e.replace(/_/g, ' ').replace(/\|/g, ' or ')).join(', ') : 'none'}.</P>
@@ -88,7 +89,7 @@ export default function SkillScreen() {
         <Card key={i}>
           {req.options.length > 1 ? <P dim small>Any one of:</P> : null}
           {req.options.map((o) => (
-            <Text key={o.skill} onPress={() => router.push(`/skill/${o.skill}`)} style={{ color: met(o.skill, o.mastery) ? colors.available : colors.text }}>
+            <Text key={o.skill} onPress={() => router.push(`/skill/${o.skill}`)} style={{ color: met(o.skill, o.mastery) ? t.jade : t.onPanel, fontFamily: font.regular, fontSize: 15 }}>
               {met(o.skill, o.mastery) ? '✓ ' : '○ '}{name(o.skill)}{o.mastery ? ' (Mastered, Tier III)' : ''}
             </Text>
           ))}
@@ -97,7 +98,7 @@ export default function SkillScreen() {
 
       <H2>Unlocks</H2>
       {unlocks(id, edges).length === 0 ? <P dim>Nothing further on this line.</P> : unlocks(id, edges).map((c) => (
-        <Text key={c} onPress={() => router.push(`/skill/${c}`)} style={{ color: colors.text, paddingVertical: 4 }}>→ {name(c)}</Text>
+        <Text key={c} onPress={() => router.push(`/skill/${c}`)} style={{ color: t.ink, fontFamily: font.regular, fontSize: 15, paddingVertical: 4 }}>→ {name(c)}</Text>
       ))}
 
       {(() => {

@@ -1,15 +1,18 @@
 import { Redirect, useSegments } from 'expo-router';
 import { Stack } from 'expo-router/stack';
+import { InterTight_300Light, InterTight_400Regular, InterTight_500Medium, InterTight_600SemiBold, useFonts } from '@expo-google-fonts/inter-tight';
 import { StatusBar } from 'expo-status-bar';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { Loading, P, Screen } from '../components/ui';
 import { AuthProvider, useAuth } from '../lib/auth';
 import { CatalogProvider } from '../lib/catalog';
 import { configured } from '../lib/supabase';
-import { colors } from '../lib/theme';
+import { font, useTheme } from '../lib/theme';
+import { ThemeProvider } from '../lib/themeProvider';
 
 function Gate() {
   const { session, profile, loading } = useAuth();
+  const t = useTheme();
   const segments = useSegments();
   const first = segments[0] as string | undefined;
   if (!configured) {
@@ -20,7 +23,13 @@ function Gate() {
   if (session && (!profile || !profile.placement_completed_at) && first !== 'onboarding') return <Redirect href="/onboarding" />;
   if (session && profile?.placement_completed_at && (first === 'sign-in' || first === 'onboarding')) return <Redirect href="/" />;
   return (
-    <Stack screenOptions={{ headerStyle: { backgroundColor: colors.bg }, headerTintColor: colors.text, contentStyle: { backgroundColor: colors.bg } }}>
+    <>
+    <StatusBar style={t.mode === 'light' ? 'dark' : 'light'} />
+    <Stack screenOptions={{
+      headerStyle: { backgroundColor: t.paper }, headerTintColor: t.ink, headerShadowVisible: false,
+      headerTitleStyle: { fontFamily: font.medium, fontSize: 15 }, headerBackButtonDisplayMode: 'minimal',
+      contentStyle: { backgroundColor: t.paper },
+    }}>
       <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
       <Stack.Screen name="sign-in" options={{ headerShown: false }} />
       <Stack.Screen name="onboarding" options={{ headerShown: false }} />
@@ -31,17 +40,21 @@ function Gate() {
       <Stack.Screen name="review/[id]" options={{ title: 'Review' }} />
       <Stack.Screen name="settings" options={{ title: 'Settings' }} />
     </Stack>
+    </>
   );
 }
 
 export default function RootLayout() {
+  const [fontsReady] = useFonts({ InterTight_300Light, InterTight_400Regular, InterTight_500Medium, InterTight_600SemiBold });
+  if (!fontsReady) return null;
   return (
     <SafeAreaProvider>
-      <StatusBar style="light" />
       <AuthProvider>
-        <CatalogProvider>
-          <Gate />
-        </CatalogProvider>
+        <ThemeProvider>
+          <CatalogProvider>
+            <Gate />
+          </CatalogProvider>
+        </ThemeProvider>
       </AuthProvider>
     </SafeAreaProvider>
   );

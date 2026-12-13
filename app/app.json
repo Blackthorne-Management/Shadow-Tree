@@ -42,7 +42,8 @@
         {
           "photosPermission": "Check the date of a skill video you pick, so it was recorded in the last 7 days."
         }
-      ]
+      ],
+      "expo-font"
     ],
     "scheme": "shadowtree",
     "experiments": {

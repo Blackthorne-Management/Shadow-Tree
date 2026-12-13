@@ -6,6 +6,7 @@ import { View } from 'react-native';
 import type { Equipment } from '../../../engine/plates.ts';
 import { answer, claimFor, linesFor, nextQuestion, startLine, type LineState } from '../../../engine/placement.ts';
 import type { Sex, Track } from '../../../engine/types.ts';
+import { useTheme } from '../lib/theme';
 import { Button, Card, Chip, ErrorBox, Field, H1, H2, P, Row, Screen } from '../components/ui';
 import { useAuth } from '../lib/auth';
 import { useCatalog } from '../lib/catalog';
@@ -33,6 +34,7 @@ type Step = 'sex' | 'track' | 'mode' | 'units' | 'gear' | 'schedule' | 'place' |
 export default function Onboarding() {
   const { session, profile, refreshProfile, signOut } = useAuth();
   const { skills, loading, error: catalogError } = useCatalog();
+  const t = useTheme();
   const [step, setStep] = useState<Step>('sex');
   const [sex, setSex] = useState<Sex | null>(profile?.sex ?? null);
   const [track, setTrack] = useState<Track | null>(profile?.track ?? null);
@@ -133,7 +135,7 @@ export default function Onboarding() {
             ['katachi', 'Katachi 形', 'Custom: you set priority muscles'],
           ] as [string, string, string][])
             .map(([id, name, desc]) => (
-              <Card key={id} onPress={() => setTrack(id as Track)} style={track === id ? { borderColor: '#d3302f' } : undefined}>
+              <Card key={id} onPress={() => setTrack(id as Track)} style={track === id ? { borderColor: t.accent, borderWidth: 1.5 } : undefined}>
                 <P>{name}</P><P dim small>{desc}</P>
               </Card>
             ))}
@@ -143,10 +145,10 @@ export default function Onboarding() {
       {step === 'mode' && (
         <Card>
           <H2>Training mode</H2>
-          <Card onPress={() => setMode('hybrid')} style={mode === 'hybrid' ? { borderColor: '#d3302f' } : undefined}>
+          <Card onPress={() => setMode('hybrid')} style={mode === 'hybrid' ? { borderColor: t.accent, borderWidth: 1.5 } : undefined}>
             <P>Hybrid</P><P dim small>All 207 skills, including barbell lifts.</P>
           </Card>
-          <Card onPress={() => setMode('calisthenics')} style={mode === 'calisthenics' ? { borderColor: '#d3302f' } : undefined}>
+          <Card onPress={() => setMode('calisthenics')} style={mode === 'calisthenics' ? { borderColor: t.accent, borderWidth: 1.5 } : undefined}>
             <P>Calisthenics only</P><P dim small>Hides barbell lifts. Keeps bodyweight and weighted calisthenics. You can switch anytime.</P>
           </Card>
           <Row><Button title="Back" kind="ghost" onPress={() => setStep('track')} /><View style={{ flex: 1 }}><Button title="Next" onPress={() => setStep('units')} /></View></Row>

@@ -38,3 +38,8 @@ Rael asked for an overnight build of Phases 3 onward with no stops: where the sp
 | D24 | Starting a workout | "Start" copies the week's planned session into the workout with every set pre-filled as prescribed; the member edits what they actually did. "As planned" fills a set in one tap. | Fastest honest logging. |
 | D25 | Plan source | The app asks the Edge Function first; if it's unreachable it builds the same plan on the phone and saves it. | Same engine code in both places (D1, D20). |
 | D26 | Video length | Skill videos are limited to 90 seconds and must be recorded within the last 7 days (the app checks the clip's date). | Spec's 7-day rule; 90 s keeps files under the 50 MB bucket limit. |
+
+## D27. Tree wears the member's Shadow theme (Dec 13, 2026, owner OK)
+- Same 10 themes as Shadow (Washi default), same palettes, Inter Tight font, same scene art (copied from Shadow's repo), Shadow-style cards, buttons, chips and tab bar.
+- The theme is read from Shadow's `profiles.theme` through `tree.my_shadow_theme()` (read-only, migration 6, live). It's changed in Shadow only (Me > Theme); Tree shows the name on its Me screen.
+- Skill-state colours come from each theme (passed = ink, claimed = gold, available = jade, rusty = amber, locked = stone). See `docs/theme-preview.png`.

@@ -13,7 +13,7 @@ import { useCatalog } from '../../lib/catalog';
 import { useLoad } from '../../lib/hooks';
 import { capture, upload } from '../../lib/media';
 import { explain, supabase } from '../../lib/supabase';
-import { colors, space } from '../../lib/theme';
+import { font, space, useTheme } from '../../lib/theme';
 
 interface SetRow {
   id: string; skill_id: string | null; exercise: string | null; set_no: number; reps: number | null; seconds: number | null;
@@ -26,6 +26,7 @@ export default function SessionScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const { session, profile } = useAuth();
   const { byId } = useCatalog();
+  const t = useTheme();
   const units = profile?.units ?? 'kg';
   const [busy, setBusy] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -95,6 +96,11 @@ export default function SessionScreen() {
     if (g) g.rows.push(r); else groups.push({ key, skillId: r.skill_id, rows: [r] });
   }
 
+  // Set inputs sit inside a card, so they use the card's (panel) colours.
+  const inputStyle = {
+    backgroundColor: t.panel2, color: t.onPanel, borderRadius: t.radius.sm, borderWidth: 1.5, borderColor: t.panelLine,
+    paddingHorizontal: 10, paddingVertical: 7, minWidth: 64, fontSize: 16, fontFamily: font.regular,
+  } as const;
   return (
     <Screen>
       <Stack.Screen options={{ title: s.activity ?? 'Workout' }} />
@@ -113,15 +119,15 @@ export default function SessionScreen() {
             {g.rows.map((r, i) => (
               <View key={r.id} style={{ gap: space(1), paddingVertical: space(1) }}>
                 <Row gap={2}>
-                  <Text style={{ color: colors.dim, width: 44 }}>Set {i + 1}</Text>
+                  <Text style={{ color: t.onPanelMuted, fontFamily: font.regular, width: 44 }}>Set {i + 1}</Text>
                   <TextInput
-                    style={inputStyle} keyboardType="number-pad" placeholder={kind === 'hold' ? 'sec' : 'reps'} placeholderTextColor={colors.faint}
+                    style={inputStyle} keyboardType="number-pad" placeholder={kind === 'hold' ? 'sec' : 'reps'} placeholderTextColor={t.onPanelMuted}
                     value={(kind === 'hold' ? r.seconds : r.reps)?.toString() ?? ''}
                     onChangeText={(t) => patch(r.id, kind === 'hold' ? { seconds: t ? parseInt(t, 10) : null } : { reps: t ? parseInt(t, 10) : null })}
                     onEndEditing={() => save(sets.find((x) => x.id === r.id)!)} />
                   {kind === 'load' ? (
                     <TextInput
-                      style={inputStyle} keyboardType="decimal-pad" placeholder={units} placeholderTextColor={colors.faint}
+                      style={inputStyle} keyboardType="decimal-pad" placeholder={units} placeholderTextColor={t.onPanelMuted}
                       value={r.load_kg === null ? '' : String(Math.round(fromKg(r.load_kg, units) * 10) / 10)}
                       onChangeText={(t) => patch(r.id, { load_kg: t ? Math.round(toKg(parseFloat(t), units) * 100) / 100 : null })}
                       onEndEditing={() => save(sets.find((x) => x.id === r.id)!)} />
@@ -155,7 +161,3 @@ export default function SessionScreen() {
   );
 }
 
-const inputStyle = {
-  backgroundColor: colors.cardHi, color: colors.text, borderRadius: 8, borderWidth: 1, borderColor: colors.line,
-  paddingHorizontal: 10, paddingVertical: 6, minWidth: 64, fontSize: 16,
-} as const;
