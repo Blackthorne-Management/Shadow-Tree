@@ -1,0 +1,16 @@
+# Shadow Tree's web preview (a separate Netlify site from The Shadow Routine).
+# Netlify builds the app's web version on every push to the branch it watches.
+# The two EXPO_PUBLIC_ values are set in the Netlify site's settings, not here.
+[build]
+  base = "app"
+  command = "npm ci && npx expo export --platform web"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+# Every page address loads the app, which then shows the right screen.
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
