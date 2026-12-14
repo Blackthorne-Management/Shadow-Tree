@@ -5,6 +5,7 @@ import { Stack } from 'expo-router/stack';
 import { useState } from 'react';
 import { Text, View } from 'react-native';
 import { requirements, standardsFor, supportLinks, unlocks } from '../../../../engine/tree.ts';
+import { Demo } from '../../components/media';
 import { Button, Card, ErrorBox, H1, H2, P, Row, Screen } from '../../components/ui';
 import { useAuth } from '../../lib/auth';
 import { useCatalog } from '../../lib/catalog';
@@ -69,6 +70,7 @@ export default function SkillScreen() {
       <Stack.Screen options={{ title: skill.id }} />
       <H1>{skill.name}</H1>
       <P dim>{skill.domain_name ?? skill.domain} · Ring {skill.ring} · {skill.mode === 'FW' ? 'Barbell' : skill.mode === 'WC' ? 'Weighted calisthenics' : 'Bodyweight'}</P>
+      {skill.domain !== 'E' ? <Demo skillId={skill.id} name={skill.name} /> : null}
       <Card style={{ borderLeftWidth: 4, borderLeftColor: statusColors(t, true)[status] ?? t.panelLine }}>
         <P>{status === 'hidden' ? 'Hidden in calisthenics-only mode' : status === 'dimmed' ? 'Rusty: train it or film it again so it counts toward rank' : status[0]!.toUpperCase() + status.slice(1)}{st?.tier ? ` · Tier ${TIER[st.tier]}` : ''}</P>
         {row?.via === 'placement' ? <P dim small>Claimed at placement. A video makes it count for points and rank.</P> : null}

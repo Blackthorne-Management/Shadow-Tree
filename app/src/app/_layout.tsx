@@ -2,6 +2,7 @@ import { Redirect, useSegments } from 'expo-router';
 import { Stack } from 'expo-router/stack';
 import { InterTight_300Light, InterTight_400Regular, InterTight_500Medium, InterTight_600SemiBold, useFonts } from '@expo-google-fonts/inter-tight';
 import { StatusBar } from 'expo-status-bar';
+import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { Loading, P, Screen } from '../components/ui';
 import { AuthProvider, useAuth } from '../lib/auth';
@@ -48,6 +49,7 @@ export default function RootLayout() {
   const [fontsReady] = useFonts({ InterTight_300Light, InterTight_400Regular, InterTight_500Medium, InterTight_600SemiBold });
   if (!fontsReady) return null;
   return (
+    <GestureHandlerRootView style={{ flex: 1 }}>
     <SafeAreaProvider>
       <AuthProvider>
         <ThemeProvider>
@@ -57,5 +59,6 @@ export default function RootLayout() {
         </ThemeProvider>
       </AuthProvider>
     </SafeAreaProvider>
+    </GestureHandlerRootView>
   );
 }

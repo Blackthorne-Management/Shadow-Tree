@@ -43,3 +43,19 @@ Rael asked for an overnight build of Phases 3 onward with no stops: where the sp
 - Same 10 themes as Shadow (Washi default), same palettes, Inter Tight font, same scene art (copied from Shadow's repo), Shadow-style cards, buttons, chips and tab bar.
 - The theme is read from Shadow's `profiles.theme` through `tree.my_shadow_theme()` (read-only, migration 6, live). It's changed in Shadow only (Me > Theme); Tree shows the name on its Me screen.
 - Skill-state colours come from each theme (passed = ink, claimed = gold, available = jade, rusty = amber, locked = stone). See `docs/theme-preview.png`.
+
+## D28. Placement as picture ladders (Dec 14, 2026, owner's pick)
+- One screen per body area (Push, Pull, Legs and glutes, Core and arms, Handstand, Flexibility and mobility, Barbell if hybrid, Cardio). Each placement line is a ladder, easiest first; tap the hardest you can do. Unanswered counts as "not yet".
+- The tree does the guessing (`engine/ladders.ts`): a skill whose required prerequisites can't be true given earlier answers can't be picked ("this line starts after…"), and a pick raises other lines to its required (non either/or) ancestors ("at least…").
+- Tapping a skill shows its demo clip and pass standard.
+
+## D29. The tree is one map (Dec 14, 2026, owner's pick: rings outward)
+- No category tabs. R0 in the middle, R5 outside; each area is a slice sized by its skill count; skills sit under their prerequisites. Drag, pinch, or the +, −, middle and whole-map buttons. Opens zoomed in on the skills you can train next.
+- Lines: required (thin), mastered first (thick), across areas (dashed, faint). Optional support links are left off the map and shown on each skill's page.
+
+## D30. Workouts are walked through step by step (Dec 14, 2026)
+- Start opens one exercise at a time: demo clip, target, the current set, effort tap, rest timer (the plan's rest time, 90 s if none), then the next exercise, then the photo and finish. "See the whole workout" shows the old one-page list; finished workouts open in the list.
+- Train shows today's workout as one card with Start; the rest of the week as compact rows.
+
+## D31. Demo clips and setup photos are made by the owner
+- File names are listed in `app/assets/demos/README.md` (193 clips, ★ = placement) and `app/assets/setup/README.md` (13 photos). `app/scripts/media-index.js` runs on every app start and lists the files that exist; missing ones show a plain tile.
