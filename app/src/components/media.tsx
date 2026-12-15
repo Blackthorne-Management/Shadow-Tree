@@ -7,20 +7,21 @@ import { font, useInk, useTheme } from '../lib/theme';
 
 export const hasDemo = (skillId: string) => DEMOS[skillId] !== undefined;
 
-function Clip({ source, style }: { source: number; style?: ViewStyle }) {
+function Clip({ source }: { source: number }) {
   const player = useVideoPlayer(source, (p) => { p.loop = true; p.muted = true; p.play(); });
-  return <VideoView player={player} style={[{ width: '100%', aspectRatio: 1 }, style]} contentFit="cover" nativeControls={false} />;
+  return <VideoView player={player} style={{ width: '100%', height: '100%' }} contentFit="contain" nativeControls={false} />;
 }
 
-/** A looping, silent demo of a skill. Without a clip: a tile with the skill's name. */
-export function Demo({ skillId, name, style }: { skillId: string; name: string; style?: ViewStyle }) {
+/** A looping, silent demo of a skill in a 9:16 card (60% of the width unless told
+ * otherwise). Without a clip: a plain card of the same size with the skill's name. */
+export function Demo({ skillId, name, style, width = '60%' }: { skillId: string; name: string; style?: ViewStyle; width?: ViewStyle['width'] }) {
   const t = useTheme();
   const ink = useInk();
   const src = DEMOS[skillId];
   return (
-    <View style={[{ borderRadius: t.radius.md, overflow: 'hidden', backgroundColor: ink.panel ? t.panel2 : t.paper2 }, style]}>
+    <View style={[{ width, aspectRatio: 9 / 16, alignSelf: 'center', borderRadius: t.radius.md, overflow: 'hidden', backgroundColor: ink.panel ? t.panel2 : t.paper2 }, style]}>
       {src !== undefined ? <Clip source={src} /> : (
-        <View style={{ width: '100%', aspectRatio: 1.6, alignItems: 'center', justifyContent: 'center', padding: 16, gap: 6 }}>
+        <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center', padding: 12, gap: 6 }}>
           <Text style={{ fontFamily: font.light, fontSize: 28, color: ink.dim }}>{skillId}</Text>
           <Text style={{ fontFamily: font.regular, fontSize: 13, color: ink.dim, textAlign: 'center' }}>{name}</Text>
           <Text style={{ fontFamily: font.regular, fontSize: 11, color: ink.dim, opacity: 0.7 }}>Demo clip coming</Text>

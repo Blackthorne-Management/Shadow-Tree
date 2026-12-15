@@ -1,16 +1,19 @@
-// The skill tree as one map: drag to move, pinch (or the + and − buttons) to zoom,
-// tap a skill to open it. Lines connect each skill to what it needs: thin for
+// Atlas: every skill on one map. Drag to move, pinch (or the + and − pill) to zoom,
+// tap a skill to select it. Names appear once zoomed in; lines to other areas show
+// only for the selected skill. Lines connect each skill to what it needs: thin for
 // required, thick for "mastered first". Lines across areas are fainter. Optional
 // support links stay on each skill's page so the map doesn't turn into a web.
 import { useEffect, useMemo, useState } from 'react';
 import { Pressable, Text, View, type LayoutChangeEvent } from 'react-native';
 import { Gesture, GestureDetector } from 'react-native-gesture-handler';
-import Animated, { useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated';
+import Animated, { runOnJS, useAnimatedReaction, useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated';
 import Svg, { Circle, Line, Text as SvgText } from 'react-native-svg';
 import { DOMAINS } from '../../../engine/tree.ts';
 import type { Edge, Skill } from '../../../engine/types.ts';
 import { layoutTree } from '../lib/treeLayout';
-import { font, statusColors, useTheme } from '../lib/theme';
+import { font, useTheme } from '../lib/theme';
+import type { Status } from '../lib/treeGraph';
+import { HexNode } from './tree/Hex';
 
 const NODE = 46;
 const MIN = 0.12;
@@ -22,11 +25,11 @@ export interface TreeMapProps {
   status: (id: string) => string;
   onGoalPath: (id: string) => boolean;
   onOpen: (id: string) => void;
+  selected?: string | null;
 }
 
-export function TreeMap({ skills, edges, status, onGoalPath, onOpen }: TreeMapProps) {
+export function TreeMap({ skills, edges, status, onGoalPath, onOpen, selected }: TreeMapProps) {
   const t = useTheme();
-  const colors = statusColors(t, false);
   const lay = useMemo(() => layoutTree(skills, edges, DOMAINS), [skills, edges]);
   const visible = useMemo(() => new Set(skills.map((s) => s.id)), [skills]);
   const [box, setBox] = useState({ w: 0, h: 0 });
@@ -35,6 +38,8 @@ export function TreeMap({ skills, edges, status, onGoalPath, onOpen }: TreeMapPr
   const tx = useSharedValue(0);
   const ty = useSharedValue(0);
   const startScale = useSharedValue(1);
+  const [labels, setLabels] = useState(false);
+  useAnimatedReaction(() => scale.value > 0.55, (on, prev) => { if (on !== prev) runOnJS(setLabels)(on); });
 
   // Open zoomed in on where the member is: the skills they can train next.
   const focusPoint = useMemo(() => {
@@ -86,24 +91,24 @@ export function TreeMap({ skills, edges, status, onGoalPath, onOpen }: TreeMapPr
 
   const onLayout = (e: LayoutChangeEvent) => setBox({ w: e.nativeEvent.layout.width, h: e.nativeEvent.layout.height });
   const domainOf = useMemo(() => new Map(skills.map((s) => [s.id, s.domain])), [skills]);
-  const shown = edges.filter((e) => e.kind !== 'support' && visible.has(e.parent) && visible.has(e.child) && lay.nodes.has(e.parent) && lay.nodes.has(e.child));
+  const shown = edges.filter((e) => e.kind !== 'support' && (domainOf.get(e.parent) === domainOf.get(e.child) || e.parent === selected || e.child === selected) && visible.has(e.parent) && visible.has(e.child) && lay.nodes.has(e.parent) && lay.nodes.has(e.child));
 
   return (
-    <View style={{ flex: 1, overflow: 'hidden', backgroundColor: t.paper }} onLayout={onLayout}>
+    <View style={{ flex: 1, overflow: 'hidden', backgroundColor: t.panel }} onLayout={onLayout}>
       <GestureDetector gesture={gesture}>
         <View style={{ flex: 1 }}>
           <Animated.View style={[{ width: lay.size, height: lay.size, transformOrigin: '0 0' }, mapStyle]}>
             <Svg width={lay.size} height={lay.size} style={{ position: 'absolute' }}>
               {lay.ringRadii.map((r, i) => (
-                <Circle key={i} cx={lay.center} cy={lay.center} r={r} stroke={t.inkLine} strokeWidth={1.5} strokeDasharray="2 10" fill="none" />
+                <Circle key={i} cx={lay.center} cy={lay.center} r={r} stroke={t.panelLine} strokeWidth={1.5} strokeDasharray="2 10" fill="none" />
               ))}
               {lay.ringRadii.map((r, i) => (
-                <SvgText key={`l${i}`} x={lay.center} y={lay.center - r + 6} fill={t.inkMuted} fontSize={22} textAnchor="middle" opacity={0.6}>{`R${i}`}</SvgText>
+                <SvgText key={`l${i}`} x={lay.center} y={lay.center - r + 6} fill={t.onPanelMuted} fontSize={22} textAnchor="middle" opacity={0.6}>{`R${i}`}</SvgText>
               ))}
               {lay.areas.map((a) => {
                 const p = (r: number) => ({ x: lay.center + r * Math.sin(a.from), y: lay.center - r * Math.cos(a.from) });
                 const i = p(lay.ringRadii[0]! - 80), o = p(lay.ringRadii[5]! + 140);
-                return <Line key={a.domain} x1={i.x} y1={i.y} x2={o.x} y2={o.y} stroke={t.inkLine} strokeWidth={1.5} />;
+                return <Line key={a.domain} x1={i.x} y1={i.y} x2={o.x} y2={o.y} stroke={t.panelLine} strokeWidth={1.5} />;
               })}
               {shown.map((e) => {
                 const a = lay.nodes.get(e.parent)!, b = lay.nodes.get(e.child)!;
@@ -111,7 +116,7 @@ export function TreeMap({ skills, edges, status, onGoalPath, onOpen }: TreeMapPr
                 const across = domainOf.get(e.parent) !== domainOf.get(e.child);
                 return (
                   <Line key={`${e.parent}-${e.child}-${e.kind}`} x1={a.x} y1={a.y} x2={b.x} y2={b.y}
-                    stroke={lit ? t.ink : t.inkMuted}
+                    stroke={lit ? t.onPanel : t.onPanelMuted}
                     strokeOpacity={(lit ? 0.8 : 0.4) * (across ? 0.35 : 1)}
                     strokeWidth={e.kind === 'mastery' ? 4 : 2}
                     strokeDasharray={across ? '6 8' : undefined} />
@@ -120,36 +125,26 @@ export function TreeMap({ skills, edges, status, onGoalPath, onOpen }: TreeMapPr
             </Svg>
             {lay.areas.map((a) => (
               <Text key={a.domain} style={{ position: 'absolute', left: a.x - 150, top: a.y - 22, width: 300, textAlign: 'center',
-                fontFamily: font.medium, fontSize: 34, letterSpacing: 6, textTransform: 'uppercase', color: t.inkMuted }}>{a.name}</Text>
+                fontFamily: font.medium, fontSize: 34, letterSpacing: 6, textTransform: 'uppercase', color: t.onPanelMuted }}>{a.name}</Text>
             ))}
-            <Text style={{ position: 'absolute', left: lay.center - 160, top: lay.center - 30, width: 320, textAlign: 'center',
-              fontFamily: font.light, fontSize: 44, color: t.ink }}>Shadow Tree</Text>
             {skills.map((s) => {
               const p = lay.nodes.get(s.id);
               if (!p) return null;
-              const st = status(s.id);
-              const c = colors[st] ?? t.inkMuted;
-              const solid = st === 'passed' || st === 'claimed';
-              const goal = onGoalPath(s.id);
               return (
-                <Pressable key={s.id} onPress={() => onOpen(s.id)} hitSlop={8}
-                  style={{ position: 'absolute', left: p.x - 50, top: p.y - NODE / 2, width: 100, alignItems: 'center', opacity: st === 'locked' ? 0.5 : 1 }}>
-                  <View style={{ width: NODE, height: NODE, borderRadius: NODE / 2, alignItems: 'center', justifyContent: 'center',
-                    backgroundColor: solid ? c : t.paper, borderWidth: goal ? 4 : 2.5, borderColor: goal ? t.accent : c }}>
-                    <Text style={{ fontFamily: font.semibold, fontSize: 13, color: solid ? t.paper : c }}>{s.id}</Text>
-                  </View>
-                  <Text numberOfLines={2} style={{ marginTop: 4, fontFamily: font.regular, fontSize: 11.5, lineHeight: 14, color: t.ink, textAlign: 'center' }}>{s.name}</Text>
-                </Pressable>
+                <View key={s.id} style={{ position: 'absolute', left: p.x - 48, top: p.y - (10 + NODE * 0.577) }}>
+                  <HexNode id={s.id} name={s.name} status={status(s.id) as Status} tier={null} sex="male" size={NODE}
+                    goal={onGoalPath(s.id)} selected={s.id === selected} hideName={!labels} onPress={() => onOpen(s.id)} />
+                </View>
               );
             })}
           </Animated.View>
         </View>
       </GestureDetector>
-      <View style={{ position: 'absolute', right: 12, bottom: 110, gap: 8 }}>
+      <View style={{ position: 'absolute', right: 10, top: 10, flexDirection: 'row', gap: 2, padding: 3, borderRadius: 999, backgroundColor: t.panel2, borderWidth: 1, borderColor: t.panelLine }}>
         {([['+', () => zoomBy(1.4)], ['−', () => zoomBy(1 / 1.4)], ['◎', () => home()], ['⤢', fit]] as [string, () => void][]).map(([l, f]) => (
           <Pressable key={l} onPress={f} accessibilityLabel={{ '+': 'Zoom in', '−': 'Zoom out', '◎': 'Back to the middle', '⤢': 'Show the whole map' }[l]}
-            style={{ width: 44, height: 44, borderRadius: 22, backgroundColor: t.panel, alignItems: 'center', justifyContent: 'center' }}>
-            <Text style={{ color: t.onPanel, fontSize: 20, fontFamily: font.medium }}>{l}</Text>
+            style={{ width: 38, height: 34, borderRadius: 17, alignItems: 'center', justifyContent: 'center' }}>
+            <Text style={{ color: t.onPanel, fontSize: 17, fontFamily: font.medium }}>{l}</Text>
           </Pressable>
         ))}
       </View>

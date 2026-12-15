@@ -1,6 +1,7 @@
 // Onboarding: sex, track, mode (with photos), units, equipment, schedule, then placement
 // as picture ladders, one screen per body area, that mark skills as Claimed. Claims open training right away but earn
 // no points and don't count toward rank until a video verifies them.
+import { router } from 'expo-router';
 import { useMemo, useState, type ReactNode } from 'react';
 import { Pressable, ScrollView, Text, View } from 'react-native';
 import { areasFor, blockedBy, claimsFromPicks, effectivePicks, type Picks } from '../../../engine/ladders.ts';
@@ -68,11 +69,11 @@ function Section({ title, children }: { title: string; children: ReactNode }) {
   );
 }
 
-export default function Onboarding() {
+export default function Onboarding({ placementOnly = false }: { placementOnly?: boolean } = {}) {
   const { session, profile, refreshProfile, signOut } = useAuth();
   const { skills, edges, loading, error: catalogError } = useCatalog();
   const t = useTheme();
-  const [step, setStep] = useState<Step>('sex');
+  const [step, setStep] = useState<Step>(placementOnly ? 'place' : 'sex');
   const [sex, setSex] = useState<Sex | null>(profile?.sex ?? null);
   const [track, setTrack] = useState<Track | null>(profile?.track ?? null);
   const [mode, setMode] = useState<'hybrid' | 'calisthenics'>(profile?.mode ?? 'hybrid');
@@ -101,6 +102,13 @@ export default function Onboarding() {
   const save = async () => {
     if (!session) return;
     setBusy(true); setError(null);
+    if (placementOnly) {
+      const { error: e } = await supabase.rpc('complete_placement', { p_claims: claims });
+      setBusy(false);
+      if (e) { setError(explain(e)); return; }
+      router.replace('/');
+      return;
+    }
     try {
       const hasBarbell = gear.includes('barbell');
       const equipment: Partial<Equipment> & { preset: string } = {
@@ -183,7 +191,7 @@ export default function Onboarding() {
         {raised ? <P dim small>At least {name(line.skills[effective]!)}, from your other answers.</P> : null}
         {focusHere ? (
           <View style={{ gap: 6 }}>
-            <Demo skillId={focusHere} name={name(focusHere)} />
+            <Demo skillId={focusHere} name={name(focusHere)} width="50%" />
             <P small><Text style={{ fontFamily: font.medium }}>{name(focusHere)}</Text> · pass: {byId.get(focusHere)?.pass}</P>
             {blocked.get(focusHere) ? <P dim small>Needs {name(blocked.get(focusHere)!)} first, going by your answers.</P> : null}
           </View>
@@ -296,7 +304,7 @@ export default function Onboarding() {
           </View>
           {area.ladder.map(ladder)}
           <Nav
-            back={() => (areaIdx === 0 ? go('schedule') : (setAreaIdx(areaIdx - 1), setFocus(null)))}
+            back={() => (areaIdx === 0 ? (placementOnly ? router.back() : go('schedule')) : (setAreaIdx(areaIdx - 1), setFocus(null)))}
             next={() => {
               setPicks((p) => { const n = { ...p }; for (const l of area.ladder) if (n[l.id] === undefined) n[l.id] = -1; return n; });
               setFocus(null);
@@ -316,7 +324,7 @@ export default function Onboarding() {
           <Button title="Redo placement" kind="ghost" onPress={() => { setPicks({}); setAreaIdx(0); go('place'); }} />
         </>
       )}
-      <Button title="Sign out" kind="ghost" onPress={signOut} />
+      {placementOnly ? null : <Button title="Sign out" kind="ghost" onPress={signOut} />}
     </Screen>
   );
 }

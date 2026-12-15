@@ -34,6 +34,7 @@ function Gate() {
       <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
       <Stack.Screen name="sign-in" options={{ headerShown: false }} />
       <Stack.Screen name="onboarding" options={{ headerShown: false }} />
+      <Stack.Screen name="placement" options={{ title: 'Find your starting point' }} />
       <Stack.Screen name="skill/[id]" options={{ title: 'Skill' }} />
       <Stack.Screen name="film/[id]" options={{ title: 'Film your video' }} />
       <Stack.Screen name="session/[id]" options={{ title: 'Workout' }} />

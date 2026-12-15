@@ -17,7 +17,7 @@ step-by-step workout. **★ = used in placement: make these first.**
 **How to make them**
 - One clip per skill, named exactly as below (lowercase, \`.mp4\`), saved in this folder.
 - 2–4 seconds: one clean rep or a short steady hold (not the full pass standard), so it loops smoothly.
-- Square (1:1), plain background, whole body in frame, from the camera angle listed.
+- Vertical (9:16), plain background, whole body in frame, from the camera angle listed.
 - Keep each under about 1.5 MB (720 px is plenty). They ship inside the app.
 - Check the form before saving: arms locked where the standard says locked, full range, no extra limbs.
 - Engine (cardio) skills are times and distances, so they need no clip.

@@ -1,65 +1,46 @@
-// The skill tree: one map of every skill, rings from the middle outward, lines to
-// what each skill needs. Drag, pinch or use the buttons; tap a skill to open it.
-// Calisthenics-only mode hides barbell skills (the database leaves them out).
-import { router } from 'expo-router';
+// The Tree tab: Focus view by default (one skill, what it needs, what it opens),
+// Domains (one area growing upward) and Atlas (everything on one map).
 import { useMemo } from 'react';
-import { Text, View } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
 import { goalPath, heldTiers } from '../../../../engine/tree.ts';
-import { TreeMap } from '../../components/TreeMap';
-import { ErrorBox, Eyebrow, Loading, Row } from '../../components/ui';
+import { TreeScreenView } from '../../components/tree/TreeScreenView';
+import type { TreeModel } from '../../components/tree/types';
+import { ErrorBox, Loading, Screen } from '../../components/ui';
 import { useAuth } from '../../lib/auth';
 import { useCatalog } from '../../lib/catalog';
 import { loadTree, useLoad } from '../../lib/hooks';
-import { font, statusColors, useTheme } from '../../lib/theme';
-
-const STATUS_LABEL: Record<string, string> = { passed: 'Passed', claimed: 'Claimed', available: 'Open', dimmed: 'Rusty', locked: 'Locked' };
+import { supabase } from '../../lib/supabase';
+import { formatBest, type Status } from '../../lib/treeGraph';
 
 export default function TreeScreen() {
   const { profile } = useAuth();
-  const { skills, edges } = useCatalog();
-  const { data, error, loading } = useLoad(loadTree);
-  const t = useTheme();
-  const colors = statusColors(t, false);
+  const { skills, edges, byId, ranks } = useCatalog();
+  const tree = useLoad(loadTree);
+  const rank = useLoad(async () => {
+    const { data } = await supabase.rpc('my_overview');
+    return (data as { rank?: number } | null)?.rank ?? 0;
+  });
 
-  const stateOf = useMemo(() => new Map(data?.states.map((s) => [s.skill_id, s.status as string])), [data]);
-  const shown = useMemo(() => skills.filter((s) => !data || stateOf.has(s.id)), [skills, data, stateOf]);
-  const goalSet = useMemo(() => {
-    const s = new Set<string>();
-    if (!data) return s;
-    const tiers = heldTiers(data.states);
-    for (const g of profile?.goal_skills ?? []) goalPath(g, edges, tiers).path.forEach((x) => s.add(x));
-    return s;
-  }, [data, edges, profile?.goal_skills]);
-  const passed = data?.states.filter((x) => x.status === 'passed' || x.status === 'dimmed').length ?? 0;
+  const model = useMemo<TreeModel | null>(() => {
+    if (!tree.data) return null;
+    const st = new Map(tree.data.states.map((s) => [s.skill_id, s]));
+    const tiers = heldTiers(tree.data.states);
+    const goalSet = new Set<string>();
+    for (const g of profile?.goal_skills ?? []) goalPath(g, edges, tiers).path.forEach((x) => goalSet.add(x));
+    return {
+      skills, edges, byId, sex: profile?.sex ?? 'male',
+      status: (id) => (st.get(id)?.status as Status | undefined) ?? 'hidden',
+      tier: (id) => st.get(id)?.tier ?? null,
+      best: (id) => formatBest(byId.get(id)?.metric ?? 'reps', tree.data!.rows.get(id)?.best_value),
+      goal: (id) => goalSet.has(id),
+      newMember: !tree.data.states.some((s) => ['passed', 'claimed', 'dimmed'].includes(s.status)),
+    };
+  }, [tree.data, skills, edges, byId, profile]);
 
+  if (!model) return <Screen>{tree.error ? <ErrorBox message={tree.error} /> : <Loading />}</Screen>;
+  const female = profile?.sex === 'female';
+  const r = ranks.find((x) => x.rank === rank.data);
   return (
-    <SafeAreaView edges={['top', 'left', 'right']} style={{ flex: 1, backgroundColor: t.paper }}>
-      <View style={{ paddingHorizontal: 16, paddingTop: 8, paddingBottom: 10, gap: 8, borderBottomWidth: 1, borderBottomColor: t.inkLine }}>
-        <Row style={{ justifyContent: 'space-between', alignItems: 'flex-end' }}>
-          <Text style={{ fontFamily: font.regular, fontSize: 28, letterSpacing: -0.6, color: t.ink }}>Tree</Text>
-          <Eyebrow>{passed} passed · {shown.length} skills</Eyebrow>
-        </Row>
-        <Row wrap gap={3}>
-          {Object.entries(STATUS_LABEL).map(([k, v]) => (
-            <Row key={k} gap={1}>
-              <View style={{ width: 9, height: 9, borderRadius: 5, backgroundColor: colors[k] }} />
-              <Text style={{ fontFamily: font.regular, fontSize: 12, color: t.inkMuted }}>{v}</Text>
-            </Row>
-          ))}
-          <Row gap={1}>
-            <View style={{ width: 9, height: 9, borderRadius: 5, borderWidth: 2, borderColor: t.accent }} />
-            <Text style={{ fontFamily: font.regular, fontSize: 12, color: t.inkMuted }}>Goal path</Text>
-          </Row>
-        </Row>
-        <ErrorBox message={error} />
-      </View>
-      {loading && !data ? <Loading /> : (
-        <View style={{ flex: 1, paddingBottom: 0 }}>
-          <TreeMap skills={shown} edges={edges} status={(id) => stateOf.get(id) ?? 'locked'}
-            onGoalPath={(id) => goalSet.has(id)} onOpen={(id) => router.push(`/skill/${id}`)} />
-        </View>
-      )}
-    </SafeAreaView>
+    <TreeScreenView m={model} goals={profile?.goal_skills ?? []} tiers={heldTiers(tree.data!.states)}
+      rank={{ n: rank.data ?? 0, name: r ? (female ? r.name_female : r.name_male) : '', kanji: r ? (female ? r.kanji_female : r.kanji_male) : '' }} />
   );
 }

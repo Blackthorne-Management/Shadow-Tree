@@ -59,3 +59,11 @@ Rael asked for an overnight build of Phases 3 onward with no stops: where the sp
 
 ## D31. Demo clips and setup photos are made by the owner
 - File names are listed in `app/assets/demos/README.md` (193 clips, ★ = placement) and `app/assets/setup/README.md` (13 photos). `app/scripts/media-index.js` runs on every app start and lists the files that exist; missing ones show a plain tile.
+
+## D32. Tree screen redesign (Focus, Domains, Atlas)
+- Focus (default): centers on the member's start skill (goal path first, else the highest-ring skill they can train next), showing 1 step back and 1–2 forward, same area only. Tap re-centers with an animation; back arrow and a short trail.
+- Domains: one area at a time, growing upward by ring. Other-area needs show as amber chips that jump to that skill.
+- Atlas: the full radial map, names only when zoomed in, other-area lines only for the selected skill.
+- Hexagon nodes; the tree canvas stays dark in every theme. Passed skills show placeholder emblems (seedling/sapling/tree for men, bud/blossom/bloom for women) until real emblem art exists (open spec decision).
+- No placement → "Find your starting point" screen, then placement, then Focus with a "Start here" tag.
+- Skill page: demo is a 9:16 card at about 42% width beside the standards so the record button stays above the fold. Clips should be vertical.

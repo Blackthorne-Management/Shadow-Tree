@@ -111,7 +111,7 @@ export default function Train() {
                   <Card key={`${ps.day}-${ps.type}`}>
                     <Eyebrow>Today · {ps.minutes} min</Eyebrow>
                     <Text style={{ fontFamily: font.light, fontSize: 30, letterSpacing: -0.8, color: t.onPanel }}>{ps.label}</Text>
-                    {ps.items[0] ? <Demo skillId={ps.items[0].skillId} name={ps.items[0].name} /> : null}
+                    {ps.items[0] ? <Demo skillId={ps.items[0].skillId} name={ps.items[0].name} width="42%" /> : null}
                     {ps.items.map((it, i) => (
                       <Row key={i} style={{ justifyContent: 'space-between' }}>
                         <Text style={{ fontFamily: font.regular, fontSize: 14, color: t.onPanel, flexShrink: 1 }}>{i + 1}. {it.name}{it.onGoalPath ? ' ★' : ''}</Text>
