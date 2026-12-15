@@ -2,7 +2,7 @@
 // top and an accent line over the active tab; on light themes the floating ink pill.
 import { Tabs } from 'expo-router/js-tabs';
 import { Pressable, Text, View } from 'react-native';
-import { font, useTheme } from '../../lib/theme';
+import { font, skyTheme, useTheme } from '../../lib/theme';
 
 interface BarProps {
   state: { index: number; routes: { key: string; name: string }[] };
@@ -12,7 +12,9 @@ interface BarProps {
 }
 
 function ShadowTabBar({ state, descriptors, navigateToTab, insets }: BarProps) {
-  const t = useTheme();
+  const base = useTheme();
+  // On the Tree tab the bar joins the night sky.
+  const t = state.routes[state.index]?.name === 'index' ? skyTheme(base) : base;
   const light = t.mode === 'light';
   const label = (key: string, name: string) => (descriptors[key]?.options.title ?? name).toUpperCase();
   if (light) {

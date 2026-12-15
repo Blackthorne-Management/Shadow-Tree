@@ -1,61 +1,92 @@
-// Lines between skills: thin = required, double = mastered first, glow = lit path
-// (the prerequisite is already yours). A chevron halfway shows the direction.
+// Constellation lines between stars: about 1px of soft white. Lit (brighter) once the
+// earlier star is yours; goal-path lines glow in the accent; "mastered first" is a
+// double line; a small chevron halfway shows the direction. Support links appear only
+// for the selected star, dotted. Lines in `draw` are drawn out over ~400 ms.
+import { memo, useEffect } from 'react';
+import Animated, { useAnimatedProps, useReducedMotion, useSharedValue, withDelay, withTiming } from 'react-native-reanimated';
 import Svg, { G, Line, Path } from 'react-native-svg';
-import { useTheme } from '../../lib/theme';
-import { edgePaths } from './Hex';
+import { SKY, useTheme } from '../../lib/theme';
+import { edgePaths } from './Star';
 
-export function Edges({ width, height, edges, pos, lit, reach = { up: 30, down: 64 } }: {
+const ALine = Animated.createAnimatedComponent(Line);
+
+export interface EdgeIn { parent: string; child: string; mastery: boolean; support?: boolean }
+type P = { x: number; y: number };
+
+function Seg({ a, b, color, opacity, width, dash, draw, delay }: { a: P; b: P; color: string; opacity: number; width: number; dash?: string; draw?: number; delay?: number }) {
+  const reduce = useReducedMotion();
+  const len = Math.hypot(b.x - a.x, b.y - a.y);
+  const v = useSharedValue(draw && !reduce ? 0 : 1);
+  useEffect(() => {
+    if (!draw || reduce) { v.value = 1; return; }
+    v.value = 0;
+    v.value = withDelay(delay ?? 0, withTiming(1, { duration: 400 }));
+  }, [draw, reduce]);
+  const props = useAnimatedProps(() => ({ strokeDashoffset: len * (1 - v.value) }));
+  if (!draw || dash) return <Line x1={a.x} y1={a.y} x2={b.x} y2={b.y} stroke={color} strokeOpacity={opacity} strokeWidth={width} strokeDasharray={dash} strokeLinecap="round" />;
+  return <ALine x1={a.x} y1={a.y} x2={b.x} y2={b.y} stroke={color} strokeOpacity={opacity} strokeWidth={width} strokeDasharray={`${len} ${len}`} animatedProps={props} strokeLinecap="round" />;
+}
+
+export const Edges = memo(function Edges({ width, height, edges, pos, lit, goal, reach = { up: 14, down: 40 }, drawFrom, drawKey, drawDelay = 0 }: {
   width: number; height: number;
-  edges: { parent: string; child: string; mastery: boolean }[];
-  pos: (id: string) => { x: number; y: number } | undefined;
+  edges: EdgeIn[];
+  pos: (id: string) => P | undefined;
   lit: (parent: string) => boolean;
-  /** How far the line stops short of a skill's center: above it (the hexagon) and below it (hexagon + name). */
+  goal?: (parent: string, child: string) => boolean;
+  /** How far a line stops short of a star's center: above it, and below it (star + name). */
   reach?: { up: number; down: number };
+  /** Lines leaving this star are drawn out; drawKey restarts the drawing. */
+  drawFrom?: string | null; drawKey?: number; drawDelay?: number;
 }) {
   const t = useTheme();
   return (
     <Svg width={width} height={height} style={{ position: 'absolute', left: 0, top: 0 }} pointerEvents="none">
-      {edges.map((e) => {
+      {edges.map((e, i) => {
         const pa = pos(e.parent), pb = pos(e.child);
         if (!pa || !pb) return null;
-        // Lines run from the top of the prerequisite to just under the name of the skill above it.
-        const up = pb.y < pa.y;
-        const a = { x: pa.x, y: pa.y + (up ? -reach.up : reach.down) };
-        const b = { x: pb.x, y: pb.y + (up ? reach.down : -reach.up) };
+        const key = `${e.parent}-${e.child}-${drawKey ?? 0}`;
         const on = lit(e.parent);
+        const g = goal?.(e.parent, e.child) ?? false;
+        const color = g ? t.accent : SKY.link;
+        const op = g ? 0.95 : e.support ? 0.5 : on ? 0.85 : 0.38;
+        const w = on || g ? 1.3 : 1;
+        const draw = drawFrom && e.parent === drawFrom ? 1 : 0;
         if (Math.abs(pa.y - pb.y) < 12) {
-          // Same row: an arc over the top so the line doesn't run through the skills between.
-          const lift = Math.min(70, 24 + Math.abs(b.x - a.x) * 0.25);
-          const cx = (pa.x + pb.x) / 2, cy = pa.y - reach.up - lift * 2;
-          const mid = { x: cx, y: pa.y - reach.up - lift };
+          // Same row: a shallow arc over the top so it doesn't run through the stars between.
+          const lift = Math.min(60, 20 + Math.abs(pb.x - pa.x) * 0.22);
+          const ay = pa.y - reach.up, by = pb.y - reach.up;
+          const cx = (pa.x + pb.x) / 2, cy = Math.min(ay, by) - lift * 2;
+          const mid = { x: cx, y: Math.min(ay, by) - lift };
           const dir = pb.x > pa.x ? 1 : -1;
-          const chev = `M${mid.x - dir * 5} ${mid.y - 6} L${mid.x + dir * 3} ${mid.y} L${mid.x - dir * 5} ${mid.y + 6}`;
-          const d = `M${pa.x} ${pa.y - reach.up} Q${cx} ${cy} ${pb.x} ${pb.y - reach.up}`;
-          const color = on ? t.onPanel : t.onPanelMuted;
+          const chev = `M${mid.x - dir * 3.5} ${mid.y - 4} L${mid.x + dir * 2.5} ${mid.y} L${mid.x - dir * 3.5} ${mid.y + 4}`;
+          const d = `M${pa.x} ${ay} Q${cx} ${cy} ${pb.x} ${by}`;
           return (
-            <G key={`${e.parent}-${e.child}`}>
-              {on ? <Path d={d} stroke={t.onPanel} strokeOpacity={0.16} strokeWidth={8} fill="none" /> : null}
-              <Path d={d} stroke={color} strokeOpacity={on ? 0.9 : 0.5} strokeWidth={e.mastery ? 3.2 : 1.6} fill="none" />
-              <Path d={chev} stroke={color} strokeOpacity={on ? 0.9 : 0.5} strokeWidth={2} fill="none" strokeLinecap="round" strokeLinejoin="round" />
+            <G key={key}>
+              {g ? <Path d={d} stroke={t.accent} strokeOpacity={0.2} strokeWidth={6} fill="none" /> : null}
+              <Path d={d} stroke={color} strokeOpacity={op} strokeWidth={e.mastery ? 2.4 : w} fill="none" strokeDasharray={e.support ? '1 5' : undefined} strokeLinecap="round" />
+              {!e.support ? <Path d={chev} stroke={color} strokeOpacity={op} strokeWidth={1.3} fill="none" strokeLinecap="round" strokeLinejoin="round" /> : null}
             </G>
           );
         }
+        const up = pb.y < pa.y;
+        const a = { x: pa.x, y: pa.y + (up ? -reach.up : reach.down) };
+        const b = { x: pb.x, y: pb.y + (up ? reach.down : -reach.up) };
         const { chevron, nx, ny } = edgePaths(a, b);
-        const color = on ? t.onPanel : t.onPanelMuted;
-        const op = on ? 0.95 : 0.55;
+        const dash = e.support ? '1 5' : undefined;
         return (
-          <G key={`${e.parent}-${e.child}`}>
-            {on ? <Line x1={a.x} y1={a.y} x2={b.x} y2={b.y} stroke={t.onPanel} strokeOpacity={0.16} strokeWidth={9} strokeLinecap="round" /> : null}
+          <G key={key}>
+            {g ? <Line x1={a.x} y1={a.y} x2={b.x} y2={b.y} stroke={t.accent} strokeOpacity={0.2} strokeWidth={6} strokeLinecap="round" /> : null}
+            {on && !g ? <Line x1={a.x} y1={a.y} x2={b.x} y2={b.y} stroke={SKY.link} strokeOpacity={0.08} strokeWidth={5} strokeLinecap="round" /> : null}
             {e.mastery ? (
               <>
-                <Line x1={a.x + nx * 2.5} y1={a.y + ny * 2.5} x2={b.x + nx * 2.5} y2={b.y + ny * 2.5} stroke={color} strokeOpacity={op} strokeWidth={1.6} />
-                <Line x1={a.x - nx * 2.5} y1={a.y - ny * 2.5} x2={b.x - nx * 2.5} y2={b.y - ny * 2.5} stroke={color} strokeOpacity={op} strokeWidth={1.6} />
+                <Seg a={{ x: a.x + nx * 1.8, y: a.y + ny * 1.8 }} b={{ x: b.x + nx * 1.8, y: b.y + ny * 1.8 }} color={color} opacity={op} width={w} draw={draw} delay={drawDelay + i * 30} />
+                <Seg a={{ x: a.x - nx * 1.8, y: a.y - ny * 1.8 }} b={{ x: b.x - nx * 1.8, y: b.y - ny * 1.8 }} color={color} opacity={op} width={w} draw={draw} delay={drawDelay + i * 30} />
               </>
-            ) : <Line x1={a.x} y1={a.y} x2={b.x} y2={b.y} stroke={color} strokeOpacity={op} strokeWidth={1.6} />}
-            <Path d={chevron} stroke={color} strokeOpacity={op} strokeWidth={2} fill="none" strokeLinecap="round" strokeLinejoin="round" />
+            ) : <Seg a={a} b={b} color={color} opacity={op} width={w} dash={dash} draw={draw} delay={drawDelay + i * 30} />}
+            {!e.support ? <Path d={chevron} stroke={color} strokeOpacity={op} strokeWidth={1.3} fill="none" strokeLinecap="round" strokeLinejoin="round" /> : null}
           </G>
         );
       })}
     </Svg>
   );
-}
+});

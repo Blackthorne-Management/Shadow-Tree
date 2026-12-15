@@ -1,19 +1,20 @@
-// Atlas: every skill on one map. Drag to move, pinch (or the + and − pill) to zoom,
-// tap a skill to select it. Names appear once zoomed in; lines to other areas show
-// only for the selected skill. Lines connect each skill to what it needs: thin for
-// required, thick for "mastered first". Lines across areas are fainter. Optional
-// support links stay on each skill's page so the map doesn't turn into a web.
+// Seiza (星座, constellation): the whole sky. Each of the 11 areas is a constellation,
+// rings are faint altitude circles (R0 in the middle). Drag to move, pinch (or the pill)
+// to zoom, tap a star to select it. Names appear once zoomed in. Lines never cross
+// between areas (those needs are chips on the skill); support links show, dotted, only
+// for the selected star.
 import { useEffect, useMemo, useState } from 'react';
 import { Pressable, Text, View, type LayoutChangeEvent } from 'react-native';
 import { Gesture, GestureDetector } from 'react-native-gesture-handler';
-import Animated, { runOnJS, useAnimatedReaction, useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated';
-import Svg, { Circle, Line, Text as SvgText } from 'react-native-svg';
+import Animated, { type SharedValue, runOnJS, useAnimatedReaction, useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated';
+import Svg, { Circle, Text as SvgText } from 'react-native-svg';
 import { DOMAINS } from '../../../engine/tree.ts';
 import type { Edge, Skill } from '../../../engine/types.ts';
 import { layoutTree } from '../lib/treeLayout';
-import { font, useTheme } from '../lib/theme';
+import { SKY, font } from '../lib/theme';
 import type { Status } from '../lib/treeGraph';
-import { HexNode } from './tree/Hex';
+import { Edges, type EdgeIn } from './tree/Edges';
+import { BOX, NODE_W, StarNode } from './tree/Star';
 
 const NODE = 46;
 const MIN = 0.12;
@@ -26,10 +27,23 @@ export interface TreeMapProps {
   onGoalPath: (id: string) => boolean;
   onOpen: (id: string) => void;
   selected?: string | null;
+  sex?: 'male' | 'female';
+  tier?: (id: string) => number | null;
+  /** Shown over the sky when the member has no stars yet. */
+  empty?: boolean;
 }
 
-export function TreeMap({ skills, edges, status, onGoalPath, onOpen, selected }: TreeMapProps) {
-  const t = useTheme();
+/** A constellation's name, drawn at screen size (small spaced caps) so it reads at any zoom. */
+function AreaLabel({ name, x, y, tx, ty, scale, near }: { name: string; x: number; y: number; tx: SharedValue<number>; ty: SharedValue<number>; scale: SharedValue<number>; near: boolean }) {
+  const st = useAnimatedStyle(() => ({ transform: [{ translateX: tx.value + x * scale.value - 90 }, { translateY: ty.value + y * scale.value - 8 }] }));
+  return (
+    <Animated.View pointerEvents="none" style={[{ position: 'absolute', left: 0, top: 0, width: 180, alignItems: 'center' }, st]}>
+      <Text style={{ fontFamily: font.medium, fontSize: 9.5, letterSpacing: 2.6, textTransform: 'uppercase', color: SKY.text, opacity: near ? 0.8 : 0.45, textAlign: 'center' }}>{name}</Text>
+    </Animated.View>
+  );
+}
+
+export function TreeMap({ skills, edges, status, onGoalPath, onOpen, selected, sex = 'male', tier, empty }: TreeMapProps) {
   const lay = useMemo(() => layoutTree(skills, edges, DOMAINS), [skills, edges]);
   const visible = useMemo(() => new Set(skills.map((s) => s.id)), [skills]);
   const [box, setBox] = useState({ w: 0, h: 0 });
@@ -69,7 +83,7 @@ export function TreeMap({ skills, edges, status, onGoalPath, onOpen, selected }:
     ty.value = withTiming(cy - (s / scale.value) * (cy - ty.value));
     scale.value = withTiming(s);
   };
-  useEffect(() => { if (box.w) home(); }, [box.w, box.h, lay.size]);
+  useEffect(() => { if (box.w) fit(); }, [box.w, box.h, lay.size]);
 
   const pan = Gesture.Pan().minDistance(4).onChange((e) => {
     tx.value += e.changeX;
@@ -91,60 +105,56 @@ export function TreeMap({ skills, edges, status, onGoalPath, onOpen, selected }:
 
   const onLayout = (e: LayoutChangeEvent) => setBox({ w: e.nativeEvent.layout.width, h: e.nativeEvent.layout.height });
   const domainOf = useMemo(() => new Map(skills.map((s) => [s.id, s.domain])), [skills]);
-  const shown = edges.filter((e) => e.kind !== 'support' && (domainOf.get(e.parent) === domainOf.get(e.child) || e.parent === selected || e.child === selected) && visible.has(e.parent) && visible.has(e.child) && lay.nodes.has(e.parent) && lay.nodes.has(e.child));
+  const shown: EdgeIn[] = useMemo(() => edges.filter((e) => domainOf.get(e.parent) === domainOf.get(e.child) && visible.has(e.parent) && visible.has(e.child)
+      && (e.kind !== 'support' || e.parent === selected || e.child === selected))
+    .map((e) => ({ parent: e.parent, child: e.child, mastery: e.kind === 'mastery', support: e.kind === 'support' })), [edges, domainOf, visible, selected]);
+  const lit = (p: string) => ['passed', 'claimed', 'dimmed'].includes(status(p));
 
   return (
-    <View style={{ flex: 1, overflow: 'hidden', backgroundColor: t.panel }} onLayout={onLayout}>
+    <View style={{ flex: 1, overflow: 'hidden' }} onLayout={onLayout}>
       <GestureDetector gesture={gesture}>
         <View style={{ flex: 1 }}>
           <Animated.View style={[{ width: lay.size, height: lay.size, transformOrigin: '0 0' }, mapStyle]}>
             <Svg width={lay.size} height={lay.size} style={{ position: 'absolute' }}>
               {lay.ringRadii.map((r, i) => (
-                <Circle key={i} cx={lay.center} cy={lay.center} r={r} stroke={t.panelLine} strokeWidth={1.5} strokeDasharray="2 10" fill="none" />
+                <Circle key={i} cx={lay.center} cy={lay.center} r={r - 60} stroke={SKY.link} strokeOpacity={0.1} strokeWidth={1.5} fill="none" />
               ))}
               {lay.ringRadii.map((r, i) => (
-                <SvgText key={`l${i}`} x={lay.center} y={lay.center - r + 6} fill={t.onPanelMuted} fontSize={22} textAnchor="middle" opacity={0.6}>{`R${i}`}</SvgText>
+                <SvgText key={`l${i}`} x={lay.center + 8} y={lay.center - r + 54} fill={SKY.dim} fontSize={18} letterSpacing={3} opacity={0.7}>{`R${i}`}</SvgText>
               ))}
-              {lay.areas.map((a) => {
-                const p = (r: number) => ({ x: lay.center + r * Math.sin(a.from), y: lay.center - r * Math.cos(a.from) });
-                const i = p(lay.ringRadii[0]! - 80), o = p(lay.ringRadii[5]! + 140);
-                return <Line key={a.domain} x1={i.x} y1={i.y} x2={o.x} y2={o.y} stroke={t.panelLine} strokeWidth={1.5} />;
-              })}
-              {shown.map((e) => {
-                const a = lay.nodes.get(e.parent)!, b = lay.nodes.get(e.child)!;
-                const lit = status(e.parent) === 'passed' || status(e.parent) === 'claimed';
-                const across = domainOf.get(e.parent) !== domainOf.get(e.child);
-                return (
-                  <Line key={`${e.parent}-${e.child}-${e.kind}`} x1={a.x} y1={a.y} x2={b.x} y2={b.y}
-                    stroke={lit ? t.onPanel : t.onPanelMuted}
-                    strokeOpacity={(lit ? 0.8 : 0.4) * (across ? 0.35 : 1)}
-                    strokeWidth={e.kind === 'mastery' ? 4 : 2}
-                    strokeDasharray={across ? '6 8' : undefined} />
-                );
-              })}
             </Svg>
-            {lay.areas.map((a) => (
-              <Text key={a.domain} style={{ position: 'absolute', left: a.x - 150, top: a.y - 22, width: 300, textAlign: 'center',
-                fontFamily: font.medium, fontSize: 34, letterSpacing: 6, textTransform: 'uppercase', color: t.onPanelMuted }}>{a.name}</Text>
-            ))}
+            <Edges width={lay.size} height={lay.size} edges={shown} pos={(id) => lay.nodes.get(id)} lit={lit}
+              goal={(a, b) => onGoalPath(a) && onGoalPath(b)} reach={{ up: 10, down: 10 }} drawFrom={selected} drawKey={0} />
             {skills.map((s) => {
               const p = lay.nodes.get(s.id);
               if (!p) return null;
               return (
-                <View key={s.id} style={{ position: 'absolute', left: p.x - 48, top: p.y - (10 + NODE * 0.577) }}>
-                  <HexNode id={s.id} name={s.name} status={status(s.id) as Status} tier={null} sex="male" size={NODE}
-                    goal={onGoalPath(s.id)} selected={s.id === selected} hideName={!labels} onPress={() => onOpen(s.id)} />
+                <View key={s.id} style={{ position: 'absolute', left: p.x - NODE_W / 2, top: p.y - BOX / 2 }}>
+                  <StarNode id={s.id} name={s.name} ring={s.ring} status={status(s.id) as Status} tier={tier?.(s.id) ?? null} sex={sex}
+                    goal={onGoalPath(s.id)} selected={s.id === selected} showName={labels || s.id === selected} onPress={() => onOpen(s.id)} />
                 </View>
               );
             })}
           </Animated.View>
         </View>
       </GestureDetector>
-      <View style={{ position: 'absolute', right: 10, top: 10, flexDirection: 'row', gap: 2, padding: 3, borderRadius: 999, backgroundColor: t.panel2, borderWidth: 1, borderColor: t.panelLine }}>
+      {lay.areas.map((a) => <AreaLabel key={a.domain} name={a.name} x={a.x} y={a.y} tx={tx} ty={ty} scale={scale} near={labels} />)}
+      <View pointerEvents="none" style={{ position: 'absolute', left: 14, top: 14 }}>
+        <Text style={{ fontFamily: font.regular, fontSize: 15, color: SKY.text, opacity: 0.85 }}>星座</Text>
+        <Text style={{ fontFamily: font.medium, fontSize: 9.5, letterSpacing: 2.4, color: SKY.dim }}>SEIZA</Text>
+      </View>
+      {empty ? (
+        <View pointerEvents="none" style={{ position: 'absolute', left: 24, right: 24, bottom: 18, alignItems: 'center' }}>
+          <Text style={{ fontFamily: font.regular, fontSize: 14, lineHeight: 20, color: SKY.text, textAlign: 'center', opacity: 0.9 }}>
+            Every skill is a star. Your rank is the tree that grows beneath them.
+          </Text>
+        </View>
+      ) : null}
+      <View style={{ position: 'absolute', right: 10, top: 10, flexDirection: 'row', gap: 2, padding: 3, borderRadius: 999, backgroundColor: SKY.pill, borderWidth: 1, borderColor: SKY.pillLine }}>
         {([['+', () => zoomBy(1.4)], ['−', () => zoomBy(1 / 1.4)], ['◎', () => home()], ['⤢', fit]] as [string, () => void][]).map(([l, f]) => (
           <Pressable key={l} onPress={f} accessibilityLabel={{ '+': 'Zoom in', '−': 'Zoom out', '◎': 'Back to the middle', '⤢': 'Show the whole map' }[l]}
             style={{ width: 38, height: 34, borderRadius: 17, alignItems: 'center', justifyContent: 'center' }}>
-            <Text style={{ color: t.onPanel, fontSize: 17, fontFamily: font.medium }}>{l}</Text>
+            <Text style={{ color: SKY.text, fontSize: 17, fontFamily: font.medium }}>{l}</Text>
           </Pressable>
         ))}
       </View>

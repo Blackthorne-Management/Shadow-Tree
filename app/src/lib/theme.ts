@@ -112,3 +112,39 @@ export function statusColors(t: Theme, onPanel = true): Record<string, string> {
     locked: t.stone,
   };
 }
+
+// ── The night sky ────────────────────────────────────────────────────────────
+// The tree (header, views, tab bar on the Tree tab, skill page) is a star map in every
+// theme: a deep navy sky with the member's accent kept (lifted if it's too dark to
+// read on navy). Text colours here pass WCAG AA on the sky.
+const lum = (hex: string) => {
+  const n = parseInt(hex.slice(1), 16);
+  const c = [n >> 16, (n >> 8) & 255, n & 255].map((v) => { const s = v / 255; return s <= 0.03928 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4; });
+  return 0.2126 * c[0]! + 0.7152 * c[1]! + 0.0722 * c[2]!;
+};
+export const contrast = (a: string, b: string) => { const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p); return (x! + 0.05) / (y! + 0.05); };
+const mixWhite = (hex: string, k: number) => {
+  const n = parseInt(hex.slice(1), 16);
+  return '#' + [n >> 16, (n >> 8) & 255, n & 255].map((v) => Math.round(v + (255 - v) * k).toString(16).padStart(2, '0')).join('');
+};
+
+export const SKY = {
+  bg: '#060a18', bg2: '#0b1124', card: '#0e1530', line: 'rgba(220, 228, 255, 0.14)',
+  text: '#eef0f8', dim: '#9aa1bd', star: '#f4f6ff', starDim: '#7b82a3',
+  link: '#e8ecff', pill: 'rgba(9, 13, 30, 0.9)', pillLine: 'rgba(220, 228, 255, 0.2)',
+};
+
+export function skyTheme(base: Theme): Theme {
+  let accent = base.accent.length === 7 ? base.accent : '#c3342b';
+  for (let k = 0.15; contrast(accent, SKY.bg) < 3.2 && k < 0.9; k += 0.1) accent = mixWhite(base.accent, k);
+  return {
+    ...base,
+    mode: 'dark',
+    outer: '#03050d', paper: SKY.bg, paper2: SKY.card, field: SKY.bg2,
+    ink: SKY.text, inkMuted: SKY.dim, inkLine: SKY.line,
+    panel: SKY.bg2, panel2: SKY.card, panelLine: SKY.line,
+    onPanel: SKY.text, onPanelMuted: SKY.dim,
+    accent, accentInk: contrast('#ffffff', accent) >= contrast('#0a0d1c', accent) ? '#ffffff' : '#0a0d1c',
+    jade: '#8fd0a6', amber: '#e8b354', gold: '#f0c75e', stone: '#6a7090', coral: '#ff7468',
+  };
+}

@@ -11,7 +11,8 @@ import { useAuth } from '../../lib/auth';
 import { useCatalog } from '../../lib/catalog';
 import { loadTree, TIER, useLoad } from '../../lib/hooks';
 import { explain, supabase } from '../../lib/supabase';
-import { font, statusColors, useTheme } from '../../lib/theme';
+import { SKY, font, statusColors, useTheme } from '../../lib/theme';
+import { SkyProvider } from '../../components/sky/Sky';
 import { formatBest } from '../../lib/treeGraph';
 
 const CAMERA: Record<string, string> = { side: 'Side view', front: 'Front view', front_or_side: 'Front or side view', none: 'No camera rule' };
@@ -22,7 +23,12 @@ const REASON: Record<string, string> = {
 
 interface Attempt { id: string; status: string; route: string; target_tier: number; tier_awarded: number | null; reason_code: string | null; created_at: string; appealed_at: string | null }
 
+// The skill page is part of the tree, so it sits on the same night sky.
 export default function SkillScreen() {
+  return <SkyProvider><SkillBody /></SkyProvider>;
+}
+
+function SkillBody() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const t = useTheme();
   const { profile, refreshProfile } = useAuth();
@@ -79,7 +85,7 @@ export default function SkillScreen() {
   const recordTitle = status === 'passed' || status === 'dimmed' ? 'Film again: re-verify or go for a higher tier' : status === 'claimed' ? 'Record to verify' : 'Record to unlock';
   return (
     <Screen>
-      <Stack.Screen options={{ title: `${skill.id} · Ring ${skill.ring}` }} />
+      <Stack.Screen options={{ title: `${skill.id} · Ring ${skill.ring}`, headerStyle: { backgroundColor: SKY.bg }, headerTintColor: SKY.text, contentStyle: { backgroundColor: SKY.bg } }} />
       <View style={{ gap: 2 }}>
         <Text style={{ fontFamily: font.regular, fontSize: 26, letterSpacing: -0.5, color: t.ink }}>{skill.name}</Text>
         <P dim small>{skill.domain_name ?? skill.domain} · {skill.mode === 'FW' ? 'Barbell' : skill.mode === 'WC' ? 'Weighted calisthenics' : 'Bodyweight'} · {CAMERA[skill.camera ?? 'side']}</P>

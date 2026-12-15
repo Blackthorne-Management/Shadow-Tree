@@ -67,3 +67,12 @@ Rael asked for an overnight build of Phases 3 onward with no stops: where the sp
 - Hexagon nodes; the tree canvas stays dark in every theme. Passed skills show placeholder emblems (seedling/sapling/tree for men, bud/blossom/bloom for women) until real emblem art exists (open spec decision).
 - No placement → "Find your starting point" screen, then placement, then Focus with a "Start here" tag.
 - Skill page: demo is a 9:16 card at about 42% width beside the standards so the record button stays above the fold. Clips should be vertical.
+
+## D33. The tree is a star map (owner's direction, Dec 2026)
+- The whole Tree tab (header, view switch, tab bar while on Tree) and the skill page sit on a night sky in every theme; the member's accent is kept, lifted if too dark on navy. Text passes WCAG AA on the sky.
+- Atlas is renamed Seiza (星座): the whole sky, 11 constellations, small spaced-cap names that brighten when zoomed, rings as faint altitude circles.
+- Stars: locked = dim dot (name only when focused, next to the selected star, or zoomed in); available = halo that breathes; claimed = hollow star + verify dot; passed = hexagon frame with the tier emblem; Tier III = plus a 4-point flare; goal = accent ring; size grows with the ring.
+- Lines ~1px soft white, brighter once the earlier star is yours; double for "mastered first"; chevron for direction; goal path glows in the accent; support links dotted, selected star only; no lines across areas.
+- Motion: tapping re-centers and draws the star's lines out (~400 ms). A skill passed since the last visit ignites, draws its lines, then shows the "Your constellation" card (text share for now; an image needs two free add-ons, not added). Twinkle and pulses stop with Reduce Motion.
+- Halos use one pre-rendered glow image (assets/sky/glow.png), no live blur.
+- Focus starts on a skill that continues a chain in its own area, then the highest ring.

@@ -60,7 +60,7 @@ export function layoutTree(skills: Skill[], edges: Edge[], domains: { id: Domain
         nodes.set(s.id, { ...at(angle, rr), angle, ring: r });
       });
     }
-    areas.push({ domain: d.id, name: d.name, angle: mid, from: start, to: start + width, ...at(mid, outer + 120) });
+    areas.push({ domain: d.id, name: d.name, angle: mid, from: start, to: start + width, ...at(mid, outer + 90) });
     start += width;
   }
   return { size, center, nodes, ringRadii, areas };

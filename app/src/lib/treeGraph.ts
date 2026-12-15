@@ -60,9 +60,12 @@ export function startSkill(skills: Skill[], edges: Edge[], status: (id: string) 
   const have = (id: string) => ['passed', 'claimed', 'dimmed'].includes(status(id));
   const order = (s: Skill) => s.ring * 100 + DOMAIN_ORDER.indexOf(s.domain) * 5;
   const avail = skills.filter((s) => status(s.id) === 'available').sort((a, b) => order(a) - order(b));
-  // The frontier: open skills right after something the member has; the hardest one first.
+  // The frontier: open skills right after something the member has; ones that continue a
+  // chain in their own area first (so Focus shows where you came from), then the hardest.
+  const byId = new Map(skills.map((s) => [s.id, s]));
+  const inChain = (s: Skill) => edges.some((e) => e.child === s.id && e.kind !== 'support' && have(e.parent) && byId.get(e.parent)?.domain === s.domain);
   const frontier = avail.filter((s) => edges.some((e) => e.child === s.id && have(e.parent)))
-    .sort((a, b) => b.ring - a.ring || DOMAIN_ORDER.indexOf(a.domain) - DOMAIN_ORDER.indexOf(b.domain))[0];
+    .sort((a, b) => Number(inChain(b)) - Number(inChain(a)) || b.ring - a.ring || DOMAIN_ORDER.indexOf(a.domain) - DOMAIN_ORDER.indexOf(b.domain))[0];
   return frontier?.id ?? avail[0]?.id ?? skills.find((s) => open(s.id))?.id ?? skills[0]?.id ?? null;
 }
 

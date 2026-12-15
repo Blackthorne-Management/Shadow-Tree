@@ -1,5 +1,5 @@
 // The Tree tab: Focus view by default (one skill, what it needs, what it opens),
-// Domains (one area growing upward) and Atlas (everything on one map).
+// Domains (one area growing upward) and Seiza (the whole sky).
 import { useMemo } from 'react';
 import { goalPath, heldTiers } from '../../../../engine/tree.ts';
 import { TreeScreenView } from '../../components/tree/TreeScreenView';
@@ -40,7 +40,7 @@ export default function TreeScreen() {
   const female = profile?.sex === 'female';
   const r = ranks.find((x) => x.rank === rank.data);
   return (
-    <TreeScreenView m={model} goals={profile?.goal_skills ?? []} tiers={heldTiers(tree.data!.states)}
+    <TreeScreenView userId={profile?.user_id ?? 'me'} m={model} goals={profile?.goal_skills ?? []} tiers={heldTiers(tree.data!.states)}
       rank={{ n: rank.data ?? 0, name: r ? (female ? r.name_female : r.name_male) : '', kanji: r ? (female ? r.kanji_female : r.kanji_male) : '' }} />
   );
 }
