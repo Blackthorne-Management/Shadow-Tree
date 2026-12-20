@@ -4,15 +4,17 @@
 // the stars it opens, and the "your constellation" share card follows.
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { router } from 'expo-router';
-import { useEffect, useMemo, useState } from 'react';
-import { Pressable, ScrollView, Share, Text, TextInput, View, useWindowDimensions } from 'react-native';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { Platform, Pressable, ScrollView, Share, Text, TextInput, View, useWindowDimensions, type ViewInstance } from 'react-native';
+import * as Sharing from 'expo-sharing';
+import { captureRef } from 'react-native-view-shot';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import Svg, { Polygon } from 'react-native-svg';
 import { DOMAINS } from '../../../../engine/tree.ts';
 import type { Domain } from '../../../../engine/types.ts';
 import { SKY, font, useTheme } from '../../lib/theme';
 import { sameDomainChildren, startSkill } from '../../lib/treeGraph';
-import { SkyBackdrop, SkyProvider } from '../sky/Sky';
+import { SkyBackdrop, SkyProvider, StarDust } from '../sky/Sky';
 import { Button } from '../ui';
 import { TreeMap } from '../TreeMap';
 import { DomainView } from './DomainView';
@@ -46,18 +48,37 @@ export function TreeScreenView(p: Props) {
 
 const LIT_KEY = (u: string) => `tree.litStars.v1.${u}`;
 
-/** "Your constellation": the star just lit and the stars it opens. */
+/** "Your constellation": the star just lit and the stars it opens. Share sends the card
+ * as a picture (captured from the screen); where that can't work (web), it sends text. */
 function ShareCard({ id, m, onClose }: { id: string; m: TreeModel; onClose: () => void }) {
-  const t = useTheme();
   const s = m.byId.get(id)!;
+  const card = useRef<ViewInstance>(null);
+  const [busy, setBusy] = useState(false);
   const next = sameDomainChildren(id, m.edges, m.byId).filter((c) => m.status(c) === 'available');
   const msg = `I just lit ${s.name} on Shadow Tree.${next.length ? ` ${next.length} new star${next.length > 1 ? 's' : ''} in reach.` : ''}`;
+  const share = async () => {
+    setBusy(true);
+    try {
+      if (Platform.OS !== 'web' && (await Sharing.isAvailableAsync())) {
+        const uri = await captureRef(card, { format: 'png', quality: 1, result: 'tmpfile' });
+        await Sharing.shareAsync(uri, { mimeType: 'image/png', UTI: 'public.png', dialogTitle: msg });
+      } else {
+        await Share.share({ message: msg });
+      }
+    } catch {
+      await Share.share({ message: msg }).catch(() => undefined);
+    } finally {
+      setBusy(false);
+    }
+  };
   return (
-    <View style={{ position: 'absolute', left: 0, right: 0, top: 0, bottom: 0, backgroundColor: 'rgba(3,5,13,0.78)', justifyContent: 'center', padding: 22 }}>
-      <View style={{ backgroundColor: SKY.bg, borderRadius: 22, borderWidth: 1, borderColor: SKY.pillLine, padding: 20, gap: 12, overflow: 'hidden' }}>
+    <View style={{ position: 'absolute', left: 0, right: 0, top: 0, bottom: 0, backgroundColor: 'rgba(3,5,13,0.78)', justifyContent: 'center', padding: 22, gap: 12 }}>
+      <View ref={card} collapsable={false}
+        style={{ backgroundColor: SKY.bg, borderRadius: 22, borderWidth: 1, borderColor: SKY.pillLine, paddingHorizontal: 20, paddingVertical: 22, gap: 12, overflow: 'hidden' }}>
+        <StarDust width={420} height={420} seed={11} density={1.4} />
         <Text style={{ fontFamily: font.medium, fontSize: 10.5, letterSpacing: 2.2, color: SKY.dim }}>YOUR CONSTELLATION</Text>
         <View style={{ alignItems: 'center', paddingVertical: 6 }}>
-          <StarNode id={id} name={s.name} ring={s.ring} status="passed" tier={m.tier(id)} sex={m.sex} scale={1.5} ignite />
+          <StarNode id={id} name={s.name} ring={s.ring} status="passed" tier={m.tier(id)} sex={m.sex} scale={1.5} ignite showName={false} />
         </View>
         <Text style={{ fontFamily: font.light, fontSize: 26, letterSpacing: -0.5, color: SKY.text, textAlign: 'center' }}>{s.name} is lit</Text>
         {next.length ? (
@@ -65,9 +86,10 @@ function ShareCard({ id, m, onClose }: { id: string; m: TreeModel; onClose: () =
             New stars in reach: {next.map((c) => m.byId.get(c)?.name ?? c).join(', ')}
           </Text>
         ) : null}
-        <Button title="Share" kind="accent" onPress={() => Share.share({ message: msg })} />
-        <Button title="Close" kind="ghost" onPress={onClose} />
+        <Text style={{ fontFamily: font.medium, fontSize: 9.5, letterSpacing: 2.4, color: SKY.dim, textAlign: 'center', marginTop: 4 }}>SHADOW TREE · 星座</Text>
       </View>
+      <Button title={busy ? 'Preparing…' : 'Share'} kind="accent" disabled={busy} onPress={share} />
+      <Button title="Close" kind="ghost" onPress={onClose} />
     </View>
   );
 }
