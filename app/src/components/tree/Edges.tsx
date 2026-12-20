@@ -10,7 +10,7 @@ import { edgePaths } from './Star';
 
 const ALine = Animated.createAnimatedComponent(Line);
 
-export interface EdgeIn { parent: string; child: string; mastery: boolean; support?: boolean }
+export interface EdgeIn { parent: string; child: string; mastery: boolean; support?: boolean; faint?: boolean }
 type P = { x: number; y: number };
 
 function Seg({ a, b, color, opacity, width, dash, draw, delay }: { a: P; b: P; color: string; opacity: number; width: number; dash?: string; draw?: number; delay?: number }) {
@@ -48,7 +48,8 @@ export const Edges = memo(function Edges({ width, height, edges, pos, lit, goal,
         const on = lit(e.parent);
         const g = goal?.(e.parent, e.child) ?? false;
         const color = g ? t.accent : SKY.link;
-        const op = g ? 0.95 : e.support ? 0.5 : on ? 0.85 : 0.38;
+        // Faint: long links that don't touch the selected star stay in the background.
+        const op = g ? 0.95 : e.support ? 0.5 : e.faint ? (on ? 0.3 : 0.16) : on ? 0.85 : 0.38;
         const w = on || g ? 1.3 : 1;
         const draw = drawFrom && e.parent === drawFrom ? 1 : 0;
         if (Math.abs(pa.y - pb.y) < 12) {
@@ -76,14 +77,14 @@ export const Edges = memo(function Edges({ width, height, edges, pos, lit, goal,
         return (
           <G key={key}>
             {g ? <Line x1={a.x} y1={a.y} x2={b.x} y2={b.y} stroke={t.accent} strokeOpacity={0.2} strokeWidth={6} strokeLinecap="round" /> : null}
-            {on && !g ? <Line x1={a.x} y1={a.y} x2={b.x} y2={b.y} stroke={SKY.link} strokeOpacity={0.08} strokeWidth={5} strokeLinecap="round" /> : null}
+            {on && !g && !e.faint ? <Line x1={a.x} y1={a.y} x2={b.x} y2={b.y} stroke={SKY.link} strokeOpacity={0.08} strokeWidth={5} strokeLinecap="round" /> : null}
             {e.mastery ? (
               <>
                 <Seg a={{ x: a.x + nx * 1.8, y: a.y + ny * 1.8 }} b={{ x: b.x + nx * 1.8, y: b.y + ny * 1.8 }} color={color} opacity={op} width={w} draw={draw} delay={drawDelay + i * 30} />
                 <Seg a={{ x: a.x - nx * 1.8, y: a.y - ny * 1.8 }} b={{ x: b.x - nx * 1.8, y: b.y - ny * 1.8 }} color={color} opacity={op} width={w} draw={draw} delay={drawDelay + i * 30} />
               </>
             ) : <Seg a={a} b={b} color={color} opacity={op} width={w} dash={dash} draw={draw} delay={drawDelay + i * 30} />}
-            {!e.support ? <Path d={chevron} stroke={color} strokeOpacity={op} strokeWidth={1.3} fill="none" strokeLinecap="round" strokeLinejoin="round" /> : null}
+            {!e.support && !e.faint ? <Path d={chevron} stroke={color} strokeOpacity={op} strokeWidth={1.3} fill="none" strokeLinecap="round" strokeLinejoin="round" /> : null}
           </G>
         );
       })}

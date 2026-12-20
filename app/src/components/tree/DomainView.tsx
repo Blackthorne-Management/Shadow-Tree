@@ -13,6 +13,8 @@ import { Edges, type EdgeIn } from './Edges';
 import { BOX, NODE_W, StarNode } from './Star';
 import { owned, type TreeModel } from './types';
 
+const ROW = 118;
+
 export function DomainView({ m, domain, selected, onSelect, onJump }: {
   m: TreeModel; domain: Domain; selected: string | null; onSelect: (id: string) => void; onJump: (id: string) => void;
 }) {
@@ -20,7 +22,7 @@ export function DomainView({ m, domain, selected, onSelect, onJump }: {
   const vRef = useRef<ScrollViewInstance>(null);
   const hRef = useRef<ScrollViewInstance>(null);
   const visible = useMemo(() => m.skills.filter((s) => m.status(s.id) !== 'hidden'), [m]);
-  const lay = useMemo(() => domainLayout(domain, visible, m.edges, { minWidth: width, col: 104, row: 140, pad: 36 }), [domain, visible, m.edges, width]);
+  const lay = useMemo(() => domainLayout(domain, visible, m.edges, { minWidth: width, col: 104, row: ROW, pad: 36 }), [domain, visible, m.edges, width]);
   const [viewH, setViewH] = useState(0);
   const near = useMemo(() => {
     const s = new Set<string>();
@@ -33,7 +35,11 @@ export function DomainView({ m, domain, selected, onSelect, onJump }: {
   const edges: EdgeIn[] = useMemo(() => {
     const support = selected ? m.edges.filter((e) => e.kind === 'support' && (e.parent === selected || e.child === selected) && lay.nodes.has(e.parent) && lay.nodes.has(e.child))
       .map((e) => ({ parent: e.parent, child: e.child, mastery: false, support: true })) : [];
-    return [...lay.edges, ...support];
+    // A link that climbs three or more rows (a skill that skips a ring) is drawn faint
+    // unless it touches the selected star, so long lines don't crowd the sky.
+    const long = (e: { parent: string; child: string }) => Math.abs(lay.nodes.get(e.parent)!.y - lay.nodes.get(e.child)!.y) >= 3 * ROW - 1;
+    const main = lay.edges.map((e) => ({ ...e, faint: long(e) && e.parent !== selected && e.child !== selected && !(m.goal(e.parent) && m.goal(e.child)) }));
+    return [...main, ...support];
   }, [lay, selected, m.edges]);
   // Keep the selected star in view (the bottom of the area when nothing is selected).
   useEffect(() => {

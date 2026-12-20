@@ -85,7 +85,7 @@ function SkillBody() {
   const recordTitle = status === 'passed' || status === 'dimmed' ? 'Film again: re-verify or go for a higher tier' : status === 'claimed' ? 'Record to verify' : 'Record to unlock';
   return (
     <Screen>
-      <Stack.Screen options={{ title: `${skill.id} · Ring ${skill.ring}`, headerStyle: { backgroundColor: SKY.bg }, headerTintColor: SKY.text, contentStyle: { backgroundColor: SKY.bg } }} />
+      <Stack.Screen options={{ title: `${skill.id} · Ring ${skill.ring}`, headerStyle: { backgroundColor: SKY.bg }, headerTintColor: SKY.text, headerShadowVisible: false, contentStyle: { backgroundColor: SKY.bg } }} />
       <View style={{ gap: 2 }}>
         <Text style={{ fontFamily: font.regular, fontSize: 26, letterSpacing: -0.5, color: t.ink }}>{skill.name}</Text>
         <P dim small>{skill.domain_name ?? skill.domain} · {skill.mode === 'FW' ? 'Barbell' : skill.mode === 'WC' ? 'Weighted calisthenics' : 'Bodyweight'} · {CAMERA[skill.camera ?? 'side']}</P>
